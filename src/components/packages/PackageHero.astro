@@ -13,6 +13,10 @@ const crumbs = [
 // Degradado solo en la parte baja: denso donde van los destinos (lila suave, texto chico)
 // y más liviano a la altura del H1, que por tamaño solo necesita 3:1.
 // En mobile el título puede ocupar dos líneas, por eso el degradado sube un poco más.
+// Fotos chicas (menos de 1400 px de ancho): en pantallas grandes se suavizan apenas
+// para que no se note el pixelado. Con una foto grande se ven nítidas.
+const softPhoto = pkg.image.width < 1400;
+
 const scrim =
   'bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-violet-dark)_92%,transparent)_0%,color-mix(in_srgb,var(--color-violet-dark)_82%,transparent)_22%,color-mix(in_srgb,var(--color-violet-dark)_62%,transparent)_42%,transparent_54%)] lg:bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-violet-dark)_92%,transparent)_0%,color-mix(in_srgb,var(--color-violet-dark)_82%,transparent)_18%,color-mix(in_srgb,var(--color-violet-dark)_62%,transparent)_30%,transparent_38%)]';
 ---
@@ -26,7 +30,10 @@ const scrim =
     height={Math.round((1920 * pkg.image.height) / pkg.image.width)}
     widths={[640, 960, 1280, 1600, 1920]}
     sizes="100vw"
-    class="absolute inset-0 -z-20 h-full w-full object-cover"
+    class:list={[
+      'absolute inset-0 -z-20 h-full w-full object-cover',
+      softPhoto && 'lg:scale-105 lg:blur-[3px]',
+    ]}
   />
   <div class:list={['absolute inset-0 -z-10', scrim]} aria-hidden="true"></div>
 

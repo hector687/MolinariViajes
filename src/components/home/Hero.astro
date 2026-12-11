@@ -4,7 +4,7 @@ import { HeartHandshake, MapPin, Users } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import { getGeneralWhatsAppLink } from '../../lib/whatsapp.js';
+import { getGeneralWhatsAppLink, getInterestWhatsAppLink } from '../../lib/whatsapp.js';
 
 // Placas: src/assets/images/hero/promos/desktop/<nombre>-desktop.webp (16:9, desde 768 px)
 // y src/assets/images/hero/promos/mobile/<nombre>-mobile.webp (9:16), emparejadas por nombre.
@@ -28,11 +28,15 @@ function promoImage(files, name, suffix) {
 import logoTokio from '../../assets/images/hero/hero-logo-tokio.png';
 import logoTokioMobile from '../../assets/images/hero/hero-logo-tokio-mobile.png';
 
+// Japón y Europa ya no tienen ficha en /paquetes: las placas llevan a WhatsApp con Héctor.
 const japon = {
-  href: '/paquetes/japon-nueva-york',
-  label: 'Ver el viaje a Japón y Nueva York, marzo 2027',
+  href: getInterestWhatsAppLink('Japón y Nueva York'),
+  label: 'Consultar por WhatsApp sobre el viaje a Japón y Nueva York',
 };
-const europa = { href: '/paquetes/europa-central', label: 'Ver el viaje a Europa, septiembre 2027' };
+const europa = {
+  href: getInterestWhatsAppLink('Europa'),
+  label: 'Consultar por WhatsApp sobre el viaje a Europa',
+};
 
 // Placa de la carpeta promos (desktop + mobile emparejadas por nombre).
 const placa = (name) => ({

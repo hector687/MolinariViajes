@@ -1,671 +1,384 @@
-// La ficha "proximamente" sigue con placeholder: no hay destino ni fotos confirmadas.
-import placeholder from '../assets/images/destinations/placeholder.jpg';
-import europaClasicaCover from '../assets/images/destinations/europa-clasica.jpg';
-import europaClasica01 from '../assets/images/destinations/europa-clasica/01.jpg';
-import europaClasica02 from '../assets/images/destinations/europa-clasica/02.jpg';
-import europaClasica03 from '../assets/images/destinations/europa-clasica/03.jpg';
-import europaClasica04 from '../assets/images/destinations/europa-clasica/04.jpg';
-import japonCover from '../assets/images/destinations/japon-nueva-york.jpg';
-import japon01 from '../assets/images/destinations/japon-nueva-york/01.jpg';
-import japon02 from '../assets/images/destinations/japon-nueva-york/02.jpg';
-import japon03 from '../assets/images/destinations/japon-nueva-york/03.jpg';
-import japon04 from '../assets/images/destinations/japon-nueva-york/04.jpg';
-import egiptoCover from '../assets/images/destinations/egipto.jpg';
-import egipto01 from '../assets/images/destinations/egipto/01.jpg';
-import egipto02 from '../assets/images/destinations/egipto/02.jpg';
-import europaCentralCover from '../assets/images/destinations/europa-central.jpg';
-import europaCentral01 from '../assets/images/destinations/europa-central/01.jpg';
-import europaCentral02 from '../assets/images/destinations/europa-central/02.jpg';
-import europaCentral03 from '../assets/images/destinations/europa-central/03.jpg';
-import franciaCover from '../assets/images/destinations/francia-bretana.jpg';
-import francia01 from '../assets/images/destinations/francia-bretana/01.jpg';
-import francia02 from '../assets/images/destinations/francia-bretana/02.jpg';
-import francia03 from '../assets/images/destinations/francia-bretana/03.jpg';
-import londresCover from '../assets/images/hero/hero-londres.jpg';
-import flyerCartagena from '../assets/images/flyers/flyer-cartagena.jpeg';
-import cartagenaCover from '../assets/images/destinations/cartagena.jpg';
-import liverpoolCover from '../assets/images/mimosa/liverpool-albert-dock.jpg';
-import flyerJapon from '../assets/images/flyers/flyer-japon.jpeg';
-import flyerEuropa from '../assets/images/flyers/flyer-europa.jpeg';
+// Paquetes publicados en la web oficial de Molinari Viajes.
+// Criterio: se muestra la idea del viaje, los lugares, lo que incluye y la época de salida.
+// No se publican el día por día, los horarios de vuelo, los hoteles, los precios ni las
+// políticas de cancelación: eso lo pasa Héctor por WhatsApp cuando el cliente consulta.
+// Fotos: imágenes de los destinos (sin pasajeros) tomadas de los programas de la agencia.
+import costaOesteCover from '../assets/images/destinations/costa-oeste-eeuu.jpg';
+import costaOeste01 from '../assets/images/destinations/costa-oeste-eeuu/01.jpg';
+import costaOeste02 from '../assets/images/destinations/costa-oeste-eeuu/02.jpg';
+import costaOeste03 from '../assets/images/destinations/costa-oeste-eeuu/03.jpg';
+import costaOeste04 from '../assets/images/destinations/costa-oeste-eeuu/04.jpg';
+import adriaticoCover from '../assets/images/destinations/eslovenia-croacia-puglia.jpg';
+import adriatico01 from '../assets/images/destinations/eslovenia-croacia-puglia/01.jpg';
+import adriatico02 from '../assets/images/destinations/eslovenia-croacia-puglia/02.jpg';
+import adriatico03 from '../assets/images/destinations/eslovenia-croacia-puglia/03.jpg';
+import adriatico04 from '../assets/images/destinations/eslovenia-croacia-puglia/04.jpg';
+import adriatico05 from '../assets/images/destinations/eslovenia-croacia-puglia/05.jpg';
+import asiaCover from '../assets/images/destinations/vietnam-camboya-tailandia-dubai.jpg';
+import asia01 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/01.jpg';
+import asia02 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/02.jpg';
+import asia03 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/03.jpg';
+import asia04 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/04.jpg';
+import asia05 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/05.jpg';
 
 function gallery(photos) {
   return photos.map(([src, alt]) => ({ src, alt }));
 }
 
+const consultaFaq = {
+  question: '¿Dónde consulto el valor, las fechas y las formas de pago?',
+  answer:
+    'Escribile a Héctor por WhatsApp o pasá por la oficina de Belgrano 461, en Trelew. Te pasa el programa completo, el valor actualizado y las formas de pago.',
+};
+
 const packages = [
   {
-    id: 'japon-nueva-york',
-    slug: 'japon-nueva-york',
-    title: 'Japón y Nueva York',
+    id: 'eslovenia-croacia-puglia',
+    slug: 'eslovenia-croacia-puglia',
+    title: 'Eslovenia, Croacia y la Puglia',
     shortDescription:
-      'Veintiún días entre Nueva York y lo mejor de Japón: Tokio, el Monte Fuji, Kioto, Nara, Hiroshima y Miyajima, en tren bala y con acompañamiento de Molinari.',
+      'Veinte días por el Adriático, de Roma a Dubrovnik y de vuelta por el sur de Italia: lagos, ciudades amuralladas, los trulli de Alberobello y Matera. Salida acompañada desde Trelew.',
     description:
-      'Un viaje que une dos mundos. Empezamos y terminamos en Nueva York, y en el medio recorremos Japón con guías de habla hispana: Tokio y sus templos, el Monte Fuji, un hotel tradicional japonés, los torii de Kioto, los ciervos de Nara y la isla sagrada de Miyajima. Entre ciudades viajamos en tren bala y las valijas grandes van por separado, para que el recorrido sea más liviano. Salida grupal en marzo de 2027, acompañada por Héctor y Mónica.',
-    image: japonCover,
-    imageAlt: 'La torre de Tokio y el Empire State de Nueva York, iluminados al anochecer.',
-    flyer: flyerJapon,
-    flyerAlt:
-      'Flyer del viaje a Japón y Nueva York, salida en marzo de 2027 con extensión a Nueva York.',
+      'Un viaje que da la vuelta completa al mar Adriático. Arrancamos en Roma, subimos en tren de alta velocidad hasta Trieste y cruzamos a Eslovenia para conocer la Gruta de Postumia y Liubliana. En Croacia recorremos Zagreb, los lagos y cascadas de Plitvice, Split y Dubrovnik, la perla amurallada. De ahí cruzamos en ferry, de noche, hasta Bari, y nos tomamos el tiempo de recorrer la Puglia: Lecce, Otranto, los trulli de Alberobello, las casas en la roca de Matera y unos días de descanso frente al mar. Terminamos en Roma. Viajamos acompañados desde Trelew, de principio a fin.',
+    image: adriaticoCover,
+    imageAlt: 'Una pequeña playa entre acantilados blancos y casas de piedra en Polignano a Mare, frente al mar turquesa.',
     gallery: gallery([
-      [japon01, 'Torii rojos entre cerezos en flor, con visitantes recorriendo el sendero.'],
-      [japon02, 'El Empire State y el skyline de Nueva York al atardecer.'],
-      [japon03, 'La torre de Tokio iluminada, con el monte Fuji detrás.'],
-      [japon04, 'Una pagoda, el monte Fuji y el Coliseo entre cerezos en flor.'],
+      [adriatico01, 'Calle de trulli, las casitas blancas de techo cónico de Alberobello, con flores en las puertas.'],
+      [adriatico02, 'Un lago de agua turquesa rodeado de montañas cubiertas de bosque.'],
+      [adriatico03, 'El paseo marítimo de Bari con barcos de pescadores azules y el teatro Margherita.'],
+      [adriatico04, 'Trulli de Alberobello al atardecer, con buganvilias en flor.'],
+      [adriatico05, 'Vista panorámica de Matera y sus casas de piedra al caer la tarde.'],
     ]),
-    destinations: ['Nueva York', 'Tokio', 'Hakone', 'Kioto', 'Nara', 'Hiroshima', 'Miyajima'],
-    departureDate: 'Marzo 2027',
-    duration: '21 días',
-    modality: 'Salida acompañada',
-    accompanied: true,
-    featured: true,
-    status: 'disponible',
-    // Resumen por etapas: el itinerario día por día lo pasa la agencia cuando la contactan.
-    itineraryHeading: 'El recorrido',
-    itineraryUnit: 'Etapa',
-    itinerary: [
-      {
-        day: 1,
-        title: 'Salida desde Argentina',
-        description:
-          'Salida grupal desde Buenos Aires, con la opción de sumar el tramo desde Trelew.',
-      },
-      {
-        day: 2,
-        title: 'Nueva York',
-        description:
-          'Primera parada en la Gran Manzana, alojados a metros de Times Square y a pocas cuadras de Central Park.',
-      },
-      {
-        day: 3,
-        title: 'Tokio',
-        description:
-          'Templos, barrios tradicionales y modernos, y el museo de arte digital teamLab Borderless, donde las paredes reaccionan a tu presencia.',
-      },
-      {
-        day: 4,
-        title: 'Hakone y el Monte Fuji',
-        description:
-          'Navegación por el Lago Ashi con el Fuji de fondo y noches en un hotel tradicional japonés.',
-      },
-      {
-        day: 5,
-        title: 'Kioto y Nara',
-        description:
-          'Los miles de torii rojos de Fushimi Inari, el bosque de bambú, el Pabellón Dorado, el barrio de las geishas y los ciervos de Nara.',
-      },
-      {
-        day: 6,
-        title: 'Hiroshima y Miyajima',
-        description: 'La isla sagrada y su torii que parece flotar sobre el mar, y el Parque de la Paz.',
-      },
-      {
-        day: 7,
-        title: 'Regreso por Nueva York',
-        description:
-          'Recorrido guiado por Manhattan con visita a la Estatua de la Libertad, y tiempo libre para museos, compras o Broadway.',
-      },
-    ],
-    included: [
-      'Pasajes aéreos internacionales.',
-      'Hoteles con desayuno diario.',
-      'En Japón, almuerzos y cenas según el programa.',
-      'Excursiones con guías de habla hispana.',
-      'Tren bala entre ciudades de Japón.',
-      'Traslado de las valijas grandes dentro de Japón.',
-      'Acompañamiento de Héctor y Mónica durante todo el viaje.',
-    ],
-    excluded: ['Comidas no indicadas en el programa.', 'Gastos personales.'],
-    importantInfo:
-      'El itinerario completo día por día, los hoteles, el valor y las formas de pago te los pasamos por WhatsApp o en la oficina.',
-    faq: [
-      {
-        question: '¿Cuándo sale el grupo?',
-        answer:
-          'En marzo de 2027, con salida grupal desde Buenos Aires y la opción de sumar el tramo desde Trelew. Escribinos y te pasamos las fechas exactas.',
-      },
-      {
-        question: '¿Qué documentación necesito?',
-        answer:
-          'Pasaporte vigente y visa de Estados Unidos. Para Japón, con pasaporte argentino no hace falta visa en viajes de turismo. Te asesoramos con todo antes de viajar.',
-      },
-      {
-        question: '¿Tengo que cargar las valijas en cada traslado?',
-        answer:
-          'No. En Japón las valijas grandes viajan por separado entre ciudades, y en los tramos cortos alcanza con un bolso de mano. Así los viajes en tren bala son mucho más cómodos.',
-      },
-      {
-        question: '¿Dónde consulto el valor y las formas de pago?',
-        answer: 'Escribinos por WhatsApp o pasá por la oficina y te pasamos el valor, las formas de pago y el itinerario completo.',
-      },
-    ],
-    isDemo: false,
-  },
-  {
-    id: 'europa-central',
-    slug: 'europa-central',
-    title: 'Europa Central',
-    shortDescription:
-      'Madrid, Berlín, Dresde, Praga, Viena y Salzburgo, con cierre en Venecia y Roma: un recorrido por Europa en septiembre de 2027.',
-    description:
-      'Un recorrido por Madrid, Berlín, Dresde, Praga, Viena y Salzburgo, con cierre en Venecia y Roma. Salida en septiembre de 2027, en grupos cerrados de la empresa. Molinari te asesora en cada paso para que lo disfrutes sin preocupaciones.',
-    image: europaCentralCover,
-    imageAlt: 'El Coliseo de Roma al atardecer, entre cipreses.',
-    flyer: flyerEuropa,
-    flyerAlt: 'Flyer del viaje a Europa Central, salida en septiembre de 2027.',
-    gallery: gallery([
-      [europaCentral01, 'El Coliseo de Roma al atardecer, entre cipreses.'],
-      [europaCentral02, 'La torre Eiffel al atardecer, junto al Sena y un puente de París.'],
-      [europaCentral03, 'Una góndola frente a la basílica de Santa Maria della Salute, en Venecia.'],
-    ]),
-    destinations: ['Madrid', 'Berlín', 'Dresde', 'Praga', 'Viena', 'Salzburgo', 'Venecia', 'Roma'],
-    departureDate: 'Septiembre 2027',
-    duration: 'A confirmar',
-    modality: 'Salida acompañada',
-    accompanied: true,
-    featured: false,
-    status: 'disponible',
-    itinerary: [],
-    included: [
-      'Aéreo.',
-      'Hoteles céntricos en cada ciudad.',
-      'Desayunos y cenas.',
-      'Acompañamiento.',
-      'Asistencia.',
-    ],
-    excluded: [],
-    importantInfo:
-      'Salida en septiembre de 2027. Grupos cerrados de la empresa. Consultanos por disponibilidad.',
-    faq: [
-      {
-        question: '¿Es una salida acompañada?',
-        answer:
-          'Sí. Incluye acompañamiento y es un grupo cerrado de la empresa. Consultanos por disponibilidad.',
-      },
-      {
-        question: '¿Qué ciudades recorre?',
-        answer:
-          'Madrid, Berlín, Dresde, Praga, Viena, Salzburgo, Venecia y Roma.',
-      },
-      {
-        question: '¿Dónde consulto el valor y la forma de pago?',
-        answer:
-          'Escribinos por WhatsApp y te pasamos los valores y las formas de pago.',
-      },
-    ],
-    isDemo: true,
-  },
-  {
-    id: 'cartagena',
-    slug: 'cartagena',
-    title: 'Cartagena de Indias',
-    shortDescription:
-      'Siete noches all inclusive en el Hotel Cartagena Plaza: una escapada al Caribe con el respaldo y la atención de Molinari Viajes.',
-    description:
-      'Cartagena de Indias, con siete noches all inclusive en el Hotel Cartagena Plaza. Una escapada al Caribe con el respaldo y la atención de Molinari Viajes.',
-    // Portada provisoria: recorte del flyer oficial. Reemplazar por una foto de Cartagena cuando la haya.
-    image: cartagenaCover,
-    imageAlt: 'La muralla de Cartagena de Indias y la Torre del Reloj frente al mar Caribe, entre palmeras.',
-    flyer: flyerCartagena,
-    flyerAlt:
-      'Flyer del viaje a Cartagena, 7 noches all inclusive, salidas enero y febrero 2027.',
-    gallery: [],
-    destinations: ['Cartagena de Indias'],
-    departureDate: '22/01, 26/01 y 05/02/2027',
-    // Texto corto para la tarjeta de la home (la fecha exacta la pasa la agencia).
-    departureSummary: 'Enero y febrero 2027',
-    duration: '7 noches',
-    modality: 'A confirmar',
-    accompanied: false,
-    featured: false,
-    status: 'disponible',
-    departures: [
-      { city: 'Córdoba', date: '05/02/2027', price: 'USD 1.520' },
-      { city: 'Buenos Aires', date: '26/01/2027', price: 'USD 1.690' },
-      { city: 'Mendoza', date: '22/01/2027', price: 'USD 1.570' },
-    ],
-    itinerary: [],
-    included: ['Aéreo.', 'Hotel Cartagena Plaza.', 'All inclusive.', 'Traslados.', 'Asistencia.'],
-    excluded: [],
-    importantInfo: 'Precios por persona. Consultanos por disponibilidad.',
-    faq: [],
-    isDemo: false,
-  },
-  {
-    id: 'tras-la-huella-de-la-mimosa',
-    slug: 'tras-la-huella-de-la-mimosa',
-    title: 'Tras la huella de la Mimosa',
-    shortDescription:
-      'Escocia, Inglaterra y Gales en un viaje pensado para la comunidad galesa del Chubut: del puerto de donde zarpó la Mimosa a los pueblos de los primeros colonos.',
-    description:
-      'Este no es un recorrido de castillos: es un viaje de regreso. Al puerto de Liverpool de donde zarpó la Mimosa en 1865, a los pueblos de donde salieron los primeros colonos, a Bala, donde Michael D. Jones soñó una Gales al otro lado del océano, a Caernarfon, ciudad natal de Lewis Jones, y a las tierras que le dieron nombre a Puerto Madryn. Escocia e Inglaterra enmarcan el viaje; Gales, de norte a sur, es el corazón.',
-    // Foto provisoria: reemplazar por una de Gales (por ejemplo, el castillo de Caernarfon).
-    image: liverpoolCover,
-    imageAlt: 'Los muelles de Liverpool sobre el río Mersey, de donde zarpó la Mimosa en 1865.',
-    gallery: [],
     destinations: [
-      'Edimburgo',
-      'Tierras Altas',
-      'Inverness',
-      'Glasgow',
-      'Liverpool',
-      'Caernarfon',
-      'Aberystwyth',
-      'Cardiff',
-      'Stonehenge',
-      'Londres',
+      'Roma',
+      'Trieste',
+      'Gruta de Postumia',
+      'Liubliana',
+      'Zagreb',
+      'Lagos de Plitvice',
+      'Split',
+      'Dubrovnik',
+      'Bari',
+      'Lecce',
+      'Otranto',
+      'Alberobello',
+      'Matera',
     ],
-    departureDate: 'A confirmar',
-    duration: '18 días',
-    modality: 'Grupo con guía de habla hispana',
-    accompanied: false,
-    featured: false,
-    status: 'proximamente',
-    story: [
-      {
-        place: 'Liverpool',
-        text: 'El punto de partida de toda la historia. De su puerto zarpó la Mimosa el 28 de mayo de 1865, y ahí vivían los organizadores de la emigración, entre ellos Lewis Jones. El grupo tendrá un momento de homenaje propio frente al Mersey.',
-      },
-      {
-        place: 'Bala',
-        text: 'El pueblo de Michael D. Jones, el pastor que imaginó una pequeña Gales más allá de Gales. Sin su idea, la colonia del Chubut no habría existido.',
-      },
-      {
-        place: 'Caernarfon y la península de Llŷn',
-        text: 'La ciudad natal de Lewis Jones, fundador de Trelew, y las tierras de Love Jones-Parry, que le dio nombre a Puerto Madryn. En Nant Gwrtheyrn se enseña y se cuida la lengua galesa.',
-      },
-      {
-        place: 'Aberystwyth',
-        text: 'En la Biblioteca Nacional de Gales está la memoria escrita de la colonia: Y Drafod, cartas, fotografías y libros impresos en el Chubut. Varias familias pueden encontrar ahí rastros de los suyos.',
-      },
-      {
-        place: 'Aberdare y Mountain Ash',
-        text: 'Los dos pueblos del valle del Cynon que más pasajeros aportaron a la Mimosa. Muy cerca, la mina Big Pit muestra el trabajo que muchos de ellos dejaron atrás.',
-      },
-      {
-        place: 'Cardiff',
-        text: 'El museo St Fagans reconstruye la Gales del siglo XIX, la misma que los colonos recrearon en el valle del Chubut con sus capillas y sus chacras.',
-      },
-    ],
+    departureDate: 'Mayo',
+    departureSummary: 'Mayo',
+    duration: '20 días',
+    modality: 'Salida acompañada',
+    accompanied: true,
+    featured: true,
+    status: 'disponible',
     itineraryHeading: 'El recorrido',
     itineraryUnit: 'Etapa',
     itinerary: [
       {
         day: 1,
-        title: 'Escocia',
-        description:
-          'Edimburgo y su castillo, las Tierras Altas, el Lago Ness, el valle de Glencoe y Glasgow.',
+        title: 'Salida desde Trelew',
+        description: 'Salimos todos juntos desde Trelew, con conexión en Buenos Aires, rumbo a Roma.',
       },
       {
         day: 2,
-        title: 'El Distrito de los Lagos',
-        description: 'Navegación por el lago más grande de Inglaterra, rumbo a Liverpool.',
+        title: 'Roma, Trieste y Eslovenia',
+        description:
+          'Tren de alta velocidad hasta Trieste, la Gruta de Postumia y su trencito subterráneo, y el casco antiguo de Liubliana.',
       },
       {
         day: 3,
-        title: 'Liverpool, el puerto de la Mimosa',
+        title: 'Zagreb y los Lagos de Plitvice',
         description:
-          'Uno de los días centrales del viaje, con un momento de homenaje del grupo frente al Mersey.',
+          'La capital croata y uno de los parques naturales más lindos de Europa: lagos turquesa unidos por cascadas.',
       },
       {
         day: 4,
-        title: 'Gales del norte',
+        title: 'La costa dálmata',
         description:
-          'Bala, Caernarfon, la península de Llŷn y las montañas de Eryri: el corazón de la historia de la colonia.',
+          'Split y el Palacio de Diocleciano, y Dubrovnik, la ciudad amurallada frente al Adriático.',
       },
       {
         day: 5,
-        title: 'Aberystwyth',
-        description: 'La Biblioteca Nacional de Gales, que guarda la memoria escrita de la colonia del Chubut.',
+        title: 'Ferry nocturno a Italia',
+        description: 'Cruzamos el Adriático de noche, en camarote, de Dubrovnik a Bari.',
       },
       {
         day: 6,
-        title: 'Gales del sur',
-        description: 'Los valles mineros de donde salieron muchos colonos, y Cardiff.',
+        title: 'La Puglia',
+        description:
+          'Lecce y su barroco, Otranto, los trulli de Alberobello, las casas en la roca de Matera y unos días de descanso frente al mar.',
       },
       {
         day: 7,
-        title: 'Stonehenge y Londres',
-        description: 'El círculo de piedras de Stonehenge y cierre del viaje en Londres.',
+        title: 'Roma y regreso',
+        description: 'Última parada en Roma, con el Vaticano y el Coliseo, antes de volver a casa.',
       },
     ],
     included: [
-      'Aéreo internacional.',
-      'Hoteles con desayuno diario.',
-      'Bus privado durante todo el recorrido.',
-      'Guía acompañante de habla hispana.',
-      'Visitas y entradas del recorrido.',
+      'Vuelos desde Trelew a Roma, ida y vuelta (vía Buenos Aires).',
+      '17 noches en hoteles de categoría 3* superior y 4*, con desayuno diario.',
+      'Las cenas indicadas en el programa.',
+      'Bus de turismo con ventanas panorámicas y butacas reclinables.',
+      'Tren Roma–Trieste y ferry Dubrovnik–Bari en camarote.',
+      'Visitas con guías locales de habla hispana.',
+      'Traslados y tasas hoteleras.',
+      'Asistencia al viajero.',
+      'Acompañamiento desde Trelew durante todo el viaje.',
     ],
-    excluded: ['Comidas no indicadas en el programa.', 'Gastos personales.'],
+    excluded: ['Propinas.', 'Bebidas.', 'Alojamiento en Buenos Aires.', 'Gastos personales.'],
     importantInfo:
-      'Recorrido en preparación: las fechas, el valor y el itinerario día por día te los pasamos por WhatsApp o en la oficina apenas estén confirmados.',
+      'El programa completo, los hoteles, el valor y las formas de pago te los pasa Héctor por WhatsApp o en la oficina.',
     faq: [
       {
-        question: '¿Cuándo sale y cuánto cuesta?',
+        question: '¿El viaje sale desde Trelew?',
         answer:
-          'Estamos terminando de armar el recorrido. Escribinos por WhatsApp y te avisamos apenas estén confirmadas las fechas y el valor.',
+          'Sí. El grupo sale desde Trelew con los vuelos incluidos, y viajamos acompañados durante todo el recorrido, ida y vuelta.',
       },
       {
-        question: '¿Por qué es un viaje especial para el Chubut?',
+        question: '¿Es un viaje muy cansador?',
         answer:
-          'Cada parada en Gales y en Liverpool está elegida por su vínculo con la colonia galesa: el puerto de la Mimosa, el pueblo de Michael D. Jones, la ciudad de Lewis Jones, las tierras de Madryn y el archivo de la colonia en la Biblioteca Nacional de Gales.',
+          'Los traslados largos se hacen en bus de turismo, en tren y en ferry con camarote, y al final hay unos días de descanso frente al mar en la Puglia. Si tenés dudas sobre tu caso, consultanos.',
       },
       {
         question: '¿Qué documentación necesito?',
         answer:
-          'Pasaporte vigente y la autorización electrónica de viaje (ETA) del Reino Unido, que se tramita online antes de viajar. Te recomendamos verificar los requisitos vigentes al momento de reservar.',
+          'Pasaporte vigente. Con pasaporte argentino no hace falta visa para Italia, Eslovenia ni Croacia en viajes de turismo. Te asesoramos antes de viajar.',
       },
+      consultaFaq,
     ],
     isDemo: false,
   },
   {
-    id: 'europa-clasica',
-    slug: 'europa-clasica',
-    title: 'Europa Clásica',
+    id: 'costa-oeste-eeuu',
+    slug: 'costa-oeste-eeuu',
+    title: 'Costa Oeste de Estados Unidos',
     shortDescription:
-      'Recorré París, Roma, Viena, Praga y Budapest en un viaje en grupo, con la coordinación de Molinari de principio a fin.',
+      'Dieciocho días de ruta por el oeste americano: Los Ángeles, el Gran Cañón, la Ruta 66, Las Vegas, Yosemite, San Francisco y la costa del Pacífico, con cierre en Miami Beach.',
     description:
-      'Un recorrido por algunas de las capitales más lindas de Europa: los bulevares de París, la historia viva de Roma, los palacios de Viena, el casco antiguo de Praga y el Danubio a su paso por Budapest. Viajás en grupo y con la coordinación de Molinari, para disfrutar cada ciudad sin ocuparte de la organización.',
-    image: europaClasicaCover,
-    imageAlt: 'La torre Eiffel al atardecer, junto al Sena y un puente de París.',
+      'El clásico viaje por el oeste de Estados Unidos, con todo organizado. Desde Los Ángeles vamos al Gran Cañón del Colorado, pasando por tramos de la histórica Ruta 66, y seguimos a Las Vegas y la represa Hoover. Cruzamos el desierto de Nevada hacia los lagos de Mammoth y el Parque Nacional Yosemite, con sus secuoyas gigantes. Después, San Francisco y el Golden Gate, y la ruta por la costa del Pacífico: Monterey, la 17 Mile Drive, Carmel y Santa Bárbara. Volvemos a Los Ángeles para conocer Hollywood, Beverly Hills, Santa Mónica y Venice, y cerramos con unos días de playa en Miami Beach.',
+    image: costaOesteCover,
+    imageAlt: 'El cartel de Hollywood sobre las colinas verdes de Los Ángeles, con cielo azul.',
     gallery: gallery([
-      [europaClasica01, 'La torre Eiffel al atardecer, junto al Sena y un puente de París.'],
-      [europaClasica02, 'Una góndola frente a la basílica de Santa Maria della Salute, en Venecia.'],
-      [europaClasica03, 'Un grupo de viajeros de espaldas, mirando el Coliseo de Roma.'],
-      [europaClasica04, 'El Gran Canal de Venecia y la basílica de Santa Maria della Salute.'],
+      [costaOeste01, 'El puente Golden Gate de San Francisco al atardecer.'],
+      [costaOeste02, 'Los tranvías de San Francisco subiendo por una calle empinada.'],
+      [costaOeste03, 'Vista nocturna del Strip de Las Vegas, con sus hoteles iluminados.'],
+      [costaOeste04, 'Un sendero que atraviesa el tronco de una secuoya gigante.'],
     ]),
-    destinations: ['París', 'Roma', 'Viena', 'Praga', 'Budapest'],
-    departureDate: 'A confirmar',
-    duration: 'A confirmar',
+    destinations: [
+      'Los Ángeles',
+      'Gran Cañón',
+      'Ruta 66',
+      'Las Vegas',
+      'Mammoth Lakes',
+      'Yosemite',
+      'San Francisco',
+      'Monterey',
+      'Carmel',
+      'Santa Bárbara',
+      'Miami Beach',
+    ],
+    departureDate: 'Fines de agosto',
+    departureSummary: 'Fines de agosto',
+    duration: '18 días',
+    modality: 'Circuito con excursiones',
+    accompanied: false,
+    featured: true,
+    status: 'disponible',
+    itineraryHeading: 'El recorrido',
+    itineraryUnit: 'Etapa',
+    itinerary: [
+      {
+        day: 1,
+        title: 'Los Ángeles',
+        description: 'Llegada a la ciudad del cine, punto de partida del recorrido.',
+      },
+      {
+        day: 2,
+        title: 'Gran Cañón y Ruta 66',
+        description:
+          'El borde sur del Gran Cañón del Colorado y una parada en Seligman, uno de los pueblos de la antigua Ruta 66.',
+      },
+      {
+        day: 3,
+        title: 'Las Vegas',
+        description:
+          'Recorrido panorámico por el Strip y la calle Fremont, con tiempo libre, y visita a la represa Hoover.',
+      },
+      {
+        day: 4,
+        title: 'Mammoth Lakes y Yosemite',
+        description:
+          'El desierto de Nevada, los lagos de montaña de Mammoth y el Parque Nacional Yosemite, con sus cascadas y secuoyas.',
+      },
+      {
+        day: 5,
+        title: 'San Francisco',
+        description:
+          'El Golden Gate, el barrio de Fisherman’s Wharf, los tranvías y Sausalito, al otro lado de la bahía.',
+      },
+      {
+        day: 6,
+        title: 'La costa del Pacífico',
+        description:
+          'Monterey, la 17 Mile Drive entre Pebble Beach y Pacific Grove, Carmel y Santa Bárbara.',
+      },
+      {
+        day: 7,
+        title: 'Hollywood y las playas de Los Ángeles',
+        description:
+          'Beverly Hills, Rodeo Drive, el Paseo de la Fama, el teatro de los Oscar, Santa Mónica, donde termina la Ruta 66, y Venice.',
+      },
+      {
+        day: 8,
+        title: 'Miami Beach',
+        description: 'Cierre con unos días de playa frente al mar, en pleno barrio Art Déco.',
+      },
+    ],
+    included: [
+      'Vuelos internacionales con una valija de 23 kg por persona.',
+      'Hoteles de categoría turista superior y primera.',
+      'Desayuno en casi todo el recorrido.',
+      'Traslados desde y hacia los aeropuertos.',
+      'Excursiones del programa en servicio regular.',
+      'Cuatro noches en Miami Beach.',
+    ],
+    excluded: ['Comidas no indicadas en el programa.', 'Gastos personales.'],
+    importantInfo:
+      'Para este viaje se necesita visa de Estados Unidos y pasaporte con vigencia de al menos 8 meses desde la salida. Si no tenés la visa, te ayudamos con el trámite.',
+    faq: [
+      {
+        question: '¿Necesito visa?',
+        answer:
+          'Sí, hace falta la visa de turista de Estados Unidos y el pasaporte con al menos 8 meses de vigencia desde la fecha de salida. Si no la tenés, te ayudamos con el trámite.',
+      },
+      {
+        question: '¿Tengo que manejar?',
+        answer:
+          'No. Todo el recorrido se hace en excursiones organizadas, con traslados incluidos. Vos solo disfrutás del paisaje.',
+      },
+      consultaFaq,
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'vietnam-camboya-tailandia-dubai',
+    slug: 'vietnam-camboya-tailandia-dubai',
+    title: 'Vietnam, Camboya, Tailandia y Dubái',
+    shortDescription:
+      'Veinte días por el sudeste asiático: la Bahía de Halong en crucero, la Vietnam imperial, los templos de Angkor, Bangkok y el cierre en Dubái. Salida acompañada desde Argentina.',
+    description:
+      'Un viaje para los que quieren conocer otro mundo, con todo resuelto. Empezamos en Hanói, con su barrio antiguo recorrido en triciclo, y pasamos una noche navegando la Bahía de Halong en un crucero con camarote de lujo. Seguimos por Hue, la antigua capital imperial, Danang con el Puente de Oro sostenido por dos manos gigantes, y Hoi An, un pueblo de faroles y casas antiguas. En Camboya visitamos los templos de Angkor y navegamos el lago Tonle Sap. En Tailandia, Bangkok: el Gran Palacio, los templos del Buda, una cena navegando el río y los famosos mercados flotante y del tren. Cerramos en Dubái y Abu Dabi, con el Burj Khalifa, la Gran Mezquita y una cena en el desierto. Viajamos con un coordinador que sale desde Argentina con el grupo.',
+    image: asiaCover,
+    imageAlt: 'Las islas de piedra caliza cubiertas de verde en la Bahía de Halong, sobre el agua esmeralda.',
+    gallery: gallery([
+      [asia01, 'La pagoda roja de Tran Quoc, en un lago de Hanói, entre palmeras.'],
+      [asia02, 'El templo de Angkor Wat, en Camboya, con sus torres de piedra.'],
+      [asia03, 'El Puente de Oro de Danang, sostenido por dos enormes manos de piedra entre las montañas.'],
+      [asia04, 'El Gran Palacio de Bangkok y sus techos dorados al atardecer.'],
+      [asia05, 'Bangkok iluminada de noche, con sus rascacielos y avenidas.'],
+    ]),
+    destinations: [
+      'Hanói',
+      'Bahía de Halong',
+      'Hue',
+      'Danang',
+      'Hoi An',
+      'Siem Reap y Angkor',
+      'Bangkok',
+      'Dubái',
+      'Abu Dabi',
+    ],
+    departureDate: 'Mediados de noviembre',
+    departureSummary: 'Mediados de noviembre',
+    duration: '20 días',
     modality: 'Salida acompañada',
     accompanied: true,
     featured: true,
     status: 'disponible',
+    itineraryHeading: 'El recorrido',
+    itineraryUnit: 'Etapa',
     itinerary: [
       {
         day: 1,
-        title: 'Llegada a París',
+        title: 'Hanói',
         description:
-          'Encuentro con el grupo y primer paseo por la ciudad.',
+          'La capital de Vietnam: el Templo de la Literatura, el lago Hoan Kiem y el barrio antiguo recorrido en triciclo.',
       },
       {
         day: 2,
-        title: 'París',
+        title: 'Bahía de Halong',
         description:
-          'Tiempo para recorrer el centro, los museos y los barrios de la ciudad.',
+          'Una noche a bordo de un crucero, con camarote de lujo, navegando entre miles de islas de piedra.',
       },
       {
         day: 3,
-        title: 'Roma',
+        title: 'Hue, Danang y Hoi An',
         description:
-          'Traslado y paseo por el centro histórico.',
+          'La Ciudadela Imperial y el Río de los Perfumes, la Colina de Ba Na con el Puente de Oro, y las calles de faroles de Hoi An.',
       },
       {
         day: 4,
-        title: 'Viena',
+        title: 'Camboya: Angkor',
         description:
-          'Un día para conocer el centro y algunos de sus palacios.',
+          'Los templos de Angkor Thom, Ta Prohm y Angkor Wat, y un paseo en barco por el lago Tonle Sap.',
       },
       {
         day: 5,
-        title: 'Praga',
+        title: 'Bangkok',
         description:
-          'Recorrido por la ciudad vieja y sus miradores.',
+          'El Gran Palacio, el Buda Esmeralda y el Buda Reclinado, una cena navegando el río Chao Phraya y los mercados flotante y del tren.',
       },
       {
         day: 6,
-        title: 'Budapest',
+        title: 'Dubái y Abu Dabi',
         description:
-          'Cierre del viaje, con tiempo libre antes del regreso.',
+          'El Burj Khalifa y la Palmera, la Gran Mezquita de Abu Dabi y una tarde de safari con cena en el desierto.',
       },
     ],
     included: [
-      'Acompañamiento de un coordinador durante el viaje.',
-      'Alojamiento según el programa que se confirme.',
-      'Traslados previstos entre las ciudades del recorrido.',
-      'Desayunos.',
+      'Vuelos internacionales y los vuelos internos del recorrido, con una valija de 23 kg.',
+      'Hoteles con desayuno, y las comidas indicadas en el programa.',
+      'Una noche de crucero por la Bahía de Halong con almuerzo y cena.',
+      'Traslados privados en cada destino.',
+      'Visitas con guías locales de habla hispana.',
+      'Asistencia al viajero.',
+      'Coordinador acompañante desde Argentina.',
     ],
     excluded: [
-      'Vuelos, salvo que el programa confirmado los incluya.',
-      'Comidas no detalladas en el programa.',
+      'Vuelos Trelew–Buenos Aires.',
+      'Propinas y bebidas.',
+      'Excursiones opcionales.',
       'Gastos personales.',
-      'Todo lo que no esté escrito en el programa confirmado.',
     ],
     importantInfo:
-      'Fechas, documentación, horarios y servicios se confirman con Molinari antes de reservar. Los valores y las formas de pago se consultan directamente con la agencia.',
+      'Se necesita pasaporte con vigencia mayor a 6 meses desde la fecha de regreso. Para entrar a las mezquitas de Emiratos hay que llevar ropa larga y holgada; las mujeres, además, un pañuelo para cubrir el cabello.',
     faq: [
       {
-        question: '¿Cuáles son las próximas fechas?',
+        question: '¿Viajo solo o acompañado?',
         answer:
-          'La agencia comunica las fechas de salida cuando el programa está cerrado. Escribinos por WhatsApp y te avisamos.',
+          'Acompañado. El grupo viaja con un coordinador que sale desde Argentina, y en cada destino hay guías locales de habla hispana.',
       },
       {
-        question: '¿El itinerario es el programa final?',
+        question: '¿Qué documentación necesito?',
         answer:
-          'El recorrido muestra el espíritu del viaje. El programa día por día se confirma con la agencia antes de reservar.',
+          'Pasaporte con más de 6 meses de vigencia desde la fecha de regreso. Te asesoramos con todos los requisitos de cada país antes de viajar.',
       },
       {
-        question: '¿Dónde consulto el valor y la forma de pago?',
+        question: '¿El vuelo desde Trelew está incluido?',
         answer:
-          'Escribinos por WhatsApp y te pasamos los valores y las formas de pago.',
+          'El tramo Trelew–Buenos Aires no está incluido, pero te lo podemos sumar junto con una noche de hotel en Buenos Aires si la necesitás.',
       },
+      consultaFaq,
     ],
-    isDemo: true,
-  },
-  {
-    id: 'egipto',
-    slug: 'egipto',
-    title: 'Egipto',
-    shortDescription:
-      'Las pirámides, los templos de Luxor y Asuán y la navegación por el Nilo, en un viaje en grupo coordinado por Molinari.',
-    description:
-      'El Egipto de siempre en un solo viaje: El Cairo y sus pirámides, los templos de Luxor y Asuán y un tramo navegando el Nilo. Viajás en grupo y con la coordinación de Molinari, para recorrer cada lugar con tranquilidad.',
-    image: egiptoCover,
-    imageAlt: 'Las pirámides de Guiza con camellos en el desierto.',
-    gallery: gallery([
-      [egipto01, 'Las pirámides de Guiza con camellos en primer plano.'],
-      [egipto02, 'Las pirámides de Guiza en el desierto, bajo un cielo despejado.'],
-    ]),
-    destinations: ['El Cairo', 'Luxor', 'Asuán', 'Crucero por el Nilo'],
-    departureDate: 'A confirmar',
-    duration: 'A confirmar',
-    modality: 'Salida acompañada',
-    accompanied: true,
-    featured: true,
-    status: 'disponible',
-    itinerary: [
-      {
-        day: 1,
-        title: 'Llegada a El Cairo',
-        description:
-          'Llegada y encuentro con el grupo.',
-      },
-      {
-        day: 2,
-        title: 'El Cairo',
-        description:
-          'Visita a las pirámides y al museo de la ciudad.',
-      },
-      {
-        day: 3,
-        title: 'Luxor',
-        description:
-          'Traslado y visita a los templos de la zona.',
-      },
-      {
-        day: 4,
-        title: 'Crucero por el Nilo',
-        description:
-          'Navegación entre los templos de la ribera.',
-      },
-      {
-        day: 5,
-        title: 'Asuán',
-        description:
-          'Un día en la ciudad y sus alrededores.',
-      },
-      {
-        day: 6,
-        title: 'Regreso',
-        description:
-          'Cierre del viaje y regreso.',
-      },
-    ],
-    included: [
-      'Acompañamiento de un coordinador durante el viaje.',
-      'Alojamiento según el programa que se confirme.',
-      'Tramo en crucero por el Nilo, si queda incluido en el programa final.',
-      'Desayunos.',
-    ],
-    excluded: [
-      'Vuelos, salvo que el programa confirmado los incluya.',
-      'Comidas no detalladas en el programa.',
-      'Gastos personales.',
-      'Todo lo que no esté escrito en el programa confirmado.',
-    ],
-    importantInfo:
-      'Fechas, documentación, horarios y servicios se confirman con Molinari antes de reservar. Los valores y las formas de pago se consultan directamente con la agencia.',
-    faq: [
-      {
-        question: '¿Cuáles son las próximas fechas?',
-        answer:
-          'La agencia comunica las fechas de salida cuando el programa está cerrado. Escribinos por WhatsApp y te avisamos.',
-      },
-      {
-        question: '¿El crucero por el Nilo ya está incluido?',
-        answer:
-          'Forma parte del recorrido propuesto y se confirma junto con el resto del programa.',
-      },
-      {
-        question: '¿Dónde consulto el valor y la forma de pago?',
-        answer:
-          'Escribinos por WhatsApp y te pasamos los valores y las formas de pago.',
-      },
-    ],
-    isDemo: true,
-  },
-  {
-    id: 'francia-bretana',
-    slug: 'francia-bretana',
-    title: 'Francia y Bretaña',
-    shortDescription:
-      'De París al Mont Saint-Michel, Saint-Malo y Avallon: la Francia de los grandes íconos y de los pueblos con encanto.',
-    description:
-      'Un viaje que combina la elegancia de París con la Francia más pintoresca: la abadía del Mont Saint-Michel, las murallas de Saint-Malo frente al mar y los pueblos del interior, como Avallon. Molinari te asesora en cada paso para que lo disfrutes sin preocupaciones.',
-    image: franciaCover,
-    imageAlt: 'Mont Saint-Michel iluminado al anochecer, sobre el islote y la playa.',
-    gallery: gallery([
-      [francia01, 'Mont Saint-Michel iluminado al anochecer, sobre el islote y la playa.'],
-      [francia02, 'El Gran Canal de Venecia y la basílica de Santa Maria della Salute.'],
-      [francia03, 'Aurora boreal verde sobre montañas nevadas y un lago.'],
-    ]),
-    destinations: ['París', 'Mont Saint-Michel', 'Saint-Malo', 'Avallon'],
-    departureDate: 'A confirmar',
-    duration: 'A confirmar',
-    modality: 'A confirmar',
-    accompanied: false,
-    featured: false,
-    status: 'disponible',
-    itinerary: [
-      {
-        day: 1,
-        title: 'Llegada a París',
-        description: 'Llegada y primer paseo por la ciudad.',
-      },
-      {
-        day: 2,
-        title: 'París',
-        description: 'Tiempo para el centro y sus barrios.',
-      },
-      {
-        day: 3,
-        title: 'Mont Saint-Michel',
-        description: 'Traslado y visita a la abadía y su entorno.',
-      },
-      {
-        day: 4,
-        title: 'Saint-Malo',
-        description: 'Un día en la ciudad amurallada.',
-      },
-      {
-        day: 5,
-        title: 'Avallon',
-        description: 'Escala en el interior de Francia.',
-      },
-      {
-        day: 6,
-        title: 'Cierre del recorrido',
-        description:
-          'Regreso. El punto de salida se confirma con el programa.',
-      },
-    ],
-    included: [
-      'Alojamiento según el programa que se confirme.',
-      'Traslados previstos entre las ciudades del recorrido.',
-      'Desayunos.',
-    ],
-    excluded: [
-      'Vuelos, salvo que el programa confirmado los incluya.',
-      'Comidas no detalladas en el programa.',
-      'Gastos personales.',
-      'Todo lo que no esté escrito en el programa confirmado.',
-    ],
-    importantInfo:
-      'La modalidad del viaje, las fechas y los servicios se confirman con Molinari antes de reservar. Los valores y las formas de pago se consultan directamente con la agencia.',
-    faq: [
-      {
-        question: '¿Es una salida acompañada?',
-        answer:
-          'La modalidad se confirma con la agencia. Escribinos por WhatsApp y te contamos cómo se organiza.',
-      },
-      {
-        question: '¿El itinerario es el programa final?',
-        answer:
-          'El recorrido muestra el espíritu del viaje. El programa día por día se confirma con la agencia antes de reservar.',
-      },
-      {
-        question: '¿Dónde consulto el valor y la forma de pago?',
-        answer:
-          'Escribinos por WhatsApp y te pasamos los valores y las formas de pago.',
-      },
-    ],
-    isDemo: true,
-  },
-  {
-    id: 'proximamente',
-    slug: 'proximamente',
-    title: 'Destino a confirmar',
-    shortDescription:
-      'Estamos preparando nuevas salidas. Escribinos y te avisamos apenas esté confirmado el próximo destino.',
-    description:
-      'Muy pronto se suman nuevos destinos. Escribinos y te avisamos apenas esté confirmada la próxima salida.',
-    image: placeholder,
-    imageAlt: 'Imagen ilustrativa para una próxima salida, todavía sin destino confirmado.',
-    gallery: gallery([
-      [placeholder, 'Imagen ilustrativa para una próxima salida, todavía sin destino confirmado.'],
-    ]),
-    destinations: [],
-    departureDate: 'A confirmar',
-    duration: 'A confirmar',
-    modality: 'A confirmar',
-    accompanied: false,
-    featured: false,
-    status: 'proximamente',
-    itinerary: [],
-    included: [],
-    excluded: [],
-    importantInfo:
-      'El destino, las fechas y el programa se publican cuando Molinari los confirme.',
-    faq: [],
-    isDemo: true,
+    isDemo: false,
   },
 ];
 
-// La home muestra los tres paquetes con flyer. El flag `featured` no cambia: el catálogo lo usa para ordenar.
-const featuredSlugs = ['cartagena', 'japon-nueva-york', 'europa-central'];
+// La home muestra los tres viajes, en este orden.
+const featuredSlugs = ['eslovenia-croacia-puglia', 'costa-oeste-eeuu', 'vietnam-camboya-tailandia-dubai'];
 
-// Viajes propios de Molinari, en el orden del catálogo. Los demás paquetes del archivo
-// (ejemplos y tercerizados) no se publican hasta que la agencia los confirme.
-const ownSlugs = ['japon-nueva-york', 'europa-central', 'cartagena', 'tras-la-huella-de-la-mimosa'];
+// Orden del catálogo (/paquetes).
+const ownSlugs = ['eslovenia-croacia-puglia', 'costa-oeste-eeuu', 'vietnam-camboya-tailandia-dubai'];
 const published = ownSlugs.map((slug) => packages.find((item) => item.slug === slug)).filter(Boolean);
 
 export function getAllPackages() {

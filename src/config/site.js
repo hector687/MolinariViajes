@@ -1,4 +1,4 @@
-const domain = 'molinariviajes.com.ar';
+const domain = 'molinariviajes.ar';
 
 export const site = {
   name: 'Molinari Viajes',
@@ -51,19 +51,19 @@ export const site = {
   // whatsapp: true usa el enlace general de WhatsApp.
   announcements: [
     {
-      name: 'Cartagena',
-      text: '✈ Cartagena · 7 noches all inclusive · enero y febrero 2027',
-      href: '/paquetes/cartagena',
+      name: 'Eslovenia, Croacia y la Puglia',
+      text: '✈ Eslovenia, Croacia y la Puglia · salida acompañada desde Trelew',
+      href: '/paquetes/eslovenia-croacia-puglia',
     },
     {
-      name: 'Japón y Nueva York',
-      text: '✈ Japón y Nueva York · marzo 2027',
-      href: '/paquetes/japon-nueva-york',
+      name: 'Costa Oeste de Estados Unidos',
+      text: '✈ Costa Oeste de Estados Unidos · 18 días',
+      href: '/paquetes/costa-oeste-eeuu',
     },
     {
-      name: 'Europa',
-      text: '✈ Europa · septiembre 2027',
-      href: '/paquetes/europa-central',
+      name: 'Vietnam, Camboya, Tailandia y Dubái',
+      text: '✈ Vietnam, Camboya, Tailandia y Dubái · salida acompañada',
+      href: '/paquetes/vietnam-camboya-tailandia-dubai',
     },
     {
       text: 'Consultanos por WhatsApp',
@@ -71,6 +71,6 @@ export const site = {
     },
   ],
   domain,
-  url: 'https://demomolinariviajes.vercel.app',
-  isDemo: true,
+  url: 'https://www.molinariviajes.ar',
+  isDemo: false,
 };

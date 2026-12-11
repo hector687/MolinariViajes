@@ -26,7 +26,7 @@ const packages = getAllPackages().map((pkg, i) => {
 });
 
 const description =
-  'Los viajes de Molinari Viajes: salidas grupales acompañadas desde Trelew a Japón y Nueva York, Europa, Cartagena y Gales.';
+  'Los viajes de Molinari Viajes: Eslovenia, Croacia y la Puglia, la Costa Oeste de Estados Unidos, y Vietnam, Camboya, Tailandia y Dubái. Consultá por WhatsApp.';
 ---
 
 <MainLayout title="Nuestros viajes" description={description}>
@@ -48,7 +48,7 @@ const description =
           <li class="font-semibold text-white" aria-current="page">Paquetes</li>
         </ol>
       </nav>
-      <Eyebrow tone="light" class="mt-4">Salidas 2027 desde Trelew</Eyebrow>
+      <Eyebrow tone="light" class="mt-4">Próximas salidas</Eyebrow>
       <h1
         id="paquetes-titulo"
         class="mt-3 font-display text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance md:text-[3.25rem] lg:text-[4rem]"
@@ -59,7 +59,7 @@ const description =
         Cada salida la organizamos nosotros, de principio a fin. Elegí la tuya y te contamos todo por WhatsApp.
       </p>
 
-      <ul class="mt-8 hidden gap-3 sm:grid sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-4" aria-label="Ir a un viaje">
+      <ul class="mt-8 hidden gap-3 sm:grid sm:grid-cols-3 lg:mt-10 lg:gap-4" aria-label="Ir a un viaje">
         {
           packages.map((pkg) => (
             <li>
