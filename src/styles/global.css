@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/400-italic.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@theme {
+  /* Violeta oscuro institucional: mismo matiz que #6f1075, mucho más oscuro. Texto y fondos oscuros. */
+  --color-violet-dark: #320b36;
+  /* Violeta principal del manual */
+  --color-violet: #6f1075;
+  /* Violeta intermedio: cejas y texto auxiliar sobre claro (AA en blanco, crema y lila suave). */
+  --color-violet-mid: #9a2aad;
+  /* Lila de marca del manual. 3.0:1 sobre blanco: solo acentos, textos grandes sobre oscuro y fondos suaves. */
+  --color-lilac: #cc69fc;
+  /* Lila suave: lavado del lila de marca para fondos de sección y chips */
+  --color-lilac-soft: #faf0ff;
+  /* Fondo general, tinte mínimo del violeta de marca */
+  --color-surface: #fbf8fb;
+  /* Crema del manual (#fffdd1) al 50 % con blanco, para no saturar las secciones de fondo. */
+  --color-cream: #fffee8;
+  --color-white: #ffffff;
+  /* Texto secundario, gris violeta de la misma familia */
+  --color-muted: #5a4a5e;
+  /* Acento rojo del manual. 4.43:1 sobre blanco: no usarlo en texto chico; 18 px o más en semibold, o un tono más oscuro. */
+  --color-accent: #ed0f3d;
+  /* Celestes de apoyo del manual. El claro no llega a AA sobre blanco (2.2:1): solo detalles. El profundo sí (4.93:1). */
+  --color-sky: #83b7cc;
+  --color-sky-deep: #417697;
+  /* Verde de WhatsApp. #128C4A queda en 4.31:1 con blanco y no llega a AA en texto de 16 px. */
+  --color-whatsapp: #0f7840;
+  --color-whatsapp-hover: #0d6535;
+  /* Dorado cálido: solo para estrellas de puntaje, que son decorativas (el puntaje siempre va en texto). */
+  --color-gold: #e3a008;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-card: 16px;
+  --radius-card-lg: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-rest: 0 8px 24px rgb(50 11 54 / 0.08);
+  --shadow-hover: 0 14px 32px rgb(50 11 54 / 0.14);
+  --shadow-violet: 0 8px 20px color-mix(in srgb, var(--color-violet) 22%, transparent);
+  --shadow-whatsapp: 0 8px 20px color-mix(in srgb, var(--color-whatsapp) 22%, transparent);
+
+  --container-page: 1440px;
+
+  --animate-hero-in: hero-in 0.8s ease-out both;
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-violet-dark);
+    font-family: var(--font-body);
+    line-height: 1.65;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-surface);
+    color: var(--color-violet-dark);
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+
+  p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 48rem) {
+    p {
+      font-size: 1.125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Aparición al hacer scroll. La clase .js-reveal la pone el layout solo si hay
+ * IntersectionObserver y no se pidió movimiento reducido: sin JavaScript todo se ve.
+ * Las secciones con h1 (portadas) no se animan.
+ */
+.js-reveal :is(main section:not(:has(h1)), main section:not(:has(h1)) ul.grid > li):not(.is-revealed) {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.js-reveal .is-revealing {
+  transition:
+    opacity 0.6s ease-out,
+    translate 0.6s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media print {
+  .js-reveal :is(main section, main ul.grid > li) {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .announcement-track {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  .announcement-copy[data-announcement-copy='duplicate'] {
+    display: none;
+  }
+
+  .announcement-copy {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.25rem;
+  }
+
+  .announcement-copy > li {
+    max-width: 100%;
+  }
+
+  .announcement-bar a {
+    max-width: 100%;
+    white-space: normal !important;
+    text-align: center;
+  }
+}
+
+/* Celulares con movimiento reducido: en vez de apilar todas las salidas, se muestra solo la primera. */
+@media (prefers-reduced-motion: reduce) and (max-width: 47.999rem) {
+  .announcement-copy > li:not(:first-child) {
+    display: none;
+  }
+
+  .announcement-copy > li > span[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* Fuera de @layer para ganar a las utilidades (w-max, flex) y dejar el foco a la vista. */
+.announcement-bar:focus-within .announcement-track {
+  animation: none;
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+}
+
+.announcement-bar:focus-within .announcement-copy[data-announcement-copy='duplicate'] {
+  display: none;
+}
+
+.announcement-bar:focus-within .announcement-copy {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.25rem;
+}
+
+.announcement-bar:focus-within li {
+  max-width: 100%;
+}
+
+.announcement-bar:focus-within a {
+  max-width: 100%;
+  white-space: normal !important;
+  text-align: center;
+}
+
+.announcement-bar a:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /*
+   * HERO
+   * El escenario copia la proporción de las placas (9:16 en celulares, 16:9 desde 768 px)
+   * y nunca supera el alto visible debajo del header. Si la pantalla no coincide justo
+   * con esa proporción, la placa se ve completa (contain) sobre un relleno desenfocado.
+   */
+  .hero-stage {
+    aspect-ratio: 9 / 16;
+    /* 5.25rem = alto del header (la barra de anuncios va debajo del hero). */
+    max-height: calc(100svh - 5.25rem);
+  }
+
+  /* Desde 768 px la placa ocupa todo el ancho en 16:9: se ve completa, sin recortes ni franjas. */
+  @media (min-width: 48rem) {
+    .hero-stage {
+      aspect-ratio: 16 / 9;
+      max-height: none;
+    }
+
+    .hero-promo-fill {
+      display: none;
+    }
+  }
+
+  /* Placas: fundido cruzado. */
+  .hero-slide {
+    opacity: 0;
+    z-index: 0;
+    transition: opacity var(--hero-fade-duration, 1s) ease-in-out;
+  }
+
+  .hero-slide.is-leaving {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+    z-index: 2;
+  }
+
+  /* Fila deslizable sin barra de scroll visible (se sigue pudiendo deslizar y usar con teclado). */
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Puntos de "Próximas salidas" en celulares. */
+  .packages-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-violet) 25%, transparent);
+    transition:
+      width 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .packages-dot.is-active {
+    width: 1.5rem;
+    background: var(--color-violet);
+  }
+
+  /*
+   * Relleno desenfocado de los costados: se funde hacia el violeta del sitio,
+   * así las franjas se ven como un marco y no como una imagen borrosa.
+   */
+  .hero-promo-fill {
+    filter: blur(28px) brightness(0.6) saturate(1.1);
+    scale: 1.12;
+    /* En celulares las franjas quedan arriba y abajo (videos); en pantallas anchas, a los costados. */
+    mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent);
+  }
+
+  @media (min-width: 48rem) {
+    .hero-promo-fill {
+      mask-image: linear-gradient(to right, transparent, #000 32%, #000 68%, transparent);
+    }
+  }
+
+
+  @keyframes announcement-marquee {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  .announcement-track {
+    animation: announcement-marquee 36s linear infinite;
+  }
+
+  .announcement-bar:hover .announcement-track {
+    animation-play-state: paused;
+  }
+
+  .skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 50;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
+    color: var(--color-violet-dark);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-rest);
+  }
+}

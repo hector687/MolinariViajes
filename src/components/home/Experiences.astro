@@ -1,0 +1,157 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { Expand } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import GalleryLightbox from '../react/GalleryLightbox.jsx';
+import { site } from '../../config/site.js';
+
+const modules = import.meta.glob('../../assets/images/experiences/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+  import: 'default',
+});
+
+// El orden de este objeto es el orden del mosaico y del visor.
+// focus: encuadre de la foto cuando el recorte es apaisado.
+const photoInfo = {
+  'experiencia-03.jpg': {
+    alt: 'Viajeros caminando por la explanada empedrada frente al Coliseo de Roma, en un día de sol.',
+    destination: 'Roma',
+  },
+  'experiencia-01.jpg': {
+    alt: 'Un grupo de viajeros mayores recorre a pie una calle angosta y empedrada, entre casas blancas con puertas de madera en arco.',
+    // TODO: experiencia-01.jpg — no se distingue el destino (calle blanca, puertas en arco).
+    destination: '',
+  },
+  'experiencia-04.jpg': {
+    alt: 'Visitantes en la escalinata del templo Sensō-ji de Tokio, bajo su gran farol rojo y entre el humo del incienso.',
+    destination: 'Tokio',
+  },
+  'experiencia-02.jpg': {
+    alt: 'Una pareja de viajeros consulta un mapa en una calle peatonal empedrada, entre edificios con balcones de hierro.',
+    // TODO: confirmar; el empedrado y los edificios parecen de Oporto.
+    destination: 'Portugal',
+  },
+  'experiencia-06.jpg': {
+    alt: 'Dos viajeras caminan por un callejón empedrado hacia una antigua muralla de piedra con almenas.',
+    // TODO: confirmar; la muralla parece de Toledo.
+    destination: 'España',
+    focus: 'object-[50%_70%]',
+  },
+  'experiencia-05.jpg': {
+    alt: 'Un grupo de viajeros reunido en una escalinata, a la sombra de árboles con flores blancas.',
+    // TODO: experiencia-05.jpg — no se distingue el destino (escalinata y árboles, sin un hito reconocible).
+    destination: '',
+    focus: 'object-[50%_55%]',
+  },
+};
+
+const cellSizes = '(min-width: 1024px) 440px, (min-width: 768px) 33vw, 50vw';
+
+const layout = [
+  { item: 'col-span-2 md:row-span-2', image: 'aspect-[4/3]', sizes: '(min-width: 1024px) 880px, (min-width: 768px) 66vw, 100vw' },
+  { item: '', image: 'aspect-square', sizes: cellSizes },
+  { item: '', image: 'aspect-square', sizes: cellSizes },
+  { item: '', image: 'aspect-square', sizes: cellSizes },
+  { item: '', image: 'aspect-square', sizes: cellSizes },
+  { item: 'hidden md:block', image: 'aspect-square', sizes: cellSizes },
+];
+
+const photos = Object.entries(photoInfo)
+  .map(([file, info]) => {
+    const image = Object.entries(modules).find(([path]) => path.endsWith(`/${file}`))?.[1];
+    return image ? { image, ...info } : null;
+  })
+  .filter(Boolean)
+  .slice(0, layout.length);
+
+const lightboxImages = await Promise.all(
+  photos.map(async ({ image, alt }) => {
+    const optimized = await getImage({ src: image, width: 1600, format: 'webp' });
+    return {
+      src: optimized.src,
+      alt,
+      width: optimized.attributes.width,
+      height: optimized.attributes.height,
+    };
+  }),
+);
+
+const instagramIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>`;
+---
+
+<section id="experiencias" class="scroll-mt-24 bg-white py-18 lg:py-28" aria-labelledby="experiencias-titulo">
+  <Container>
+    <div class="md:flex md:items-end md:justify-between md:gap-8">
+      <SectionHeading
+        id="experiencias-titulo"
+        eyebrow="Destinos"
+        title="Destinos que recorremos"
+        subtitle="Algunos de los lugares que visitamos en nuestras salidas."
+        class="max-w-2xl"
+      />
+      <div class="hidden shrink-0 md:block">
+        <Button href={site.instagram.url} variant="secondary">
+          <Fragment set:html={instagramIcon} />
+          Seguinos en Instagram
+        </Button>
+      </div>
+    </div>
+
+    <GalleryLightbox client:visible images={lightboxImages}>
+      {
+        photos.length > 0 && (
+          <ul class="mt-10 grid grid-cols-2 gap-4 md:mt-12 md:auto-rows-[220px] md:grid-cols-3 lg:auto-rows-[300px]">
+            {photos.map((photo, index) => (
+              <li class:list={['relative overflow-hidden rounded-card-lg bg-lilac-soft', layout[index].item]}>
+                <button
+                  type="button"
+                  data-lightbox-index={index}
+                  aria-label={`Ampliar foto: ${photo.alt}`}
+                  class="group/photo block size-full cursor-pointer focus-visible:outline-offset-[-3px]"
+                >
+                  <Image
+                    src={photo.image}
+                    alt={photo.alt}
+                    width={1280}
+                    height={Math.round((1280 * photo.image.height) / photo.image.width)}
+                    widths={[480, 800, 1280]}
+                    sizes={layout[index].sizes}
+                    loading="lazy"
+                    class:list={[
+                      'h-auto w-full object-cover md:aspect-auto md:h-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/photo:scale-105',
+                      layout[index].image,
+                      photo.focus,
+                    ]}
+                  />
+                  {photo.destination && (
+                    <span
+                      class="absolute bottom-3 left-3 rounded-pill bg-white/80 px-3 py-1.5 text-sm leading-none font-semibold text-violet-dark backdrop-blur-md md:bottom-4 md:left-4 md:text-base"
+                      aria-hidden="true"
+                    >
+                      {photo.destination}
+                    </span>
+                  )}
+                  <span
+                    class="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-full bg-white/80 text-violet-dark opacity-0 backdrop-blur-md group-hover/photo:opacity-100 group-focus-visible/photo:opacity-100 motion-safe:transition-opacity motion-safe:duration-300 md:top-4 md:right-4"
+                    aria-hidden="true"
+                  >
+                    <Expand size={20} />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </GalleryLightbox>
+
+    <div class="mt-10 md:hidden">
+      <Button href={site.instagram.url} variant="secondary" size="large" class="w-full">
+        <Fragment set:html={instagramIcon} />
+        Seguinos en Instagram
+      </Button>
+    </div>
+  </Container>
+</section>

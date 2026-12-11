@@ -1,0 +1,68 @@
+---
+// Beneficios de viajar con Molinari. Los datos de asistencia, hoteles y acompañamiento
+// salen de las placas oficiales de las salidas grupales (Japón y Europa).
+import { BedDouble, HeartHandshake, Medal, MessageCircle, Route, ShieldPlus } from '@lucide/astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const benefits = [
+  {
+    title: 'Trayectoria en Trelew',
+    description: 'Una agencia de la ciudad, con oficina a la calle en Belgrano\u00a0461.',
+    icon: Medal,
+  },
+  {
+    title: 'Viajás con Héctor y Mónica',
+    description: 'En las salidas grupales te acompañan de principio a fin.',
+    icon: HeartHandshake,
+  },
+  {
+    title: 'Atención personalizada',
+    description: 'Te asesoramos en persona y por WhatsApp, antes, durante y después del viaje.',
+    icon: MessageCircle,
+  },
+  {
+    title: 'Asistencia al viajero',
+    description: 'Las salidas grupales incluyen asistencia al viajero Coris.',
+    icon: ShieldPlus,
+  },
+  {
+    title: 'Hoteles cuatro estrellas',
+    description: 'Elegidos para que descanses bien entre una ciudad y otra.',
+    icon: BedDouble,
+  },
+  {
+    title: 'El recorrido ya está pensado',
+    description: 'Horarios, traslados y visitas organizados. Vos dedicate a disfrutar.',
+    icon: Route,
+  },
+];
+---
+
+<section class="bg-violet-dark py-18 lg:py-28" aria-labelledby="beneficios-titulo">
+  <Container>
+    <SectionHeading
+      id="beneficios-titulo"
+      eyebrow="Nuestra forma de viajar"
+      title="¿Por qué viajar con Molinari?"
+      subtitle="Lo que hace distinto viajar con una agencia de Trelew que te conoce."
+      align="center"
+      tone="light"
+    />
+    <ul class="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+      {
+        benefits.map(({ title, description, icon: Icon }) => (
+          <li class="flex h-full items-start gap-4 rounded-card-lg border border-white/10 bg-white/6 p-5 motion-safe:transition motion-safe:duration-300 motion-safe:ease-out hover:border-lilac/40 sm:flex-col sm:gap-0 sm:p-7 motion-safe:hover:-translate-y-1 lg:p-8">
+            <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-lilac/15 sm:size-14">
+              <Icon size={28} aria-hidden="true" class="size-6 text-lilac sm:size-7" />
+            </span>
+            <div>
+              <h3 class="font-display text-xl leading-snug font-bold text-white sm:mt-5">{title}</h3>
+              <p class="mt-1.5 text-base leading-relaxed text-lilac-soft sm:mt-2">{description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

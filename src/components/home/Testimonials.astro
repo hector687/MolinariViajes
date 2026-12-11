@@ -1,0 +1,158 @@
+---
+import { Quote, Star } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { site } from '../../config/site.js';
+import { testimonials } from '../../data/testimonials.js';
+
+const { google, facebook, instagram } = site.reviews;
+
+const formatRating = (value) =>
+  value.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const shortFollowers = (label) => label.replace(/^más de\s+/i, '+');
+
+const googleRating = formatRating(google.rating);
+const googleUrl =
+  google.url ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Molinari Viajes, ${site.address}`)}`;
+
+const realTestimonials = testimonials.filter((item) => item.isDemo === false);
+
+function initials(name) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+---
+
+<section class="bg-lilac-soft py-18 lg:py-28" aria-labelledby="opiniones-titulo">
+  <Container>
+    <SectionHeading
+      id="opiniones-titulo"
+      eyebrow="Opiniones"
+      title="Lo que dicen nuestros viajeros"
+      align="center"
+      class="[&>p:first-child]:text-violet"
+    />
+
+    <div class="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-5 lg:mt-14">
+      <div class="flex flex-col items-center justify-center rounded-card-lg bg-white px-6 py-10 text-center shadow-rest md:px-12 md:py-12">
+      <p class="mb-5 text-sm font-semibold tracking-[0.12em] text-muted uppercase">Calificación en Google</p>
+      <p class="font-display text-7xl leading-none font-extrabold tracking-[-0.03em] text-violet-dark">
+        {googleRating}<span class="sr-only"> de 5 en Google</span>
+      </p>
+      <div class="mt-4 flex justify-center gap-1.5" aria-hidden="true">
+        {
+          Array.from({ length: 5 }, (_, star) => (
+            <Star
+              size={28}
+              class:list={[
+                'size-7',
+                star < Math.round(google.rating) ? 'fill-gold text-gold' : 'text-lilac',
+              ]}
+            />
+          ))
+        }
+      </div>
+      <p class="mt-4 text-lg font-semibold text-violet-dark">{google.count} opiniones en Google</p>
+      <Button href={googleUrl} variant="secondary" class="mt-7 w-full sm:w-auto">
+        Leer opiniones en Google
+      </Button>
+    </div>
+
+      <ul class="grid gap-4 md:gap-5">
+      <li class="flex items-center gap-4 rounded-card-lg bg-white px-5 py-4 text-lg font-semibold text-violet-dark shadow-rest md:px-6 md:py-5">
+        <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-lilac-soft text-violet">
+          <Star size={22} aria-hidden="true" class="size-[22px] fill-current" />
+        </span>
+        <span>{formatRating(facebook.rating)}<span class="sr-only"> de 5</span> en Facebook</span>
+      </li>
+      <li class="flex items-center gap-4 rounded-card-lg bg-white px-5 py-4 text-lg font-semibold text-violet-dark shadow-rest md:px-6 md:py-5">
+        <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-lilac-soft text-violet">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="size-[22px]"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </span>
+        <span>
+          <span aria-hidden="true">{shortFollowers(facebook.followers)}</span>
+          <span class="sr-only">{facebook.followers}</span> seguidores en Facebook
+        </span>
+      </li>
+      <li class="flex items-center gap-4 rounded-card-lg bg-white px-5 py-4 text-lg font-semibold text-violet-dark shadow-rest md:px-6 md:py-5">
+        <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-lilac-soft text-violet">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="size-[22px]"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <span>
+          <span aria-hidden="true">{shortFollowers(instagram.followers)}</span>
+          <span class="sr-only">{instagram.followers} seguidores</span> en Instagram
+        </span>
+      </li>
+    </ul>
+    </div>
+
+    {
+      realTestimonials.length > 0 && (
+        <ul class="mx-auto mt-5 grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+          {realTestimonials.map((item) => (
+            <li class="h-full">
+              <figure class="flex h-full flex-col rounded-card-lg bg-white p-6 shadow-rest md:p-8">
+                <Quote size={48} aria-hidden="true" class="size-12 shrink-0 text-lilac" />
+                {Number.isFinite(item.rating) && (
+                  <p class="mt-4 flex gap-1">
+                    <span class="sr-only">Valoración: {item.rating} de 5</span>
+                    {Array.from({ length: 5 }, (_, star) => (
+                      <Star
+                        size={18}
+                        aria-hidden="true"
+                        class:list={[
+                          'size-[18px]',
+                          star < item.rating ? 'fill-gold text-gold' : 'text-lilac',
+                        ]}
+                      />
+                    ))}
+                  </p>
+                )}
+                <blockquote class="m-0 mt-4 flex-1">
+                  <p class="font-body text-lg leading-relaxed text-violet-dark italic">{item.quote}</p>
+                </blockquote>
+                <figcaption class="mt-8 flex items-center gap-4">
+                  <span
+                    class="grid size-14 shrink-0 place-items-center rounded-full bg-violet font-display text-lg font-semibold text-white"
+                    aria-hidden="true"
+                  >
+                    {initials(item.name)}
+                  </span>
+                  <span class="font-body text-lg font-semibold text-violet-dark">{item.name}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </Container>
+</section>

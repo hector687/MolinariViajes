@@ -1,0 +1,105 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import PackageCard from '../packages/PackageCard.astro';
+import { getFeaturedPackages } from '../../data/packages.js';
+
+const packages = getFeaturedPackages();
+---
+
+<section id="paquetes" class="scroll-mt-24 bg-white py-18 lg:py-28" aria-labelledby="paquetes-titulo">
+  <Container>
+    <div class="md:flex md:items-end md:justify-between md:gap-8">
+      <SectionHeading
+        id="paquetes-titulo"
+        eyebrow="Próximas salidas"
+        title="Viajes pensados para disfrutar sin preocupaciones"
+        subtitle="Elegí tu próximo destino y dejá la organización en nuestras manos."
+        class="max-w-2xl"
+      />
+      <a
+        href="/paquetes"
+        class="group/all hidden min-h-12 shrink-0 items-end gap-2 font-semibold text-violet underline-offset-4 hover:text-violet-dark hover:underline md:inline-flex"
+      >
+        Ver todos los paquetes
+        <ArrowRight
+          size={20}
+          aria-hidden="true"
+          class="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/all:translate-x-[3px]"
+        />
+      </a>
+    </div>
+
+    <!--
+      Celular: fila deslizable, una tarjeta por pantalla y la siguiente asomando.
+      Desde 768 px: grilla de 2 y de 3 columnas.
+    -->
+    <ul
+      class="hide-scrollbar -mx-5 mt-8 grid snap-x snap-mandatory auto-cols-[84%] grid-flow-col items-stretch gap-4 overflow-x-auto scroll-px-5 px-5 pt-2 pb-10 md:mx-0 md:mt-12 md:auto-cols-auto md:grid-flow-row md:grid-cols-2 md:gap-6 md:overflow-visible md:p-0 lg:grid-cols-3"
+      aria-label="Próximas salidas"
+      data-packages-track
+    >
+      {
+        packages.map((pkg) => (
+          <li class="h-full snap-start">
+            <PackageCard pkg={pkg} variant="flyer" />
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      packages.length > 1 && (
+        <div class="-mt-4 flex items-center justify-center gap-2 md:hidden" aria-hidden="true" data-packages-dots>
+          {packages.map((_, i) => (
+            <span class:list={['packages-dot', i === 0 && 'is-active']} />
+          ))}
+        </div>
+      )
+    }
+
+    <div class="mt-8 md:hidden">
+      <Button href="/paquetes" variant="secondary" size="large" class="w-full">
+        Ver todos los paquetes
+      </Button>
+    </div>
+  </Container>
+</section>
+
+<script>
+  // Puntos de la fila deslizable (solo celular): marcan qué tarjeta se está viendo.
+  const track = document.querySelector<HTMLElement>('[data-packages-track]');
+  const dots = [...document.querySelectorAll<HTMLElement>('[data-packages-dots] > span')];
+
+  if (track && dots.length) {
+    const items = [...track.children] as HTMLElement[];
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const start = track.getBoundingClientRect().left;
+      let active = 0;
+      let best = Infinity;
+      items.forEach((item, i) => {
+        const distance = Math.abs(item.getBoundingClientRect().left - start);
+        if (distance < best) {
+          best = distance;
+          active = i;
+        }
+      });
+      // Al llegar al final, el último punto queda marcado aunque la tarjeta no quede pegada al borde.
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) active = items.length - 1;
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
+    };
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+  }
+</script>

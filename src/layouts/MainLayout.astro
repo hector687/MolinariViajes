@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+import AnnouncementBar from '../components/layout/AnnouncementBar.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import { site } from '../config/site.js';
+
+// La barra de anuncios ya no va arriba: la home la pone debajo del hero. announcementTop={true} la vuelve a mostrar arriba.
+const { title, description = site.description, image, jsonLd, announcementTop = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pageTitle = path === '/' ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image || '/og-image.jpg', site.url).href;
+const [streetAddress, addressLocality, addressRegion] = site.address
+  .split(',')
+  .map((part) => part.trim());
+
+const agency = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: site.name,
+  url: site.url,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress,
+    addressLocality,
+    addressRegion,
+    addressCountry: 'AR',
+  },
+  sameAs: [site.instagram.url],
+};
+
+if (site.phones.length > 0) {
+  agency.telephone = site.phones.length === 1 ? site.phones[0] : site.phones;
+}
+
+const structuredData = [!site.isDemo && agency, jsonLd].filter(Boolean);
+
+function jsonLdScript(data) {
+  return JSON.stringify(data).replaceAll('<', '\\u003c');
+}
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {site.isDemo && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#321344" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImage} />
+    {
+      !image && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta
+            property="og:image:alt"
+            content="Molinari Viajes, agencia de turismo. Desde Trelew al mundo"
+          />
+        </>
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {
+      structuredData.map((data) => (
+        <script is:inline type="application/ld+json" set:html={jsonLdScript(data)} />
+      ))
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {announcementTop && <AnnouncementBar />}
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const root = document.documentElement;
+
+      if (root.classList.contains('js-reveal')) {
+        const reveal = (el) => {
+          el.classList.add('is-revealing', 'is-revealed');
+          const delay = parseFloat(el.style.getPropertyValue('--reveal-delay')) || 0;
+          window.setTimeout(() => el.classList.remove('is-revealing'), delay + 700);
+        };
+
+        try {
+          const targets = document.querySelectorAll(
+            'main section:not(:has(h1)), main section:not(:has(h1)) ul.grid > li',
+          );
+
+          targets.forEach((el) => {
+            if (el.matches('li')) {
+              const index = [...el.parentElement.children].indexOf(el);
+              el.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 80}ms`);
+            }
+          });
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                observer.unobserve(entry.target);
+                reveal(entry.target);
+              });
+            },
+            { rootMargin: '0px 0px -8% 0px' },
+          );
+
+          targets.forEach((el) => observer.observe(el));
+        } catch {
+          root.classList.remove('js-reveal');
+        }
+      }
+    </script>
+  </body>
+</html>

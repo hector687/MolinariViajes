@@ -1,0 +1,87 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+
+const { itinerary = [], heading = 'Itinerario', unit = 'Día' } = Astro.props;
+---
+
+{
+  itinerary.length > 0 && (
+    <section aria-labelledby="itinerario-titulo" data-itinerary>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2
+          id="itinerario-titulo"
+          class="font-display text-3xl leading-tight font-bold text-violet-dark md:text-4xl"
+        >
+          {heading}
+        </h2>
+        <Button
+          type="button"
+          variant="secondary"
+          data-itinerary-toggle
+          aria-expanded="false"
+          aria-controls="itinerario-dias"
+        >
+          Abrir todos
+        </Button>
+      </div>
+      <ol id="itinerario-dias" class="mt-8">
+        {itinerary.map((item, index) => (
+          <li class="relative pb-4 pl-16 last:pb-0 sm:pl-18">
+            {index < itinerary.length - 1 && (
+              <span
+                class="absolute top-13 -bottom-1 left-6 w-0.5 -translate-x-1/2 rounded-pill bg-lilac"
+                aria-hidden="true"
+              />
+            )}
+            <span
+              class="absolute top-1 left-0 grid size-12 place-items-center rounded-full bg-violet font-display text-lg font-bold text-white ring-4 ring-white"
+              aria-hidden="true"
+            >
+              {item.day}
+            </span>
+            <details class="group rounded-card border border-lilac-soft bg-white" open={index === 0}>
+              <summary class="flex min-h-14 cursor-pointer list-none items-center gap-4 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                <span class="min-w-0 flex-1 font-display text-xl leading-tight font-bold text-violet-dark">
+                  <span class="sr-only">{unit} {item.day}. </span>
+                  {item.title}
+                </span>
+                <ChevronDown
+                  size={24}
+                  aria-hidden="true"
+                  class="size-6 shrink-0 text-violet motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <p class="px-4 pb-4 text-lg leading-relaxed">{item.description}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<script>
+  const root = document.querySelector('[data-itinerary]');
+  const button = root?.querySelector('[data-itinerary-toggle]');
+  const items = root ? [...root.querySelectorAll('details')] : [];
+
+  if (root && button && items.length > 0) {
+    const label = () => {
+      const allOpen = items.every((item) => item.open);
+      button.textContent = allOpen ? 'Cerrar todos' : 'Abrir todos';
+      button.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    };
+
+    button.addEventListener('click', () => {
+      const shouldOpen = items.some((item) => !item.open);
+      items.forEach((item) => {
+        item.open = shouldOpen;
+      });
+      label();
+    });
+
+    items.forEach((item) => item.addEventListener('toggle', label));
+    label();
+  }
+</script>

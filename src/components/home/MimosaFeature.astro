@@ -1,0 +1,160 @@
+---
+// Gancho local: el viaje a Gales pensado para la comunidad galesa del Chubut.
+// Para sacarlo de la home, quitá <MimosaFeature /> de src/pages/index.astro.
+// Foto de fondo: los muelles de Liverpool (Albert Dock), de donde zarpó la Mimosa en 1865.
+// Para cambiarla, reemplazá src/assets/images/mimosa/liverpool-albert-dock.jpg con el mismo nombre.
+import { Image } from 'astro:assets';
+import { Anchor } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import liverpool from '../../assets/images/mimosa/liverpool-albert-dock.jpg';
+import { getPackageBySlug } from '../../data/packages.js';
+import { getInterestWhatsAppLink } from '../../lib/whatsapp.js';
+
+const pkg = getPackageBySlug('tras-la-huella-de-la-mimosa');
+
+const stops = [
+  { place: 'Liverpool', detail: 'El puerto de donde zarpó la Mimosa' },
+  { place: 'Bala', detail: 'El pueblo de Michael D. Jones' },
+  { place: 'Caernarfon', detail: 'La ciudad natal de Lewis Jones' },
+  { place: 'Península de Llŷn', detail: 'Las tierras que nombran a Puerto Madryn' },
+  { place: 'Aberystwyth', detail: 'El archivo de la colonia del Chubut' },
+  { place: 'Aberdare y Mountain Ash', detail: 'Los pueblos de los primeros colonos' },
+];
+---
+
+{
+  pkg && (
+    <section class="mimosa relative isolate overflow-hidden bg-violet-dark" aria-labelledby="mimosa-titulo">
+      {/* Foto: franja arriba en celular, fondo completo desde lg */}
+      <div class="relative aspect-square sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+        <Image
+          src={liverpool}
+          alt="Los muelles de Liverpool sobre el río Mersey, con barcos amarrados y los antiguos depósitos de ladrillo."
+          widths={[640, 960, 1280, 1920, 2560]}
+          sizes="100vw"
+          format="webp"
+          loading="lazy"
+          class="size-full object-cover object-[55%_center] lg:object-[70%_center]"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-violet-dark via-violet-dark/30 via-35% to-transparent lg:hidden"
+          aria-hidden="true"
+        />
+        <div
+          class="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-violet-dark)_0%,color-mix(in_srgb,var(--color-violet-dark)_88%,transparent)_34%,color-mix(in_srgb,var(--color-violet-dark)_35%,transparent)_60%,color-mix(in_srgb,var(--color-violet-dark)_15%,transparent)_100%)] lg:block"
+          aria-hidden="true"
+        />
+        <p class="absolute top-4 right-4 rounded-pill bg-violet-dark/70 px-3.5 py-1.5 text-sm font-medium text-white backdrop-blur-sm lg:top-auto lg:right-6 lg:bottom-6">
+          Liverpool · de acá zarpó la Mimosa en 1865
+        </p>
+      </div>
+
+      <Container class="relative -mt-24 pb-18 sm:-mt-36 lg:mt-0 lg:py-28">
+        <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)] lg:gap-16 xl:gap-24">
+          <div>
+            <SectionHeading
+              id="mimosa-titulo"
+              tone="light"
+              eyebrow="Croeso · Bienvenidos a Gales"
+              title={pkg.title}
+              subtitle="Un viaje pensado para la comunidad galesa del Chubut: Escocia, Inglaterra y Gales en 18 días. No es un recorrido de castillos, es un regreso a los lugares de donde salieron los primeros colonos."
+            />
+            <p class="mt-6 inline-flex items-center gap-2 rounded-pill border border-white/25 bg-white/10 px-4 py-2 text-base font-semibold text-white backdrop-blur-sm">
+              <span class="size-2.5 rounded-full bg-accent" aria-hidden="true" />
+              Recorrido en preparación · fechas y valor a confirmar
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href={`/paquetes/${pkg.slug}`} variant="secondary" size="large" arrow class="w-full border-white sm:w-auto">
+                Ver el recorrido
+              </Button>
+              <Button
+                href={getInterestWhatsAppLink(pkg.title)}
+                variant="whatsapp"
+                size="large"
+                class="w-full sm:w-auto"
+              >
+                Quiero que me avisen
+              </Button>
+            </div>
+          </div>
+
+          <div class="relative rounded-card-lg bg-white/95 px-7 pt-20 pb-7 shadow-[0_32px_64px_-24px_rgb(0_0_0/0.55)] backdrop-blur md:px-9 md:pt-24 md:pb-9">
+            <p
+              class="pointer-events-none absolute top-3 right-5 font-display text-[5rem] leading-none font-extrabold tracking-[-0.04em] text-lilac/25 select-none md:top-2 md:text-[6.5rem]"
+              aria-hidden="true"
+            >
+              1865
+            </p>
+            <div class="relative flex items-center gap-3 text-violet">
+              <Anchor size={26} aria-hidden="true" class="shrink-0" />
+              <p class="font-display text-lg font-bold text-violet-dark">La huella galesa del recorrido</p>
+            </div>
+            <ol class="mimosa-stops relative mt-7 space-y-5 pl-6" data-mimosa-stops>
+              <span class="mimosa-line absolute top-1 bottom-1 left-0 w-0.5 rounded-pill bg-lilac/60" aria-hidden="true" />
+              {stops.map((stop, i) => (
+                <li class="mimosa-stop relative" style={`--i:${i}`}>
+                  <span
+                    class="absolute top-1.5 -left-[1.95rem] size-3.5 rounded-full border-2 border-white bg-violet"
+                    aria-hidden="true"
+                  />
+                  <p class="font-display text-lg leading-tight font-bold text-violet-dark">{stop.place}</p>
+                  <p class="mt-0.5 text-base text-muted">{stop.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+<style>
+  /* Las paradas aparecen una por una y la línea se "dibuja" hacia abajo.
+     Solo con JS y sin "reducir movimiento" (la clase js-reveal la pone el layout). */
+  :global(.js-reveal) .mimosa-line {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.1s ease-out;
+  }
+
+  :global(.js-reveal) .mimosa-stop {
+    opacity: 0;
+    translate: -10px 0;
+    transition:
+      opacity 0.5s ease-out,
+      translate 0.5s ease-out;
+    transition-delay: calc(var(--i) * 160ms + 150ms);
+  }
+
+  :global(.js-reveal) .mimosa-stops.is-visible .mimosa-line {
+    transform: scaleY(1);
+  }
+
+  :global(.js-reveal) .mimosa-stops.is-visible .mimosa-stop {
+    opacity: 1;
+    translate: 0 0;
+  }
+</style>
+
+<script>
+  const lists = document.querySelectorAll('[data-mimosa-stops]');
+
+  if (document.documentElement.classList.contains('js-reveal') && lists.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -15% 0px' },
+    );
+    lists.forEach((list) => observer.observe(list));
+  } else {
+    lists.forEach((list) => list.classList.add('is-visible'));
+  }
+</script>

@@ -1,0 +1,203 @@
+---
+import { Image } from 'astro:assets';
+import { Clock, Mail, MapPin, Navigation, Phone } from '@lucide/astro';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import WhatsAppIcon from '../components/ui/WhatsAppIcon.astro';
+import frente from '../assets/images/agency/frente-agencia.jpg';
+import { site } from '../config/site.js';
+import { getGeneralWhatsAppLink } from '../lib/whatsapp.js';
+import MainLayout from '../layouts/MainLayout.astro';
+
+const description =
+  'Contacto de Molinari Viajes en Trelew. Consultas por WhatsApp, mail y atención en persona en Belgrano 461, Chubut.';
+const mapsQuery = `${site.name}, ${site.address}`;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapsQuery)}`;
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&z=16&hl=es&output=embed`;
+const whatsappHref = getGeneralWhatsAppLink();
+const [street, ...cityParts] = site.address.split(',').map((part) => part.trim());
+const city = cityParts.join(', ');
+const newTab = '(se abre en una ventana nueva)';
+
+const card =
+  'group flex h-full items-center gap-4 lg:flex-col lg:items-start rounded-card-lg bg-white p-5 text-violet-dark no-underline shadow-rest motion-safe:transition motion-safe:duration-200 hover:shadow-hover motion-safe:hover:-translate-y-1 md:p-6';
+const icon = 'grid size-14 shrink-0 place-items-center rounded-full bg-lilac-soft text-violet';
+const label = 'block text-sm font-medium text-muted';
+const value = 'mt-0.5 block font-display text-lg leading-snug font-bold break-words md:text-xl';
+
+function telHref(phone) {
+  return `tel:${String(phone).replace(/[^\d+]/g, '')}`;
+}
+---
+
+<MainLayout title="Contacto" description={description}>
+  <!-- Portada con la foto del local -->
+  <section class="relative isolate overflow-hidden bg-violet-dark text-white" aria-labelledby="contacto-titulo">
+    <Image
+      src={frente}
+      alt=""
+      width={1920}
+      height={Math.round((1920 * frente.height) / frente.width)}
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      priority
+      class="absolute inset-0 -z-20 size-full object-cover object-[50%_40%]"
+    />
+    <div
+      class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--color-violet-dark)_0%,color-mix(in_srgb,var(--color-violet-dark)_88%,transparent)_45%,color-mix(in_srgb,var(--color-violet-dark)_55%,transparent)_100%)]"
+      aria-hidden="true"
+    ></div>
+    <Container class="pt-10 pb-14 lg:pt-14 lg:pb-20">
+      <nav aria-label="Migas de pan">
+        <ol class="flex flex-wrap items-center gap-x-2 text-base text-lilac-soft">
+          <li>
+            <a href="/" class="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:text-white hover:underline focus-visible:outline-white">
+              Inicio
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li class="font-semibold text-white" aria-current="page">Contacto</li>
+        </ol>
+      </nav>
+      <Eyebrow tone="light" class="mt-4">Estamos en Trelew</Eyebrow>
+      <h1
+        id="contacto-titulo"
+        class="mt-3 max-w-2xl font-display text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance md:text-[3.25rem] lg:text-[4rem]"
+      >
+        Hablemos de tu <span class="text-lilac">próximo viaje</span>
+      </h1>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-white/85 lg:text-xl">
+        Escribinos por WhatsApp o vení a vernos a la oficina. Te atendemos en persona y sin apuro.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href={whatsappHref} variant="whatsapp" size="large" class="w-full focus-visible:outline-white sm:w-auto">
+          Hablar por WhatsApp
+        </Button>
+        <Button href={directionsUrl} variant="ghost-light" size="large" class="w-full sm:w-auto">
+          <Navigation size={20} aria-hidden="true" class="shrink-0" />
+          Cómo llegar
+        </Button>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Formas de contacto -->
+  <section class="bg-surface pt-12 pb-10 lg:pt-16 lg:pb-14" aria-labelledby="formas-titulo">
+    <Container>
+      <h2 id="formas-titulo" class="sr-only">Formas de contacto</h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <li>
+          <a href={whatsappHref} class={card} target="_blank" rel="noopener noreferrer">
+            <span class="grid size-14 shrink-0 place-items-center rounded-full bg-whatsapp text-white">
+              <WhatsAppIcon size={26} />
+            </span>
+            <span class="min-w-0">
+              <span class={label}>WhatsApp</span>
+              <span class={value}>{site.whatsappDisplay}</span>
+              <span class="sr-only"> {newTab}</span>
+            </span>
+          </a>
+        </li>
+        {
+          site.phones.map((phone) => (
+            <li>
+              <a href={telHref(phone)} class={card}>
+                <span class={icon}>
+                  <Phone size={26} aria-hidden="true" />
+                </span>
+                <span class="min-w-0">
+                  <span class={label}>Teléfono</span>
+                  <span class={value}>{phone}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+        {
+          site.email && (
+            <li>
+              <a href={`mailto:${site.email}`} class={card}>
+                <span class={icon}>
+                  <Mail size={26} aria-hidden="true" />
+                </span>
+                <span class="min-w-0">
+                  <span class={label}>Mail</span>
+                  <span class="mt-0.5 block font-display text-base leading-snug font-bold [overflow-wrap:anywhere] md:text-lg">{site.email}</span>
+                </span>
+              </a>
+            </li>
+          )
+        }
+        <li>
+          <a href={mapsUrl} class={card} target="_blank" rel="noopener noreferrer">
+            <span class={icon}>
+              <MapPin size={26} aria-hidden="true" />
+            </span>
+            <span class="min-w-0">
+              <span class={label}>Oficina</span>
+              <span class={value}>{street}</span>
+              <span class="block text-base text-muted">{city}</span>
+              <span class="sr-only"> {newTab}</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={site.instagram.url} class={card} target="_blank" rel="noopener noreferrer">
+            <span class={icon}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="size-[26px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span class={label}>Instagram</span>
+              <span class={value}>{site.instagram.handle}</span>
+              <span class="sr-only"> {newTab}</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </Container>
+  </section>
+
+  <!-- Mapa -->
+  <section class="bg-surface pb-18 lg:pb-28" aria-labelledby="mapa-titulo">
+    <Container>
+      <div class="overflow-hidden rounded-[1.75rem] bg-white shadow-rest lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+        <div class="p-6 md:p-10 lg:flex lg:flex-col lg:justify-center">
+          <Eyebrow>Visitanos</Eyebrow>
+          <h2 id="mapa-titulo" class="mt-3 font-display text-3xl leading-tight font-extrabold text-violet-dark md:text-4xl">
+            {street}, Trelew
+          </h2>
+          <p class="mt-3 text-lg leading-relaxed text-muted">
+            Nuestra oficina está en el centro de Trelew, a la calle. Pasá cuando quieras y vemos juntos tu próximo viaje.
+          </p>
+          <div class="mt-6 flex items-start gap-3 rounded-2xl bg-lilac-soft p-4">
+            <Clock size={22} aria-hidden="true" class="mt-0.5 shrink-0 text-violet" />
+            <p class="text-base text-violet-dark">
+              <span class="font-semibold">Horarios de atención:</span> consultalos por WhatsApp antes de venir.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <Button href={directionsUrl} size="large" class="w-full sm:w-auto lg:w-full">
+              Cómo llegar
+            </Button>
+            <Button href={mapsUrl} variant="secondary" size="large" arrow={false} class="w-full sm:w-auto lg:w-full">
+              Ver en Google Maps
+            </Button>
+          </div>
+        </div>
+        <iframe
+          title="Mapa de Molinari Viajes, Belgrano 461, Trelew"
+          src={mapEmbed}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="block h-[320px] w-full border-0 lg:h-full lg:min-h-[480px]"
+        ></iframe>
+      </div>
+    </Container>
+  </section>
+</MainLayout>

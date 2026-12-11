@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import budapest from '../../assets/images/hero/hero-budapest.jpg';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { getGeneralWhatsAppLink } from '../../lib/whatsapp.js';
+import { site } from '../../config/site.js';
+
+const [street] = site.address.split(',').map((part) => part.trim());
+---
+
+<section class="py-18 lg:py-28" aria-labelledby="cta-final-titulo">
+  <Container>
+    <div
+      class="relative isolate flex items-center justify-center overflow-hidden rounded-[28px] bg-violet-dark px-6 py-14 text-center md:px-12 lg:min-h-[400px] lg:py-16"
+    >
+      <Image
+        src={budapest}
+        alt="El Parlamento de Budapest iluminado de noche, a orillas del Danubio."
+        width={1600}
+        height={Math.round((1600 * budapest.height) / budapest.width)}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1240px) 1176px, 100vw"
+        loading="lazy"
+        class="absolute inset-0 -z-20 size-full object-cover object-[60%_70%]"
+      />
+      <div
+        class="absolute inset-0 -z-10 bg-linear-to-r from-violet-dark/80 to-violet-dark/65"
+        aria-hidden="true"
+      >
+      </div>
+
+      <div class="max-w-2xl">
+        <Eyebrow tone="light" class="justify-center text-lilac-soft!">Agencia de viajes en Trelew</Eyebrow>
+        <h2
+          id="cta-final-titulo"
+          class="mt-4 font-display text-[2rem] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-white md:text-[2.5rem] lg:text-5xl"
+        >
+          ¿Empezamos a planear tu próximo viaje?
+        </h2>
+        <p class="mx-auto mt-4 max-w-[48ch] text-lg leading-relaxed text-balance text-white">
+          Escribinos por WhatsApp o pasá por la oficina, y te ayudamos a elegir la salida ideal para vos.
+        </p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+          <Button
+            href={getGeneralWhatsAppLink()}
+            variant="whatsapp"
+            size="large"
+            class="w-full border-white/40! focus-visible:outline-white sm:w-auto"
+          >
+            Hablar por WhatsApp
+          </Button>
+          <Button href="/paquetes" variant="ghost-light" size="large" class="w-full sm:w-auto">
+            Ver paquetes
+          </Button>
+        </div>
+        <p class="mt-6 text-base text-white/85">
+          <span class="block whitespace-nowrap sm:inline">WhatsApp {site.whatsappDisplay}</span>
+          <span class="hidden sm:inline" aria-hidden="true"> · </span>
+          <span class="block whitespace-nowrap sm:inline">{street}, Trelew</span>
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>

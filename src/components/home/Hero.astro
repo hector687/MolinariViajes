@@ -1,0 +1,547 @@
+---
+import { getImage } from 'astro:assets';
+import { HeartHandshake, MapPin, Users } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { getGeneralWhatsAppLink } from '../../lib/whatsapp.js';
+
+// Placas: src/assets/images/hero/promos/desktop/<nombre>-desktop.webp (16:9, desde 768 px)
+// y src/assets/images/hero/promos/mobile/<nombre>-mobile.webp (9:16), emparejadas por nombre.
+const desktopFiles = import.meta.glob('../../assets/images/hero/promos/desktop/*.{webp,jpg,jpeg,png}', {
+  eager: true,
+  import: 'default',
+});
+const mobileFiles = import.meta.glob('../../assets/images/hero/promos/mobile/*.{webp,jpg,jpeg,png}', {
+  eager: true,
+  import: 'default',
+});
+
+function promoImage(files, name, suffix) {
+  const match = Object.entries(files).find(([path]) =>
+    new RegExp(`/${name}-${suffix}\\.(webp|jpe?g|png)$`).test(path),
+  );
+  if (!match) throw new Error(`Hero: falta la imagen ${suffix} de "${name}".`);
+  return match[1];
+}
+
+import logoTokio from '../../assets/images/hero/hero-logo-tokio.png';
+import logoTokioMobile from '../../assets/images/hero/hero-logo-tokio-mobile.png';
+
+const japon = {
+  href: '/paquetes/japon-nueva-york',
+  label: 'Ver el viaje a Japón y Nueva York, marzo 2027',
+};
+const europa = { href: '/paquetes/europa-central', label: 'Ver el viaje a Europa, septiembre 2027' };
+
+// Placa de la carpeta promos (desktop + mobile emparejadas por nombre).
+const placa = (name) => ({
+  type: 'image',
+  wideSrc: promoImage(desktopFiles, name, 'desktop'),
+  tallSrc: promoImage(mobileFiles, name, 'mobile'),
+});
+
+// Video 4:5 sin audio (public/videos/hero). Dura lo que dura el video y después pasa a la siguiente.
+const video = (file, poster) => ({ type: 'video', video: `/videos/hero/${file}.mp4`, poster });
+
+// El orden de este array es el orden del carrusel. Para sumar, sacar o reordenar, solo se toca acá.
+// desktopOnly: true → esa placa no aparece en celulares (menos de 768 px).
+const promos = [
+  {
+    ...placa('japon-nueva-york-2027'),
+    ...japon,
+    alt: 'Japón más Nueva York: salida grupal acompañada en marzo de 2027. Dos mundos, un viaje extraordinario.',
+  },
+  {
+    ...placa('japon-dos-destinos'),
+    ...japon,
+    desktopOnly: true,
+    alt: 'Japón y Nueva York: dos destinos que parecen no tener nada en común, hasta que los vivís en un mismo viaje.',
+  },
+  {
+    ...placa('japon-marzo-itinerario'),
+    ...japon,
+    alt: 'Japón más Nueva York, marzo 2027. Solicitá el itinerario completo.',
+  },
+  {
+    type: 'image',
+    wideSrc: logoTokio,
+    tallSrc: logoTokioMobile,
+    ...japon,
+    alt: 'Molinari Viajes, agencia de turismo, sobre una calle iluminada de Tokio.',
+  },
+  {
+    ...placa('japon-darumas'),
+    ...japon,
+    alt: 'El recorrido está pensado, vos dedicate a disfrutarlo. Muñecos Daruma de Japón.',
+  },
+  {
+    ...placa('japon-asistencia'),
+    ...japon,
+    alt: 'Japón y Nueva York: asistencia al viajero Coris, hoteles cuatro estrellas y acompañamiento personal de Héctor y Mónica.',
+  },
+  {
+    ...placa('europa-2027'),
+    ...europa,
+    alt: 'Europa 2027: viaje grupal acompañado en septiembre de 2027 por Viena, Berlín, Budapest, Praga, Salzburgo e Italia.',
+  },
+  {
+    ...placa('europa-ciudades'),
+    ...europa,
+    alt: 'Europa: una experiencia, distintas ciudades, infinitas historias. Fotos de Madrid, la Fontana di Trevi, Venecia y la Puerta de Brandeburgo.',
+  },
+  {
+    ...placa('europa-beneficios'),
+    ...europa,
+    alt: 'Europa: cada detalle importa. Desayuno y menú, asistencia al viajero Coris, hoteles cuatro estrellas y acompañamiento personal de Héctor y Mónica.',
+  },
+];
+
+function optimized(src, widths) {
+  return getImage({ src, widths, sizes: '100vw', format: 'webp' });
+}
+
+const slides = await Promise.all(
+  promos.map(async (promo) => {
+    if (promo.type === 'video') {
+      return { ...promo, poster: await optimized(promo.poster, [480, 720]) };
+    }
+    const [wide, tall] = await Promise.all([
+      optimized(promo.wideSrc, [960, 1280, 1600, 1920]),
+      optimized(promo.tallSrc, [480, 720, 941]),
+    ]);
+    return { ...promo, wide, tall };
+  }),
+);
+
+const total = slides.length;
+
+const trust = [
+  { icon: MapPin, label: 'Oficina en Belgrano 461, Trelew' },
+  { icon: Users, label: 'Salidas grupales acompañadas' },
+  { icon: HeartHandshake, label: 'Atención personalizada' },
+];
+
+---
+
+<section
+  class="hero relative isolate flex touch-pan-y flex-col bg-violet-dark"
+  aria-roledescription="carrusel"
+  aria-label="Próximas salidas de Molinari Viajes"
+  data-hero
+>
+  <!-- Escenario: 9:16 en celulares y 16:9 en pantallas grandes, como las placas. -->
+  <div class="hero-stage relative w-full overflow-hidden">
+    {
+      slides.map((slide, i) => (
+        <div
+          class:list={['hero-slide absolute inset-0', i === 0 && 'is-active', slide.desktopOnly && 'max-md:hidden']}
+          data-slide
+          data-desktop-only={slide.desktopOnly ? '' : undefined}
+          role="group"
+          aria-roledescription="diapositiva"
+          aria-label={`${i + 1} de ${total}`}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          inert={i !== 0}
+        >
+          <a
+            href={slide.href}
+            class="absolute inset-0 block focus-visible:outline-offset-[-6px] focus-visible:outline-white"
+          >
+            {slide.type === 'video' ? (
+              <>
+                <img
+                  src={slide.poster.src}
+                  srcset={slide.poster.srcSet.attribute}
+                  sizes="100vw"
+                  alt=""
+                  aria-hidden="true"
+                  width={slide.poster.attributes.width}
+                  height={slide.poster.attributes.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="hero-promo-fill absolute inset-0 h-full w-full object-cover"
+                />
+                <img
+                  src={slide.poster.src}
+                  srcset={slide.poster.srcSet.attribute}
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  alt={slide.alt}
+                  width={slide.poster.attributes.width}
+                  height={slide.poster.attributes.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-contain"
+                  data-promo-img
+                />
+                <!-- Sin audio ni controles: arranca cuando la diapositiva aparece y al terminar pasa a la siguiente. -->
+                <video
+                  class="absolute inset-0 h-full w-full object-contain"
+                  src={slide.video}
+                  muted
+                  playsinline
+                  preload="none"
+                  disablepictureinpicture
+                  aria-hidden="true"
+                  tabindex="-1"
+                  data-promo-video
+                />
+              </>
+            ) : (
+              <>
+                <!-- Relleno: solo se ve si la pantalla no tiene exactamente la proporción de la placa. -->
+                <picture class="absolute inset-0 block" aria-hidden="true">
+                  <source media="(min-width: 768px)" srcset={slide.wide.srcSet.attribute} sizes="100vw" />
+                  <img
+                    src={slide.tall.src}
+                    srcset={slide.tall.srcSet.attribute}
+                    sizes="100vw"
+                    alt=""
+                    width={slide.tall.attributes.width}
+                    height={slide.tall.attributes.height}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="hero-promo-fill h-full w-full object-cover"
+                  />
+                </picture>
+                <picture class="absolute inset-0 block">
+                  <source
+                    media="(min-width: 768px)"
+                    srcset={slide.wide.srcSet.attribute}
+                    sizes="100vw"
+                    fetchpriority={i === 0 ? 'high' : 'low'}
+                  />
+                  <img
+                    src={slide.tall.src}
+                    srcset={slide.tall.srcSet.attribute}
+                    sizes="100vw"
+                    alt={slide.alt}
+                    width={slide.tall.attributes.width}
+                    height={slide.tall.attributes.height}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={i === 0 ? 'high' : 'low'}
+                    decoding="async"
+                    class="relative h-full w-full object-contain"
+                    data-promo-img
+                  />
+                </picture>
+              </>
+            )}
+            <span class="sr-only">{slide.label}</span>
+          </a>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="sr-only" aria-live="polite" data-hero-live></p>
+</section>
+
+<!-- Presentación de la agencia: el H1 y los botones viven acá, sin tapar las placas. -->
+<section class="bg-violet-dark text-white" aria-labelledby="hero-titulo">
+  <Container class="pt-8 pb-12 lg:py-16">
+    <div class="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+      <div>
+        <Eyebrow tone="light">Agencia de viajes en Trelew</Eyebrow>
+        <h1
+          id="hero-titulo"
+          class="mt-3 font-display text-[2rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance lg:mt-4 lg:text-[3.25rem]"
+        >
+          Viajá con la experiencia de <span class="text-lilac">Molinari Viajes</span>
+        </h1>
+        <p class="mt-4 max-w-[34rem] text-lg leading-relaxed text-pretty text-white/85 lg:text-xl">
+          Desde Trelew al mundo, con salidas grupales acompañadas y asesoramiento personalizado en cada paso.
+        </p>
+      </div>
+      <div class="mt-7 lg:mt-0">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button
+            href="#paquetes"
+            variant="secondary"
+            size="large"
+            class="w-full border-white! focus-visible:outline-white sm:w-auto"
+          >
+            Ver paquetes
+          </Button>
+          <Button
+            href={getGeneralWhatsAppLink()}
+            variant="whatsapp"
+            size="large"
+            class="w-full focus-visible:outline-white sm:w-auto"
+          >
+            Hablar por WhatsApp
+          </Button>
+        </div>
+        <ul class="mt-6 grid gap-3 text-base leading-snug text-white/85 sm:grid-cols-2 lg:grid-cols-1">
+          {
+            trust.map(({ icon: Icon, label }) => (
+              <li class="flex items-center gap-2.5">
+                <Icon size={18} aria-hidden="true" class="shrink-0 text-lilac" />
+                {label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  // Cada placa se ve 3 segundos y cambia con un fundido de 1 segundo.
+  // Los videos duran lo que dura el video.
+  const SLIDE_DURATION_MS = 3000;
+  const FADE_DURATION_MS = 1000;
+  const SWIPE_MIN_PX = 50;
+
+  const hero = document.querySelector('[data-hero]');
+
+  if (hero instanceof HTMLElement) {
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const live = hero.querySelector<HTMLElement>('[data-hero-live]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const leaveTimers = new Map<HTMLElement, number>();
+
+    let index = 0;
+    let hovering = false;
+    let focusInside = false;
+    let holding = false;
+    let pending: number | null = null;
+
+    // Temporizador que se puede pausar y retomar sin perder el tiempo que faltaba.
+    let timer: number | undefined;
+    let startedAt = 0;
+    let remaining = SLIDE_DURATION_MS;
+
+    hero.style.setProperty('--hero-fade-duration', `${FADE_DURATION_MS}ms`);
+
+    // Las placas marcadas como "solo desktop" no entran en la rotación del celular.
+    const isEligible = (slide: HTMLElement) => desktop.matches || !slide.hasAttribute('data-desktop-only');
+    const eligibleSlides = () => slides.filter(isEligible);
+    const videoOf = (slide: HTMLElement) => slide.querySelector<HTMLVideoElement>('[data-promo-video]');
+
+    function step(from: number, direction: 1 | -1) {
+      let next = from;
+      for (let k = 0; k < slides.length; k += 1) {
+        next = (next + direction + slides.length) % slides.length;
+        if (isEligible(slides[next])) return next;
+      }
+      return from;
+    }
+
+    function relabel() {
+      const list = eligibleSlides();
+      list.forEach((slide, k) => slide.setAttribute('aria-label', `${k + 1} de ${list.length}`));
+    }
+
+    function isPaused() {
+      return reducedMotion.matches || hovering || focusInside || holding || document.hidden;
+    }
+
+    function stopTimer() {
+      videoOf(slides[index])?.pause();
+      if (timer === undefined) return;
+      window.clearTimeout(timer);
+      timer = undefined;
+      remaining = Math.max(0, remaining - (performance.now() - startedAt));
+    }
+
+    function startCountdown() {
+      if (timer !== undefined) return;
+      startedAt = performance.now();
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        show(step(index, 1));
+      }, remaining);
+    }
+
+    function startTimer() {
+      if (timer !== undefined || isPaused() || eligibleSlides().length < 2) return;
+      const video = videoOf(slides[index]);
+      if (!video) {
+        startCountdown();
+        return;
+      }
+      // Si el navegador no deja reproducir (ahorro de batería, datos), el video queda como placa de 5 s.
+      video.play().catch(() => {
+        if (!isPaused()) startCountdown();
+      });
+    }
+
+    function resetTimer() {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+      remaining = SLIDE_DURATION_MS;
+      startTimer();
+    }
+
+    function updatePaused() {
+      if (isPaused()) stopTimer();
+      else startTimer();
+    }
+
+    function preload(slide: HTMLElement) {
+      const img = slide.querySelector<HTMLImageElement>('[data-promo-img]');
+      if (img) img.loading = 'eager';
+      const video = videoOf(slide);
+      if (video && video.preload !== 'auto') video.preload = 'auto';
+    }
+
+    function show(next: number, announce = false) {
+      next = (next + slides.length) % slides.length;
+      if (next === index) return;
+
+      const target = slides[next];
+      const targetImg = target.querySelector<HTMLImageElement>('[data-promo-img]');
+
+      // Si la placa todavía no cargó, se espera para no mostrar un fondo vacío.
+      if (targetImg && !targetImg.complete) {
+        targetImg.loading = 'eager';
+        pending = next;
+        targetImg.addEventListener(
+          'load',
+          () => {
+            if (pending === next) {
+              pending = null;
+              show(next, announce);
+            }
+          },
+          { once: true },
+        );
+        return;
+      }
+
+      const current = slides[index];
+      const currentVideo = videoOf(current);
+      currentVideo?.pause();
+      current.classList.remove('is-active');
+      current.classList.add('is-leaving');
+      current.setAttribute('aria-hidden', 'true');
+      current.inert = true;
+      window.clearTimeout(leaveTimers.get(current));
+      leaveTimers.set(
+        current,
+        window.setTimeout(() => {
+          current.classList.remove('is-leaving');
+          // El video vuelve al principio recién cuando terminó el fundido.
+          if (currentVideo && !current.classList.contains('is-active')) currentVideo.currentTime = 0;
+        }, FADE_DURATION_MS + 100),
+      );
+
+      window.clearTimeout(leaveTimers.get(target));
+      target.classList.remove('is-leaving');
+      target.classList.add('is-active');
+      target.removeAttribute('aria-hidden');
+      target.inert = false;
+
+      const targetVideo = videoOf(target);
+      if (targetVideo) {
+        targetVideo.preload = 'auto';
+        if (targetVideo.ended) targetVideo.currentTime = 0;
+      }
+
+      index = next;
+      resetTimer();
+
+      // Precarga la siguiente para que el cambio sea siempre inmediato.
+      preload(slides[step(index, 1)]);
+
+      if (announce && live) {
+        const list = eligibleSlides();
+        live.textContent = `Placa ${list.indexOf(target) + 1} de ${list.length}: ${targetImg?.alt ?? ''}`;
+      }
+    }
+
+    // Al terminar un video, pasa a la siguiente (si no está en pausa).
+    slides.forEach((slide, i) => {
+      videoOf(slide)?.addEventListener('ended', () => {
+        if (i === index && !isPaused()) show(step(index, 1));
+      });
+    });
+
+    // Al cruzar los 768 px cambia qué placas rotan.
+    desktop.addEventListener('change', () => {
+      relabel();
+      if (!isEligible(slides[index])) show(step(index, 1));
+    });
+
+    // Teclado: con el foco en una placa, las flechas cambian de placa.
+    hero.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(step(index, -1), true);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(step(index, 1), true);
+      }
+    });
+
+    // Pausa mientras el mouse está encima o hay foco adentro.
+    hero.addEventListener('mouseenter', () => {
+      hovering = true;
+      updatePaused();
+    });
+    hero.addEventListener('mouseleave', () => {
+      hovering = false;
+      updatePaused();
+    });
+    hero.addEventListener('focusin', () => {
+      focusInside = true;
+      updatePaused();
+    });
+    hero.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && hero.contains(event.relatedTarget)) return;
+      focusInside = false;
+      updatePaused();
+    });
+
+    // Táctil: mantener el dedo pausa; deslizar cambia de placa.
+    let startX = 0;
+    let startY = 0;
+    let swiped = false;
+
+    hero.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      startX = event.clientX;
+      startY = event.clientY;
+      swiped = false;
+      holding = true;
+      updatePaused();
+    });
+
+    function releaseHold(event: PointerEvent) {
+      if (!holding) return;
+      holding = false;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (event.type === 'pointerup' && Math.abs(dx) > SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy)) {
+        swiped = true;
+        show(step(index, dx < 0 ? 1 : -1), true);
+      }
+      updatePaused();
+    }
+
+    window.addEventListener('pointerup', releaseHold);
+    window.addEventListener('pointercancel', releaseHold);
+
+    // Un deslizamiento no tiene que abrir el link de la placa.
+    hero.addEventListener(
+      'click',
+      (event) => {
+        if (!swiped) return;
+        swiped = false;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      true,
+    );
+
+    document.addEventListener('visibilitychange', updatePaused);
+    reducedMotion.addEventListener('change', updatePaused);
+
+    relabel();
+    preload(slides[step(index, 1)]);
+    startTimer();
+  }
+</script>

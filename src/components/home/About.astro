@@ -1,0 +1,305 @@
+---
+/*
+ * Sección "Nuestra agencia" en tres versiones. Se elige en src/pages/index.astro:
+ *   <About variant="pantalla" />    foto a sangre ocupando media pantalla (recomendada)
+ *   <About variant="panoramica" />  foto panorámica a todo el ancho con el texto en una tarjeta
+ *   <About variant="compacta" />    foto enmarcada dentro del contenedor (la anterior)
+ */
+
+import { Image, getImage } from 'astro:assets';
+import { CircleCheck, MapPin } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import frente from '../../assets/images/agency/frente-agencia.jpg';
+import interior from '../../assets/images/agency/interior-agencia.jpg';
+import frentePanoramica from '../../assets/images/agency/frente-agencia-panoramica.jpg';
+import frenteMobile from '../../assets/images/agency/frente-agencia-mobile.jpg';
+import { site } from '../../config/site.js';
+import { getGeneralWhatsAppLink } from '../../lib/whatsapp.js';
+
+const frenteAlt =
+  'Frente de Molinari Viajes en Belgrano 461, Trelew: vidriera con el logo de la agencia y afiches de sus viajes.';
+const interiorAlt = 'Sala de espera de la agencia, con un gran mapamundi en la pared y sillones.';
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Molinari Viajes, ${site.address}`)}`;
+const [street, ...cityParts] = site.address.split(',').map((part) => part.trim());
+const city = cityParts.join(', ');
+
+const highlights = [
+  'Agencia local con oficina a la calle',
+  'Te atendemos en persona y por WhatsApp',
+  'Coordinación de salidas grupales al exterior',
+];
+
+const { variant = 'pantalla' } = Astro.props;
+
+// Versión panorámica: foto vertical en celulares y panorámica desde 640 px.
+const panoWide = await getImage({ src: frentePanoramica, widths: [960, 1280, 1920, 2400], format: 'webp' });
+const panoTall = await getImage({ src: frenteMobile, widths: [480, 720, 960], format: 'webp' });
+---
+
+{
+  variant === 'pantalla' && (
+    <section id="nosotros" class="scroll-mt-24 bg-cream" aria-labelledby="nosotros-titulo">
+      <div class="grid lg:min-h-[min(88svh,860px)] lg:grid-cols-2">
+        <div class="relative">
+          <Image
+            src={frente}
+            alt={frenteAlt}
+            widths={[480, 720, 960, 1200, 1600]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            loading="lazy"
+            class="aspect-[4/3] h-full w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto"
+          />
+          <div
+            class="absolute right-4 -bottom-12 w-[40%] max-w-72 overflow-hidden rounded-2xl border-4 border-white shadow-hover sm:right-8 lg:right-auto lg:-bottom-0 lg:left-8 lg:mb-8 lg:max-w-80 xl:left-12 xl:mb-12"
+          >
+            <Image
+              src={interior}
+              alt={interiorAlt}
+              widths={[240, 360, 520]}
+              sizes="(min-width: 1024px) 320px, 40vw"
+              loading="lazy"
+              class="aspect-[4/3] h-full w-full object-cover"
+            />
+          </div>
+          <div class="absolute top-4 left-4 sm:top-6 sm:left-6 lg:top-8 lg:left-8 xl:top-12 xl:left-12">
+            <div class="flex items-center gap-3 rounded-card bg-white py-3 pr-5 pl-3 shadow-hover">
+              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac-soft">
+                <MapPin size={22} aria-hidden="true" class="text-violet" />
+              </span>
+              <p class="text-base leading-tight">
+                <span class="block font-bold text-violet-dark">{street}</span>
+                <span class="block text-muted">{city}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center px-5 pt-20 pb-16 sm:px-8 lg:px-14 lg:py-20 xl:px-20">
+          <div class="max-w-xl">
+        <SectionHeading
+          id="nosotros-titulo"
+          eyebrow="Nuestra agencia"
+          title="Una agencia con historia y confianza"
+        />
+        <div class="mt-6 space-y-4">
+          <p>
+            Molinari Viajes es una agencia de viajes y turismo de Trelew. Trabajamos con atención
+            personalizada, asesoramiento cercano y salidas acompañadas a destinos internacionales.
+          </p>
+          <p>
+            Detrás de cada viaje hay personas que organizan, explican y acompañan: antes de salir,
+            durante el recorrido y al volver.
+          </p>
+        </div>
+        <ul class="mt-7 space-y-3">
+          {
+            highlights.map((label) => (
+              <li class="flex items-start gap-3 text-[1.0625rem] leading-snug text-violet-dark md:text-lg">
+                <CircleCheck size={24} aria-hidden="true" class="mt-px size-6 shrink-0 text-violet" />
+                <span>{label}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Button href={mapsUrl} variant="secondary" size="large" icon={MapPin} class="w-full sm:w-auto">
+            Cómo llegar
+          </Button>
+          <Button href={getGeneralWhatsAppLink()} variant="whatsapp" size="large" class="w-full sm:w-auto">
+            Escribinos
+          </Button>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  variant === 'panoramica' && (
+    <section id="nosotros" class="scroll-mt-24 bg-cream pb-16 lg:pb-24" aria-labelledby="nosotros-titulo">
+      <div class="relative">
+        <picture>
+          <source media="(min-width: 640px)" srcset={panoWide.srcSet.attribute} sizes="100vw" />
+          <img
+            src={panoTall.src}
+            srcset={panoTall.srcSet.attribute}
+            sizes="100vw"
+            alt={frenteAlt}
+            width={panoTall.attributes.width}
+            height={panoTall.attributes.height}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/5] w-full object-cover object-top sm:aspect-[16/9] sm:object-center lg:aspect-auto lg:h-[min(70svh,680px)]"
+          />
+        </picture>
+        <!-- Celular y tablet: el interior va como foto chica sobre la vidriera, abajo a la derecha (sobre la vereda). -->
+        <div
+          class="absolute right-4 bottom-22 w-[40%] max-w-64 rotate-[2.5deg] overflow-hidden rounded-2xl border-4 border-white shadow-hover sm:right-6 lg:hidden"
+        >
+          <Image
+            src={interior}
+            alt={interiorAlt}
+            widths={[240, 360, 520]}
+            sizes="(min-width: 640px) 256px, 40vw"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <div class="absolute top-4 left-4 sm:top-6 sm:left-6 lg:top-8 lg:left-8">
+          <div class="flex items-center gap-3 rounded-card bg-white py-3 pr-5 pl-3 shadow-hover">
+              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac-soft">
+                <MapPin size={22} aria-hidden="true" class="text-violet" />
+              </span>
+              <p class="text-base leading-tight">
+                <span class="block font-bold text-violet-dark">{street}</span>
+                <span class="block text-muted">{city}</span>
+              </p>
+            </div>
+        </div>
+      </div>
+      <Container>
+        <div class="relative -mt-16 grid gap-8 lg:-mt-40 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10">
+          <div class="rounded-card-lg bg-white px-6 py-8 shadow-hover sm:px-9 sm:py-10 lg:px-12 lg:py-12">
+        <SectionHeading
+          id="nosotros-titulo"
+          eyebrow="Nuestra agencia"
+          title="Una agencia con historia y confianza"
+        />
+        <div class="mt-6 space-y-4">
+          <p>
+            Molinari Viajes es una agencia de viajes y turismo de Trelew. Trabajamos con atención
+            personalizada, asesoramiento cercano y salidas acompañadas a destinos internacionales.
+          </p>
+          <p>
+            Detrás de cada viaje hay personas que organizan, explican y acompañan: antes de salir,
+            durante el recorrido y al volver.
+          </p>
+        </div>
+        <ul class="mt-7 space-y-3">
+          {
+            highlights.map((label) => (
+              <li class="flex items-start gap-3 text-[1.0625rem] leading-snug text-violet-dark md:text-lg">
+                <CircleCheck size={24} aria-hidden="true" class="mt-px size-6 shrink-0 text-violet" />
+                <span>{label}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Button href={mapsUrl} variant="secondary" size="large" icon={MapPin} class="w-full sm:w-auto">
+            Cómo llegar
+          </Button>
+          <Button href={getGeneralWhatsAppLink()} variant="whatsapp" size="large" class="w-full sm:w-auto">
+            Escribinos
+          </Button>
+        </div>
+          </div>
+          <!-- Desktop: el interior acompaña a la tarjeta con su misma altura. -->
+          <figure class="relative hidden overflow-hidden rounded-card-lg border-4 border-white shadow-hover lg:block">
+            <Image
+              src={interior}
+              alt={interiorAlt}
+              widths={[520, 820]}
+              sizes="40vw"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover object-[30%_center]"
+            />
+            <figcaption class="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-[0.9375rem] font-semibold text-violet-dark shadow-rest">
+              Te esperamos en nuestra oficina
+            </figcaption>
+          </figure>
+        </div>
+      </Container>
+    </section>
+  )
+}
+{
+  variant === 'compacta' && (
+<section id="nosotros" class="scroll-mt-24 bg-cream py-18 lg:py-28" aria-labelledby="nosotros-titulo">
+  <Container>
+    <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-16 xl:gap-20">
+      <div class="relative mt-6 mb-10 lg:mt-6 lg:mr-5 lg:mb-5">
+        <div
+          class="absolute inset-0 hidden translate-x-5 translate-y-5 rounded-3xl bg-lilac lg:block"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="relative overflow-hidden rounded-3xl shadow-hover lg:-rotate-[1.5deg]">
+          <Image
+            src={frente}
+            alt={frenteAlt}
+            widths={[480, 720, 960, 1200]}
+            sizes="(min-width: 1440px) 620px, (min-width: 1024px) 45vw, 100vw"
+            loading="lazy"
+            class="aspect-[4/3] h-full w-full object-cover"
+          />
+        </div>
+        <!-- Segunda foto: el interior, superpuesta en la esquina de arriba. -->
+        <div
+          class="absolute -top-6 left-3 w-[34%] overflow-hidden rounded-2xl border-4 border-white shadow-hover sm:left-6 lg:-top-8 lg:-left-6 lg:w-[34%] lg:rotate-[2deg]"
+        >
+          <Image
+            src={interior}
+            alt={interiorAlt}
+            widths={[240, 360, 520]}
+            sizes="(min-width: 1024px) 250px, 42vw"
+            loading="lazy"
+            class="aspect-[4/3] h-full w-full object-cover"
+          />
+        </div>
+        <div
+          class="absolute right-3 -bottom-8 flex items-center gap-3 rounded-card bg-white py-3 pr-5 pl-3 shadow-hover sm:right-6 lg:-right-4 lg:bottom-8"
+        >
+          <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac-soft">
+            <MapPin size={22} aria-hidden="true" class="text-violet" />
+          </span>
+          <p class="text-base leading-tight">
+            <span class="block font-bold text-violet-dark">{street}</span>
+            <span class="block text-muted">{city}</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <SectionHeading
+          id="nosotros-titulo"
+          eyebrow="Nuestra agencia"
+          title="Una agencia con historia y confianza"
+        />
+        <div class="mt-6 space-y-4">
+          <p>
+            Molinari Viajes es una agencia de viajes y turismo de Trelew. Trabajamos con atención
+            personalizada, asesoramiento cercano y salidas acompañadas a destinos internacionales.
+          </p>
+          <p>
+            Detrás de cada viaje hay personas que organizan, explican y acompañan: antes de salir,
+            durante el recorrido y al volver.
+          </p>
+        </div>
+        <ul class="mt-7 space-y-3">
+          {
+            highlights.map((label) => (
+              <li class="flex items-start gap-3 text-[1.0625rem] leading-snug text-violet-dark md:text-lg">
+                <CircleCheck size={24} aria-hidden="true" class="mt-px size-6 shrink-0 text-violet" />
+                <span>{label}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Button href={mapsUrl} variant="secondary" size="large" icon={MapPin} class="w-full sm:w-auto">
+            Cómo llegar
+          </Button>
+          <Button href={getGeneralWhatsAppLink()} variant="whatsapp" size="large" class="w-full sm:w-auto">
+            Escribinos
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+  )
+}
