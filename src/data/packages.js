@@ -8,12 +8,12 @@ import costaOeste01 from '../assets/images/destinations/costa-oeste-eeuu/01.jpg'
 import costaOeste02 from '../assets/images/destinations/costa-oeste-eeuu/02.jpg';
 import costaOeste03 from '../assets/images/destinations/costa-oeste-eeuu/03.jpg';
 import costaOeste04 from '../assets/images/destinations/costa-oeste-eeuu/04.jpg';
-import adriaticoCover from '../assets/images/destinations/eslovenia-croacia-puglia.jpg';
-import adriatico01 from '../assets/images/destinations/eslovenia-croacia-puglia/01.jpg';
-import adriatico02 from '../assets/images/destinations/eslovenia-croacia-puglia/02.jpg';
-import adriatico03 from '../assets/images/destinations/eslovenia-croacia-puglia/03.jpg';
-import adriatico04 from '../assets/images/destinations/eslovenia-croacia-puglia/04.jpg';
-import adriatico05 from '../assets/images/destinations/eslovenia-croacia-puglia/05.jpg';
+import adriaticoCover from '../assets/images/destinations/eslovenia-croacia-puglia.webp';
+import adriatico01 from '../assets/images/destinations/eslovenia-croacia-puglia/01.webp';
+import adriatico02 from '../assets/images/destinations/eslovenia-croacia-puglia/02.webp';
+import adriatico03 from '../assets/images/destinations/eslovenia-croacia-puglia/03.webp';
+import adriatico04 from '../assets/images/destinations/eslovenia-croacia-puglia/04.webp';
+import adriatico05 from '../assets/images/destinations/eslovenia-croacia-puglia/05.webp';
 import asiaCover from '../assets/images/destinations/vietnam-camboya-tailandia-dubai.jpg';
 import asia01 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/01.jpg';
 import asia02 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/02.jpg';
@@ -47,7 +47,7 @@ const packages = [
       [adriatico02, 'Un lago de agua turquesa rodeado de montañas cubiertas de bosque.'],
       [adriatico03, 'El paseo marítimo de Bari con barcos de pescadores azules y el teatro Margherita.'],
       [adriatico04, 'Trulli de Alberobello al atardecer, con buganvilias en flor.'],
-      [adriatico05, 'Vista panorámica de Matera y sus casas de piedra al caer la tarde.'],
+      [adriatico05, 'Matera al atardecer, con sus casas de piedra sobre la quebrada.'],
     ]),
     destinations: [
       'Roma',
