@@ -3,23 +3,23 @@
 // No se publican el día por día, los horarios de vuelo, los hoteles, los precios ni las
 // políticas de cancelación: eso lo pasa Héctor por WhatsApp cuando el cliente consulta.
 // Fotos: imágenes de los destinos (sin pasajeros) tomadas de los programas de la agencia.
-import costaOesteCover from '../assets/images/destinations/costa-oeste-eeuu.jpg';
-import costaOeste01 from '../assets/images/destinations/costa-oeste-eeuu/01.jpg';
-import costaOeste02 from '../assets/images/destinations/costa-oeste-eeuu/02.jpg';
-import costaOeste03 from '../assets/images/destinations/costa-oeste-eeuu/03.jpg';
-import costaOeste04 from '../assets/images/destinations/costa-oeste-eeuu/04.jpg';
+import costaOesteCover from '../assets/images/destinations/costa-oeste-eeuu.webp';
+import costaOeste01 from '../assets/images/destinations/costa-oeste-eeuu/01.webp';
+import costaOeste02 from '../assets/images/destinations/costa-oeste-eeuu/02.webp';
+import costaOeste03 from '../assets/images/destinations/costa-oeste-eeuu/03.webp';
+import costaOeste04 from '../assets/images/destinations/costa-oeste-eeuu/04.webp';
 import adriaticoCover from '../assets/images/destinations/eslovenia-croacia-puglia.webp';
 import adriatico01 from '../assets/images/destinations/eslovenia-croacia-puglia/01.webp';
 import adriatico02 from '../assets/images/destinations/eslovenia-croacia-puglia/02.webp';
 import adriatico03 from '../assets/images/destinations/eslovenia-croacia-puglia/03.webp';
 import adriatico04 from '../assets/images/destinations/eslovenia-croacia-puglia/04.webp';
 import adriatico05 from '../assets/images/destinations/eslovenia-croacia-puglia/05.webp';
-import asiaCover from '../assets/images/destinations/vietnam-camboya-tailandia-dubai.jpg';
-import asia01 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/01.jpg';
-import asia02 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/02.jpg';
-import asia03 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/03.jpg';
-import asia04 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/04.jpg';
-import asia05 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/05.jpg';
+import asiaCover from '../assets/images/destinations/vietnam-camboya-tailandia-dubai.webp';
+import asia01 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/01.webp';
+import asia02 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/02.webp';
+import asia03 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/03.webp';
+import asia04 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/04.webp';
+import asia05 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/05.webp';
 
 function gallery(photos) {
   return photos.map(([src, alt]) => ({ src, alt }));
@@ -155,12 +155,12 @@ const packages = [
     shortDescription:
       'Dieciocho días de ruta por el oeste americano: Los Ángeles, el Gran Cañón, la Ruta 66, Las Vegas, Yosemite, San Francisco y la costa del Pacífico, con cierre en Miami Beach.',
     description:
-      'El clásico viaje por el oeste de Estados Unidos, con todo organizado. Desde Los Ángeles vamos al Gran Cañón del Colorado, pasando por tramos de la histórica Ruta 66, y seguimos a Las Vegas y la represa Hoover. Cruzamos el desierto de Nevada hacia los lagos de Mammoth y el Parque Nacional Yosemite, con sus secuoyas gigantes. Después, San Francisco y el Golden Gate, y la ruta por la costa del Pacífico: Monterey, la 17 Mile Drive, Carmel y Santa Bárbara. Volvemos a Los Ángeles para conocer Hollywood, Beverly Hills, Santa Mónica y Venice, y cerramos con unos días de playa en Miami Beach.',
+      'El clásico viaje por el oeste de Estados Unidos, con todo organizado. Desde Los Ángeles vamos al Gran Cañón del Colorado, pasando por tramos de la histórica Ruta 66, y seguimos a Las Vegas, pasando cerca de la represa Hoover. Cruzamos el desierto de Nevada hacia las montañas de California y el Parque Nacional Yosemite. Después, San Francisco y el Golden Gate, y la ruta por la costa del Pacífico: Monterey, la 17 Mile Drive, Carmel y Santa Bárbara. Volvemos a Los Ángeles para conocer Hollywood, Beverly Hills, Santa Mónica y Venice, y cerramos con unos días de playa en Miami Beach.',
     image: costaOesteCover,
-    imageAlt: 'El cartel de Hollywood sobre las colinas verdes de Los Ángeles, con cielo azul.',
+    imageAlt: 'El puente Golden Gate de San Francisco sobre la bahía, con la ciudad al fondo.',
     gallery: gallery([
-      [costaOeste01, 'El puente Golden Gate de San Francisco al atardecer.'],
-      [costaOeste02, 'Los tranvías de San Francisco subiendo por una calle empinada.'],
+      [costaOeste01, 'El cartel de Hollywood sobre las colinas verdes de Los Ángeles.'],
+      [costaOeste02, 'Los clásicos tranvías de San Francisco en una calle empinada.'],
       [costaOeste03, 'Vista nocturna del Strip de Las Vegas, con sus hoteles iluminados.'],
       [costaOeste04, 'Un sendero que atraviesa el tronco de una secuoya gigante.'],
     ]),
@@ -202,31 +202,31 @@ const packages = [
         day: 3,
         title: 'Las Vegas',
         description:
-          'Recorrido panorámico por el Strip y la calle Fremont, con tiempo libre, y visita a la represa Hoover.',
+          'Llegamos pasando cerca de la represa Hoover. Recorrido panorámico con el Caesars Palace, el famoso cartel de bienvenida, el Strip y el show de luces de la calle Fremont.',
       },
       {
         day: 4,
         title: 'Mammoth Lakes y Yosemite',
         description:
-          'El desierto de Nevada, los lagos de montaña de Mammoth y el Parque Nacional Yosemite, con sus cascadas y secuoyas.',
+          'El desierto de Nevada, una noche en Mammoth Lakes o en Oakhurst según la época del año, y la naturaleza del Parque Nacional Yosemite.',
       },
       {
         day: 5,
         title: 'San Francisco',
         description:
-          'El Golden Gate, el barrio de Fisherman’s Wharf, los tranvías y Sausalito, al otro lado de la bahía.',
+          'Twin Peaks, el Golden Gate Park, el puente Golden Gate, el barrio de Fisherman’s Wharf y Sausalito, al otro lado de la bahía.',
       },
       {
         day: 6,
         title: 'La costa del Pacífico',
         description:
-          'Monterey, la 17 Mile Drive entre Pebble Beach y Pacific Grove, Carmel y Santa Bárbara.',
+          'Monterey, la 17 Mile Drive entre Pebble Beach y Pacific Grove, el pueblo de Carmel y la misión de Santa Bárbara.',
       },
       {
         day: 7,
         title: 'Hollywood y las playas de Los Ángeles',
         description:
-          'Beverly Hills, Rodeo Drive, el Paseo de la Fama, el teatro de los Oscar, Santa Mónica, donde termina la Ruta 66, y Venice.',
+          'Beverly Hills, Rodeo Drive, el Paseo de la Fama, el teatro de los Oscar y el Teatro Chino. Y las playas: Santa Mónica, donde termina la Ruta 66, Venice y sus canales, y Marina del Rey.',
       },
       {
         day: 8,
@@ -267,7 +267,7 @@ const packages = [
     shortDescription:
       'Veinte días por el sudeste asiático: la Bahía de Halong en crucero, la Vietnam imperial, los templos de Angkor, Bangkok y el cierre en Dubái. Salida acompañada desde Argentina.',
     description:
-      'Un viaje para los que quieren conocer otro mundo, con todo resuelto. Empezamos en Hanói, con su barrio antiguo recorrido en triciclo, y pasamos una noche navegando la Bahía de Halong en un crucero con camarote de lujo. Seguimos por Hue, la antigua capital imperial, Danang con el Puente de Oro sostenido por dos manos gigantes, y Hoi An, un pueblo de faroles y casas antiguas. En Camboya visitamos los templos de Angkor y navegamos el lago Tonle Sap. En Tailandia, Bangkok: el Gran Palacio, los templos del Buda, una cena navegando el río y los famosos mercados flotante y del tren. Cerramos en Dubái y Abu Dabi, con el Burj Khalifa, la Gran Mezquita y una cena en el desierto. Viajamos con un coordinador que sale desde Argentina con el grupo.',
+      'Un viaje para los que quieren conocer otro mundo, con todo resuelto. Después de un día de descanso en Dubái, empezamos en Hanói, con su barrio antiguo recorrido en triciclo, y pasamos una noche navegando la Bahía de Halong en un crucero con camarote de lujo. Seguimos por Hue, la antigua capital imperial, Danang con el Puente de Oro sostenido por dos manos gigantes, y Hoi An, un antiguo puerto comercial de casas tradicionales. En Camboya visitamos los templos de Angkor y navegamos el lago Tonle Sap. En Tailandia, Bangkok: el Gran Palacio, los templos del Buda, una cena navegando el río, los famosos mercados flotante y del tren, y el barrio chino en tuk tuk. Cerramos en Dubái y Abu Dabi, con el Burj Khalifa, la Gran Mezquita, el Louvre de Abu Dabi y una cena en el desierto. Viajamos con un coordinador que sale desde Argentina con el grupo.',
     image: asiaCover,
     imageAlt: 'Las islas de piedra caliza cubiertas de verde en la Bahía de Halong, sobre el agua esmeralda.',
     gallery: gallery([
@@ -300,39 +300,44 @@ const packages = [
     itinerary: [
       {
         day: 1,
-        title: 'Hanói',
-        description:
-          'La capital de Vietnam: el Templo de la Literatura, el lago Hoan Kiem y el barrio antiguo recorrido en triciclo.',
+        title: 'Escala en Dubái',
+        description: 'Un día entero de descanso en Dubái para cortar el viaje antes de seguir a Vietnam.',
       },
       {
         day: 2,
+        title: 'Hanói',
+        description:
+          'La capital de Vietnam: el Mausoleo de Ho Chi Minh, la Pagoda de un solo Pilar, la pagoda de Tran Quoc, el Templo de la Literatura y el barrio antiguo recorrido en triciclo.',
+      },
+      {
+        day: 3,
         title: 'Bahía de Halong',
         description:
           'Una noche a bordo de un crucero, con camarote de lujo, navegando entre miles de islas de piedra.',
       },
       {
-        day: 3,
+        day: 4,
         title: 'Hue, Danang y Hoi An',
         description:
-          'La Ciudadela Imperial y el Río de los Perfumes, la Colina de Ba Na con el Puente de Oro, y las calles de faroles de Hoi An.',
-      },
-      {
-        day: 4,
-        title: 'Camboya: Angkor',
-        description:
-          'Los templos de Angkor Thom, Ta Prohm y Angkor Wat, y un paseo en barco por el lago Tonle Sap.',
+          'La Ciudadela Imperial y un paseo en barco por el Río de los Perfumes, la Colina de Ba Na con el Puente de Oro, la aldea agrícola de Tra Que y el casco antiguo de Hoi An con su Puente japonés.',
       },
       {
         day: 5,
-        title: 'Bangkok',
+        title: 'Camboya: Angkor',
         description:
-          'El Gran Palacio, el Buda Esmeralda y el Buda Reclinado, una cena navegando el río Chao Phraya y los mercados flotante y del tren.',
+          'Los templos de Angkor Thom, Ta Prohm y Angkor Wat, con el atardecer frente a Angkor Wat, y un paseo en barco por el lago Tonle Sap hasta una aldea flotante.',
       },
       {
         day: 6,
+        title: 'Bangkok',
+        description:
+          'El Buda de Oro, el Buda Reclinado, el Gran Palacio y el Buda Esmeralda, una cena navegando el río Chao Phraya, los mercados flotante y del tren, y el barrio chino en tuk tuk.',
+      },
+      {
+        day: 7,
         title: 'Dubái y Abu Dabi',
         description:
-          'El Burj Khalifa y la Palmera, la Gran Mezquita de Abu Dabi y una tarde de safari con cena en el desierto.',
+          'El Dubái antiguo y sus zocos, el Burj Khalifa y la Palmera, la Gran Mezquita y el Louvre de Abu Dabi, y una tarde de safari en 4x4 con cena en el desierto.',
       },
     ],
     included: [
@@ -340,18 +345,18 @@ const packages = [
       'Hoteles con desayuno, y las comidas indicadas en el programa.',
       'Una noche de crucero por la Bahía de Halong con almuerzo y cena.',
       'Traslados privados en cada destino.',
-      'Visitas con guías locales de habla hispana.',
+      'Visitas con guías locales de habla hispana y entradas a los lugares del programa.',
       'Asistencia al viajero.',
       'Coordinador acompañante desde Argentina.',
     ],
     excluded: [
       'Vuelos Trelew–Buenos Aires.',
-      'Propinas y bebidas.',
+      'Propinas, maleteros y bebidas.',
       'Excursiones opcionales.',
       'Gastos personales.',
     ],
     importantInfo:
-      'Se necesita pasaporte con vigencia mayor a 6 meses desde la fecha de regreso. Para entrar a las mezquitas de Emiratos hay que llevar ropa larga y holgada; las mujeres, además, un pañuelo para cubrir el cabello.',
+      'Se necesita pasaporte con vigencia mayor a 6 meses desde la fecha de regreso. Para entrar a las mezquitas de Emiratos hay que llevar ropa larga y holgada; las mujeres, además, un pañuelo para cubrir el cabello. En el Gran Palacio de Bangkok también se pide pantalón largo y mangas que cubran el codo.',
     faq: [
       {
         question: '¿Viajo solo o acompañado?',
@@ -366,7 +371,7 @@ const packages = [
       {
         question: '¿El vuelo desde Trelew está incluido?',
         answer:
-          'El tramo Trelew–Buenos Aires no está incluido, pero te lo podemos sumar junto con una noche de hotel en Buenos Aires si la necesitás.',
+          'El tramo Trelew–Buenos Aires no está incluido. Te lo cotizamos aparte, y si querés también una noche de hotel en Buenos Aires con traslados.',
       },
       consultaFaq,
     ],
