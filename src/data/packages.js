@@ -20,6 +20,12 @@ import asia02 from '../assets/images/destinations/vietnam-camboya-tailandia-duba
 import asia03 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/03.webp';
 import asia04 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/04.webp';
 import asia05 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/05.webp';
+import liverpoolCover from '../assets/images/mimosa/liverpool-albert-dock.jpg';
+import gales01 from '../assets/images/destinations/escocia-inglaterra-gales/01.webp';
+import gales02 from '../assets/images/destinations/escocia-inglaterra-gales/02.webp';
+import gales03 from '../assets/images/destinations/escocia-inglaterra-gales/03.webp';
+import gales04 from '../assets/images/destinations/escocia-inglaterra-gales/04.webp';
+import gales05 from '../assets/images/destinations/escocia-inglaterra-gales/05.webp';
 
 function gallery(photos) {
   return photos.map(([src, alt]) => ({ src, alt }));
@@ -377,13 +383,175 @@ const packages = [
     ],
     isDemo: false,
   },
+  {
+    id: 'tras-la-huella-de-la-mimosa',
+    slug: 'tras-la-huella-de-la-mimosa',
+    title: 'Escocia, Inglaterra y Gales',
+    shortDescription:
+      'Tras la huella de la Mimosa: 18 días por Edimburgo, las Tierras Altas, Liverpool, Gales de norte a sur y Londres, en un viaje pensado para la comunidad galesa del Chubut.',
+    description:
+      'Este no es un recorrido de castillos: es un viaje de regreso. Escocia e Inglaterra enmarcan el viaje, con Edimburgo, las Tierras Altas, el Lago Ness, Glasgow y el Distrito de los Lagos. Después llega el corazón: Liverpool, el puerto de donde zarpó la Mimosa en 1865; Bala, donde Michael D. Jones soñó una Gales al otro lado del océano; Caernarfon, la ciudad natal de Lewis Jones; la península de Llŷn, de donde viene el nombre de Puerto Madryn; la Biblioteca Nacional de Gales, que guarda la memoria de la colonia, y los valles mineros de donde salieron los primeros colonos. Cerramos con Stonehenge y Londres. Viajamos en un grupo propio, en bus privado y con guía acompañante de habla hispana.',
+    image: liverpoolCover,
+    imageAlt: 'Los muelles de Liverpool sobre el río Mersey, de donde zarpó la Mimosa en 1865.',
+    gallery: gallery([
+      [gales01, 'El Castillo de Edimburgo sobre la roca, visto desde los jardines de Princes Street.'],
+      [gales02, 'La Ciudad Vieja de Edimburgo al atardecer, con el castillo y Arthur’s Seat al fondo.'],
+      [gales03, 'El castillo de Caernarfon reflejado en el agua, con barcos en el puerto.'],
+      [gales04, 'El Parlamento y el Big Ben de Londres junto al Támesis, al atardecer.'],
+      [gales05, 'La bahía de Porthdinllaen, en la península de Llŷn, con casitas blancas frente al mar.'],
+    ]),
+    destinations: [
+      'Edimburgo',
+      'Tierras Altas',
+      'Inverness',
+      'Lago Ness',
+      'Glasgow',
+      'Distrito de los Lagos',
+      'Liverpool',
+      'Bala',
+      'Caernarfon',
+      'Península de Llŷn',
+      'Aberystwyth',
+      'Cardiff',
+      'Stonehenge',
+      'Londres',
+    ],
+    departureDate: 'Fines de junio de 2027',
+    departureSummary: 'Junio 2027',
+    duration: '18 días',
+    modality: 'Grupo con guía en español',
+    accompanied: false,
+    featured: false,
+    status: 'disponible',
+    story: [
+      {
+        place: 'Liverpool',
+        text: 'El punto de partida de toda la historia. De su puerto zarpó la Mimosa el 28 de mayo de 1865, y ahí vivían los organizadores de la emigración, entre ellos Lewis Jones. El grupo tendrá un momento de homenaje propio frente al Mersey, y recorreremos las Welsh Streets, el barrio de calles con nombres galeses donde está Madryn Street.',
+      },
+      {
+        place: 'Bala',
+        text: 'El pueblo de Michael D. Jones, el pastor que imaginó una pequeña Gales más allá de Gales. De esa idea nació la colonia del Chubut, y de Bala salieron también algunas familias de la Mimosa.',
+      },
+      {
+        place: 'Caernarfon y la península de Llŷn',
+        text: 'La ciudad natal de Lewis Jones, que le da nombre a Trelew, y las tierras de Love Jones-Parry, que le dio nombre a Puerto Madryn. En Nant Gwrtheyrn se enseña y se cuida la lengua galesa.',
+      },
+      {
+        place: 'Aberystwyth',
+        text: 'La Biblioteca Nacional de Gales guarda la colección más importante sobre la colonia: libros, cartas, fotografías y los ejemplares de Y Drafod, el periódico en galés que fundó Lewis Jones en la Patagonia.',
+      },
+      {
+        place: 'Aberdare y Mountain Ash',
+        text: 'Los dos pueblos del valle del Cynon que más pasajeros aportaron a la Mimosa. Muy cerca, la mina Big Pit muestra el trabajo que muchos de ellos dejaron atrás.',
+      },
+      {
+        place: 'Cardiff',
+        text: 'El museo St Fagans reúne capillas, escuelas, granjas y casas de obreros traídas piedra por piedra de todo el país: la Gales que dejaron los colonos.',
+      },
+    ],
+    itineraryHeading: 'El recorrido',
+    itineraryUnit: 'Etapa',
+    itinerary: [
+      {
+        day: 1,
+        title: 'Edimburgo',
+        description:
+          'La Royal Mile, el Castillo de Edimburgo por dentro, el Palacio de Holyrood y la Ciudad Nueva, con un día libre para recorrerla a tu ritmo.',
+      },
+      {
+        day: 2,
+        title: 'Las Tierras Altas',
+        description:
+          'Pitlochry y una destilería de whisky, el Parque Nacional de Cairngorms, Culloden e Inverness. Después, el Lago Ness y el Castillo de Urquhart, el valle de Glencoe y el Lago Lomond.',
+      },
+      {
+        day: 3,
+        title: 'Glasgow y el Distrito de los Lagos',
+        description:
+          'La catedral y la Necrópolis de Glasgow, y una navegación por el lago Windermere, el más grande de Inglaterra.',
+      },
+      {
+        day: 4,
+        title: 'Liverpool, el puerto de la Mimosa',
+        description:
+          'Uno de los días centrales del viaje: los muelles del Royal Albert Dock, el homenaje del grupo frente al Mersey y las Welsh Streets.',
+      },
+      {
+        day: 5,
+        title: 'Gales del norte',
+        description:
+          'El acueducto de Pontcysyllte, Bala, el castillo de Caernarfon, la península de Llŷn, Nant Gwrtheyrn y las montañas de Eryri.',
+      },
+      {
+        day: 6,
+        title: 'Aberystwyth',
+        description:
+          'Una presentación dedicada a la colonia en la Biblioteca Nacional de Gales y el funicular de Constitution Hill sobre la bahía.',
+      },
+      {
+        day: 7,
+        title: 'Los valles del sur y Cardiff',
+        description:
+          'Aberdare y Mountain Ash, la mina Big Pit, el museo St Fagans y la bahía de Cardiff.',
+      },
+      {
+        day: 8,
+        title: 'Stonehenge y Londres',
+        description:
+          'El círculo de piedras de Stonehenge y el cierre en Londres, con una visita guiada y tiempo libre.',
+      },
+    ],
+    included: [
+      '17 noches de hotel con desayuno diario.',
+      'Cuatro cenas en Gales.',
+      'Bus privado para el grupo.',
+      'Guía acompañante de habla hispana.',
+      'Traslados de llegada en Edimburgo y de salida en Londres.',
+      'Entradas: Castillo de Edimburgo, destilería de whisky, navegación por el lago Windermere, castillo de Caernarfon, Biblioteca Nacional de Gales y funicular, mina Big Pit y Stonehenge.',
+      'Visita guiada de Londres.',
+    ],
+    excluded: [
+      'Vuelos internacionales (te los cotizamos aparte).',
+      'Seguro de asistencia al viajero (es obligatorio).',
+      'Autorización electrónica de viaje (ETA).',
+      'Comidas no indicadas y bebidas.',
+      'Excursiones opcionales.',
+      'Propinas, maleteros y tasas turísticas.',
+    ],
+    importantInfo:
+      'El grupo llega a Edimburgo el 29 de junio y regresa desde Londres el 16 de julio de 2027. Se necesita pasaporte con 6 meses de vigencia posteriores al regreso, la autorización electrónica de viaje (ETA) del Reino Unido, que se tramita online antes de viajar, y un seguro de asistencia al viajero.',
+    faq: [
+      {
+        question: '¿Por qué es un viaje especial para el Chubut?',
+        answer:
+          'Cada parada en Gales y en Liverpool está elegida por su vínculo con la colonia galesa: el puerto de la Mimosa, el pueblo de Michael D. Jones, la ciudad de Lewis Jones, las tierras de Madryn y el archivo de la colonia en la Biblioteca Nacional de Gales.',
+      },
+      {
+        question: '¿Hay excursiones opcionales?',
+        answer:
+          'Sí: el Castillo de Stirling y los Kelpies, el tren de montaña al Snowdon, una noche galesa con coro y una escapada a Oxford. Se contratan aparte y dependen de la disponibilidad.',
+      },
+      {
+        question: '¿Qué documentación necesito?',
+        answer:
+          'Pasaporte con 6 meses de vigencia posteriores al regreso y la ETA del Reino Unido, que se tramita online antes de viajar. Te ayudamos con el trámite.',
+      },
+      consultaFaq,
+    ],
+    isDemo: false,
+  },
 ];
 
 // La home muestra los tres viajes, en este orden.
 const featuredSlugs = ['eslovenia-croacia-puglia', 'costa-oeste-eeuu', 'vietnam-camboya-tailandia-dubai'];
 
 // Orden del catálogo (/paquetes).
-const ownSlugs = ['eslovenia-croacia-puglia', 'costa-oeste-eeuu', 'vietnam-camboya-tailandia-dubai'];
+const ownSlugs = [
+  'eslovenia-croacia-puglia',
+  'costa-oeste-eeuu',
+  'vietnam-camboya-tailandia-dubai',
+  'tras-la-huella-de-la-mimosa',
+];
 const published = ownSlugs.map((slug) => packages.find((item) => item.slug === slug)).filter(Boolean);
 
 export function getAllPackages() {

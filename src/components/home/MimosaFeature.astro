@@ -10,7 +10,7 @@ import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import liverpool from '../../assets/images/mimosa/liverpool-albert-dock.jpg';
 import { getPackageBySlug } from '../../data/packages.js';
-import { getInterestWhatsAppLink } from '../../lib/whatsapp.js';
+import { getPackageWhatsAppLink } from '../../lib/whatsapp.js';
 
 const pkg = getPackageBySlug('tras-la-huella-de-la-mimosa');
 
@@ -58,24 +58,24 @@ const stops = [
               id="mimosa-titulo"
               tone="light"
               eyebrow="Croeso · Bienvenidos a Gales"
-              title={pkg.title}
+              title="Tras la huella de la Mimosa"
               subtitle="Un viaje pensado para la comunidad galesa del Chubut: Escocia, Inglaterra y Gales en 18 días. No es un recorrido de castillos, es un regreso a los lugares de donde salieron los primeros colonos."
             />
             <p class="mt-6 inline-flex items-center gap-2 rounded-pill border border-white/25 bg-white/10 px-4 py-2 text-base font-semibold text-white backdrop-blur-sm">
               <span class="size-2.5 rounded-full bg-accent" aria-hidden="true" />
-              Recorrido en preparación · fechas y valor a confirmar
+              Salida grupal · junio de 2027 · 18 días
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button href={`/paquetes/${pkg.slug}`} variant="secondary" size="large" arrow class="w-full border-white sm:w-auto">
-                Ver el recorrido
+                Ver el viaje
               </Button>
               <Button
-                href={getInterestWhatsAppLink(pkg.title)}
+                href={getPackageWhatsAppLink(pkg.title)}
                 variant="whatsapp"
                 size="large"
                 class="w-full sm:w-auto"
               >
-                Quiero que me avisen
+                Consultar por WhatsApp
               </Button>
             </div>
           </div>

@@ -66,6 +66,11 @@ export const site = {
       href: '/paquetes/vietnam-camboya-tailandia-dubai',
     },
     {
+      name: 'Escocia, Inglaterra y Gales',
+      text: '✈ Tras la huella de la Mimosa · Escocia, Inglaterra y Gales · junio 2027',
+      href: '/paquetes/tras-la-huella-de-la-mimosa',
+    },
+    {
       text: 'Consultanos por WhatsApp',
       whatsapp: true,
     },
