@@ -1,18 +1,21 @@
 ---
-// Catálogo: los viajes propios de Molinari, cada uno como una ficha grande que alterna
-// foto e información. Los paquetes se cargan en src/data/packages.js.
+// Catálogo: arriba las próximas salidas (fichas grandes que alternan foto e información)
+// y abajo los viajes que Molinari ya hizo. Los viajes se cargan en src/data/packages.js.
 import { Image } from 'astro:assets';
-import { Calendar, Clock, MapPin, Sparkles, Users } from '@lucide/astro';
+import { Calendar, Clock, History, MapPin, Sparkles, Users } from '@lucide/astro';
 import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
-import { getAllPackages } from '../../data/packages.js';
+import PastTrips from '../../components/packages/PastTrips.astro';
+import { getCurrentPackages, getPastTrips } from '../../data/packages.js';
 import { getGeneralWhatsAppLink, getPackageWhatsAppLink } from '../../lib/whatsapp.js';
 import MainLayout from '../../layouts/MainLayout.astro';
 
 const isPending = (value) => !value || value === 'A confirmar';
 
-const packages = getAllPackages().map((pkg, i) => {
+const pastCount = getPastTrips().length;
+
+const packages = getCurrentPackages().map((pkg, i) => {
   const inPreparation = pkg.status === 'proximamente';
   return {
     ...pkg,
@@ -26,7 +29,7 @@ const packages = getAllPackages().map((pkg, i) => {
 });
 
 const description =
-  'Los viajes de Molinari Viajes: Eslovenia, Croacia y la Puglia, la Costa Oeste de Estados Unidos, Vietnam, Camboya, Tailandia y Dubái, y Escocia, Inglaterra y Gales tras la huella de la Mimosa. Consultá por WhatsApp.';
+  'Próximas salidas grupales de Molinari Viajes: Japón y Nueva York (marzo 2027), Escocia, Inglaterra e Irlanda (junio 2027) y Europa Central (septiembre 2027). También, los viajes que ya hicimos. Consultá por WhatsApp.';
 ---
 
 <MainLayout title="Nuestros viajes" description={description}>
@@ -84,12 +87,32 @@ const description =
             </li>
           ))
         }
+        {
+          pastCount > 0 && (
+            <li>
+              <a
+                href="#viajes-realizados"
+                class="group flex h-full items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-3 pr-4 motion-safe:transition hover:border-lilac/60 hover:bg-white/10 focus-visible:outline-white"
+              >
+                <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-lilac sm:size-14">
+                  <History size={26} aria-hidden="true" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block font-display text-base leading-tight font-bold text-white sm:text-lg">
+                    Viajes que ya hicimos
+                  </span>
+                  <span class="mt-0.5 block text-sm text-lilac-soft">{pastCount} recorridos para consultar</span>
+                </span>
+              </a>
+            </li>
+          )
+        }
       </ul>
     </Container>
   </section>
 
   <!-- Fichas de cada viaje -->
-  <section class="bg-surface py-14 lg:py-24" aria-label="Listado de viajes">
+  <section class="bg-surface py-14 lg:py-24" aria-label="Próximas salidas">
     <Container>
       <ol class="space-y-16 lg:space-y-28">
         {
@@ -204,8 +227,11 @@ const description =
     </Container>
   </section>
 
+  <!-- Viajes ya realizados -->
+  <PastTrips class="bg-white" />
+
   <!-- Viaje a medida -->
-  <section class="bg-surface pb-18 lg:pb-28" aria-labelledby="propuesta-titulo">
+  <section class="bg-white pb-18 lg:pb-28" aria-labelledby="propuesta-titulo">
     <Container>
       <div class="relative isolate overflow-hidden rounded-[1.75rem] bg-violet-dark px-6 py-12 text-center text-white md:px-12 md:py-14">
         <div class="absolute -bottom-24 -left-24 -z-10 size-72 rounded-full bg-violet-mid/40 blur-3xl" aria-hidden="true"></div>

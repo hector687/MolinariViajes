@@ -1,5 +1,6 @@
 ---
-import { Info } from '@lucide/astro';
+import { History, Info } from '@lucide/astro';
+import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
 import PackageDepartures from '../../components/packages/PackageDepartures.astro';
 import PackageFacts from '../../components/packages/PackageFacts.astro';
@@ -12,7 +13,8 @@ import PackageRelated from '../../components/packages/PackageRelated.astro';
 import PackageServices from '../../components/packages/PackageServices.astro';
 import PackageSidebar from '../../components/packages/PackageSidebar.astro';
 import { site } from '../../config/site.js';
-import { getAllPackages, getRelatedPackages } from '../../data/packages.js';
+import { getAllPackages, getCurrentPackages, getPastTrips } from '../../data/packages.js';
+import { getPastTripWhatsAppLink } from '../../lib/whatsapp.js';
 import MainLayout from '../../layouts/MainLayout.astro';
 
 export function getStaticPaths() {
@@ -25,8 +27,11 @@ export function getStaticPaths() {
 }
 
 const { pkg } = Astro.props;
-const related = getRelatedPackages(pkg.slug)
-  .filter((item) => item.slug !== 'proximamente')
+const isPast = pkg.trip === 'realizado';
+// Ficha de un viaje vigente: las otras próximas salidas y después los viajes realizados.
+// Ficha de un viaje realizado: primero las próximas salidas, que son las que se venden.
+const related = [...getCurrentPackages(), ...(isPast ? [] : getPastTrips())]
+  .filter((item) => item.slug !== pkg.slug)
   .slice(0, 3);
 // La caja solo se muestra si le sirve al viajero, no si únicamente avisa que el contenido es de ejemplo.
 const hasUsefulInfo =
@@ -72,6 +77,40 @@ const touristTrip = {
     <Container class="pt-12 pb-18 lg:pt-16 lg:pb-28">
       <div class="lg:grid lg:grid-cols-3 lg:items-start lg:gap-10">
         <div class="space-y-16 lg:col-span-2 lg:space-y-24">
+          {
+            isPast && (
+              <section
+                class="rounded-card-lg bg-cream px-5 py-6 md:px-8 md:py-8"
+                aria-labelledby="viaje-realizado-titulo"
+              >
+                <div class="flex items-start gap-4">
+                  <History size={32} aria-hidden="true" class="size-8 shrink-0 text-violet" />
+                  <div>
+                    <h2
+                      id="viaje-realizado-titulo"
+                      class="font-display text-2xl leading-tight font-bold text-violet-dark md:text-3xl"
+                    >
+                      Un viaje que ya hicimos
+                    </h2>
+                    <p class="mt-3">
+                      Este recorrido ya lo hicimos con un grupo de Molinari Viajes. Lo dejamos acá para que
+                      conozcas cómo viajamos. Si te gustaría hacerlo, escribinos y vemos si lo podemos volver a
+                      armar.
+                    </p>
+                    <Button
+                      href={getPastTripWhatsAppLink(pkg.title)}
+                      variant="whatsapp"
+                      size="large"
+                      class="mt-5 w-full sm:w-auto"
+                    >
+                      Quiero hacer este viaje
+                    </Button>
+                  </div>
+                </div>
+              </section>
+            )
+          }
+
           <section aria-labelledby="sobre-viaje-titulo">
             <h2 id="sobre-viaje-titulo" class={sectionTitle}>Sobre este viaje</h2>
             <p class="mt-4 max-w-3xl">{pkg.description}</p>
@@ -94,41 +133,13 @@ const touristTrip = {
             )
           }
 
-          {
-            Array.isArray(pkg.story) && pkg.story.length > 0 && (
-              <section
-                class="rounded-card-lg bg-cream px-5 py-7 md:px-8 md:py-9"
-                aria-labelledby="huella-titulo"
-              >
-                <h2 id="huella-titulo" class={sectionTitle}>
-                  La huella galesa del recorrido
-                </h2>
-                <p class="mt-3 max-w-2xl text-lg text-muted">
-                  Cada parada en Gales y en Liverpool está elegida por su vínculo con la colonia del Chubut.
-                </p>
-                <ol class="mt-7 space-y-6 border-l-2 border-lilac pl-6">
-                  {pkg.story.map((stop) => (
-                    <li class="relative">
-                      <span
-                        class="absolute top-1.5 -left-[1.95rem] size-3.5 rounded-full border-2 border-white bg-violet"
-                        aria-hidden="true"
-                      />
-                      <h3 class="font-display text-xl font-bold text-violet-dark">{stop.place}</h3>
-                      <p class="mt-1.5">{stop.text}</p>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )
-          }
-
-          <PackageDepartures departures={pkg.departures} />
+          {!isPast && <PackageDepartures departures={pkg.departures} />}
           <PackageItinerary
             itinerary={pkg.itinerary}
             heading={pkg.itineraryHeading}
             unit={pkg.itineraryUnit}
           />
-          <PackageServices included={pkg.included} excluded={pkg.excluded} />
+          <PackageServices included={pkg.included} excluded={pkg.excluded} past={isPast} />
           <PackageGallery gallery={pkg.gallery} />
 
           {
@@ -150,14 +161,18 @@ const touristTrip = {
             )
           }
 
-          <PackageFaq faq={pkg.faq} />
+          {!isPast && <PackageFaq faq={pkg.faq} />}
         </div>
 
         <PackageSidebar pkg={pkg} />
       </div>
     </Container>
 
-    <PackageRelated packages={related} />
+    <PackageRelated
+      packages={related}
+      eyebrow={isPast ? 'Próximas salidas' : 'Más viajes'}
+      title={isPast ? 'Los viajes que estamos armando ahora' : 'Otros viajes que te pueden interesar'}
+    />
   </article>
   <PackageMobileBar pkg={pkg} />
 </MainLayout>

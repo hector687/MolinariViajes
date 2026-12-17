@@ -2,10 +2,11 @@
 import { MapPin, Phone } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import { site } from '../../config/site.js';
-import { getPackageWhatsAppLink } from '../../lib/whatsapp.js';
+import { getTripWhatsAppLink } from '../../lib/whatsapp.js';
 
 const { pkg } = Astro.props;
-const whatsappHref = getPackageWhatsAppLink(pkg.title);
+const whatsappHref = getTripWhatsAppLink(pkg);
+const isPast = pkg.trip === 'realizado';
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${site.address}`)}`;
 const shortAddress = site.address.split(',').slice(0, 2).map((part) => part.trim()).join(', ');
 const isPending = (value) => !value || value === 'A confirmar';
@@ -16,7 +17,10 @@ const modality = isPending(pkg.modality) ? [] : [{ label: 'Modalidad', value: pk
 const facts = datesPending
   ? [{ label: 'Fechas', value: 'Consultá disponibilidad' }, ...modality]
   : [
-      !isPending(pkg.departureDate) && { label: 'Fecha de salida', value: pkg.departureDate },
+      !isPending(pkg.departureDate) && {
+        label: isPast ? 'Época del viaje' : 'Fecha de salida',
+        value: pkg.departureDate,
+      },
       isPending(pkg.departureDate) && {
         label: 'Fechas',
         value: pkg.status === 'proximamente' ? 'En preparación' : 'Consultá disponibilidad',
@@ -47,7 +51,11 @@ function telHref(phone) {
         }
       </dl>
       <p class="mt-4 leading-relaxed">
-        Consultá disponibilidad, itinerario completo y formas de pago.
+        {
+          isPast
+            ? 'Este viaje ya lo hicimos. Si te interesa, consultanos y vemos si lo podemos volver a armar.'
+            : 'Consultá disponibilidad, itinerario completo y formas de pago.'
+        }
       </p>
       <Button href={whatsappHref} variant="whatsapp" size="large" class="mt-6 w-full">
         Consultar por WhatsApp

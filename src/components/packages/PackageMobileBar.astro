@@ -1,9 +1,9 @@
 ---
 import Button from '../ui/Button.astro';
-import { getPackageWhatsAppLink } from '../../lib/whatsapp.js';
+import { getTripWhatsAppLink } from '../../lib/whatsapp.js';
 
 const { pkg } = Astro.props;
-const whatsappHref = getPackageWhatsAppLink(pkg.title);
+const whatsappHref = getTripWhatsAppLink(pkg);
 ---
 
 <div

@@ -8,6 +8,10 @@ import { site } from './src/config/site.js';
 // https://astro.build/config
 export default defineConfig({
   site: site.url,
+  // El viaje "Tras la huella de la Mimosa" (con Gales) se reemplazó por Escocia, Inglaterra e Irlanda.
+  redirects: {
+    '/paquetes/tras-la-huella-de-la-mimosa': '/paquetes/escocia-inglaterra-irlanda',
+  },
   integrations: [
     react(),
     sitemap({

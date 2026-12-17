@@ -51,24 +51,19 @@ export const site = {
   // whatsapp: true usa el enlace general de WhatsApp.
   announcements: [
     {
-      name: 'Eslovenia, Croacia y la Puglia',
-      text: '✈ Eslovenia, Croacia y la Puglia · salida acompañada desde Trelew',
-      href: '/paquetes/eslovenia-croacia-puglia',
+      name: 'Japón y Nueva York',
+      text: '✈ Japón y Nueva York · salida acompañada · marzo 2027',
+      href: '/paquetes/japon-nueva-york',
     },
     {
-      name: 'Costa Oeste de Estados Unidos',
-      text: '✈ Costa Oeste de Estados Unidos · 18 días',
-      href: '/paquetes/costa-oeste-eeuu',
+      name: 'Escocia, Inglaterra e Irlanda',
+      text: '✈ Escocia, Inglaterra e Irlanda · salida grupal acompañada · junio 2027',
+      href: '/paquetes/escocia-inglaterra-irlanda',
     },
     {
-      name: 'Vietnam, Camboya, Tailandia y Dubái',
-      text: '✈ Vietnam, Camboya, Tailandia y Dubái · salida acompañada',
-      href: '/paquetes/vietnam-camboya-tailandia-dubai',
-    },
-    {
-      name: 'Escocia, Inglaterra y Gales',
-      text: '✈ Tras la huella de la Mimosa · Escocia, Inglaterra y Gales · junio 2027',
-      href: '/paquetes/tras-la-huella-de-la-mimosa',
+      name: 'Europa Central',
+      text: '✈ Europa Central · Berlín, Praga, Budapest, Viena y Múnich · septiembre 2027',
+      href: '/paquetes/europa-central-2027',
     },
     {
       text: 'Consultanos por WhatsApp',

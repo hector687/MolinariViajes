@@ -1,15 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import { Calendar, Users } from '@lucide/astro';
+import { Calendar, History, Users } from '@lucide/astro';
 import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
-import { getPackageWhatsAppLink } from '../../lib/whatsapp.js';
+import { getTripWhatsAppLink } from '../../lib/whatsapp.js';
 
 const { pkg, variant = 'horizontal' } = Astro.props;
 const vertical = variant === 'vertical';
 const flyer = variant === 'flyer';
 const href = `/paquetes/${pkg.slug}`;
-const whatsappHref = getPackageWhatsAppLink(pkg.title);
+const whatsappHref = getTripWhatsAppLink(pkg);
+const isPast = pkg.trip === 'realizado';
+const dateLabel = isPast ? 'Época del viaje:' : 'Fecha de salida:';
 const hasPage = pkg.slug !== 'proximamente';
 const inPreparation = pkg.status === 'proximamente' && hasPage;
 const isComing = pkg.status === 'proximamente' && !hasPage;
@@ -92,7 +94,7 @@ const buttonArrow = 'motion-safe:group-hover/card:[&_.lucide-arrow-right]:transl
           </h3>
           <p class="mt-1 flex items-center gap-2 text-base text-white">
             <Calendar size={18} aria-hidden="true" class="shrink-0 text-lilac-soft" />
-            {hasDate && <span class="sr-only">Fecha de salida:</span>}
+            {hasDate && <span class="sr-only">{dateLabel}</span>}
             {dateText}
           </p>
         </div>
@@ -121,11 +123,18 @@ const buttonArrow = 'motion-safe:group-hover/card:[&_.lucide-arrow-right]:transl
     ]}
   >
     {
-      pkg.accompanied && (
+      isPast ? (
         <Badge class="gap-1.5 bg-white! text-violet-dark! shadow-rest">
-          <Users size={18} aria-hidden="true" class="shrink-0" />
-          Salida acompañada
+          <History size={18} aria-hidden="true" class="shrink-0" />
+          Viaje realizado
         </Badge>
+      ) : (
+        pkg.accompanied && (
+          <Badge class="gap-1.5 bg-white! text-violet-dark! shadow-rest">
+            <Users size={18} aria-hidden="true" class="shrink-0" />
+            Salida acompañada
+          </Badge>
+        )
       )
     }
     {isLastSpots && <Badge class="bg-lilac! text-violet-dark!">Últimos lugares</Badge>}
@@ -153,7 +162,7 @@ const buttonArrow = 'motion-safe:group-hover/card:[&_.lucide-arrow-right]:transl
           </p>
           <p class="mt-4 flex items-center gap-2 text-[1.0625rem] text-violet-dark">
             <Calendar size={20} aria-hidden="true" class="shrink-0 text-violet-mid" />
-            {hasDate && <span class="sr-only">Fecha de salida:</span>}
+            {hasDate && <span class="sr-only">{dateLabel}</span>}
             {dateText}
           </p>
         </>

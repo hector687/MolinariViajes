@@ -21,3 +21,15 @@ export function getInterestWhatsAppLink(packageName) {
     `Hola, vi en la página web de Molinari Viajes el viaje ${packageName} y quiero que me avisen cuando estén confirmadas las fechas y el valor. Muchas gracias.`,
   );
 }
+
+// Viajes ya realizados: la consulta es si se puede volver a armar.
+export function getPastTripWhatsAppLink(packageName) {
+  return buildWhatsAppLink(
+    `Hola, vi en la página web de Molinari Viajes el viaje ${packageName} que ya hicieron y me gustaría saber si lo pueden volver a armar. Muchas gracias.`,
+  );
+}
+
+/** Enlace de consulta según el tipo de viaje (vigente o realizado). */
+export function getTripWhatsAppLink(pkg) {
+  return pkg?.trip === 'realizado' ? getPastTripWhatsAppLink(pkg.title) : getPackageWhatsAppLink(pkg.title);
+}

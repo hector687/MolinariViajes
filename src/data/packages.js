@@ -1,4 +1,10 @@
 // Paquetes publicados en la web oficial de Molinari Viajes.
+// Hay dos tipos (campo `trip`):
+//   - 'vigente': próximas salidas que se venden ahora.
+//   - 'realizado': viajes que Molinari ya hizo. Quedan en la web como experiencia, para que
+//     la gente consulte si se pueden volver a armar. Su ficha usa textos en pasado.
+// Para pasar un viaje de vigente a realizado, alcanza con cambiar `trip` y moverlo de lista
+// al final de este archivo.
 // Criterio: se muestra la idea del viaje, los lugares, lo que incluye y la época de salida.
 // No se publican el día por día, los horarios de vuelo, los hoteles, los precios ni las
 // políticas de cancelación: eso lo pasa Héctor por WhatsApp cuando el cliente consulta.
@@ -20,12 +26,19 @@ import asia02 from '../assets/images/destinations/vietnam-camboya-tailandia-duba
 import asia03 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/03.webp';
 import asia04 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/04.webp';
 import asia05 from '../assets/images/destinations/vietnam-camboya-tailandia-dubai/05.webp';
-import liverpoolCover from '../assets/images/mimosa/liverpool-albert-dock.jpg';
-import gales01 from '../assets/images/destinations/escocia-inglaterra-gales/01.webp';
-import gales02 from '../assets/images/destinations/escocia-inglaterra-gales/02.webp';
-import gales03 from '../assets/images/destinations/escocia-inglaterra-gales/03.webp';
-import gales04 from '../assets/images/destinations/escocia-inglaterra-gales/04.webp';
-import gales05 from '../assets/images/destinations/escocia-inglaterra-gales/05.webp';
+import britanicas01 from '../assets/images/destinations/escocia-inglaterra-irlanda/01.webp';
+import britanicas02 from '../assets/images/destinations/escocia-inglaterra-irlanda/02.webp';
+import britanicas03 from '../assets/images/destinations/escocia-inglaterra-irlanda/03.webp';
+import japonCover from '../assets/images/destinations/japon-nueva-york.jpg';
+import japon01 from '../assets/images/destinations/japon-nueva-york/01.jpg';
+import japon02 from '../assets/images/destinations/japon-nueva-york/02.jpg';
+import japon03 from '../assets/images/destinations/japon-nueva-york/03.jpg';
+import japon04 from '../assets/images/destinations/japon-nueva-york/04.jpg';
+import europaCover from '../assets/images/destinations/europa-central-2027.webp';
+import europa01 from '../assets/images/destinations/europa-central-2027/01.webp';
+import europa02 from '../assets/images/destinations/europa-central-2027/02.webp';
+import europa03 from '../assets/images/destinations/europa-central-2027/03.webp';
+import europa04 from '../assets/images/destinations/europa-central-2027/04.webp';
 
 function gallery(photos) {
   return photos.map(([src, alt]) => ({ src, alt }));
@@ -41,9 +54,10 @@ const packages = [
   {
     id: 'eslovenia-croacia-puglia',
     slug: 'eslovenia-croacia-puglia',
+    trip: 'realizado',
     title: 'Eslovenia, Croacia y la Puglia',
     shortDescription:
-      'Veinte días por el Adriático, de Roma a Dubrovnik y de vuelta por el sur de Italia: lagos, ciudades amuralladas, los trulli de Alberobello y Matera. Salida acompañada desde Trelew.',
+      'Veinte días por el Adriático, de Roma a Dubrovnik y de vuelta por el sur de Italia: lagos, ciudades amuralladas, los trulli de Alberobello y Matera. Lo hicimos con salida acompañada desde Trelew.',
     description:
       'Un viaje que da la vuelta completa al mar Adriático. Arrancamos en Roma, subimos en tren de alta velocidad hasta Trieste y cruzamos a Eslovenia para conocer la Gruta de Postumia y Liubliana. En Croacia recorremos Zagreb, los lagos y cascadas de Plitvice, Split y Dubrovnik, la perla amurallada. De ahí cruzamos en ferry, de noche, hasta Bari, y nos tomamos el tiempo de recorrer la Puglia: Lecce, Otranto, los trulli de Alberobello, las casas en la roca de Matera y unos días de descanso frente al mar. Terminamos en Roma. Viajamos acompañados desde Trelew, de principio a fin.',
     image: adriaticoCover,
@@ -157,6 +171,7 @@ const packages = [
   {
     id: 'costa-oeste-eeuu',
     slug: 'costa-oeste-eeuu',
+    trip: 'realizado',
     title: 'Costa Oeste de Estados Unidos',
     shortDescription:
       'Dieciocho días de ruta por el oeste americano: Los Ángeles, el Gran Cañón, la Ruta 66, Las Vegas, Yosemite, San Francisco y la costa del Pacífico, con cierre en Miami Beach.',
@@ -269,9 +284,10 @@ const packages = [
   {
     id: 'vietnam-camboya-tailandia-dubai',
     slug: 'vietnam-camboya-tailandia-dubai',
+    trip: 'realizado',
     title: 'Vietnam, Camboya, Tailandia y Dubái',
     shortDescription:
-      'Veinte días por el sudeste asiático: la Bahía de Halong en crucero, la Vietnam imperial, los templos de Angkor, Bangkok y el cierre en Dubái. Salida acompañada desde Argentina.',
+      'Veinte días por el sudeste asiático: la Bahía de Halong en crucero, la Vietnam imperial, los templos de Angkor, Bangkok y el cierre en Dubái. Lo hicimos con salida acompañada desde Argentina.',
     description:
       'Un viaje para los que quieren conocer otro mundo, con todo resuelto. Después de un día de descanso en Dubái, empezamos en Hanói, con su barrio antiguo recorrido en triciclo, y pasamos una noche navegando la Bahía de Halong en un crucero con camarote de lujo. Seguimos por Hue, la antigua capital imperial, Danang con el Puente de Oro sostenido por dos manos gigantes, y Hoi An, un antiguo puerto comercial de casas tradicionales. En Camboya visitamos los templos de Angkor y navegamos el lago Tonle Sap. En Tailandia, Bangkok: el Gran Palacio, los templos del Buda, una cena navegando el río, los famosos mercados flotante y del tren, y el barrio chino en tuk tuk. Cerramos en Dubái y Abu Dabi, con el Burj Khalifa, la Gran Mezquita, el Louvre de Abu Dabi y una cena en el desierto. Viajamos con un coordinador que sale desde Argentina con el grupo.',
     image: asiaCover,
@@ -384,157 +400,220 @@ const packages = [
     isDemo: false,
   },
   {
-    id: 'tras-la-huella-de-la-mimosa',
-    slug: 'tras-la-huella-de-la-mimosa',
-    title: 'Escocia, Inglaterra y Gales',
+    id: 'escocia-inglaterra-irlanda',
+    slug: 'escocia-inglaterra-irlanda',
+    trip: 'vigente',
+    title: 'Escocia, Inglaterra e Irlanda',
     shortDescription:
-      'Tras la huella de la Mimosa: 18 días por Edimburgo, las Tierras Altas, Liverpool, Gales de norte a sur y Londres, en un viaje pensado para la comunidad galesa del Chubut.',
+      'Londres, las Tierras Altas de Escocia, los paisajes costeros de Irlanda del Norte y del Sur y ciudades llenas de historia. Salida grupal acompañada en junio de 2027.',
     description:
-      'Este no es un recorrido de castillos: es un viaje de regreso. Escocia e Inglaterra enmarcan el viaje, con Edimburgo, las Tierras Altas, el Lago Ness, Glasgow y el Distrito de los Lagos. Después llega el corazón: Liverpool, el puerto de donde zarpó la Mimosa en 1865; Bala, donde Michael D. Jones soñó una Gales al otro lado del océano; Caernarfon, la ciudad natal de Lewis Jones; la península de Llŷn, de donde viene el nombre de Puerto Madryn; la Biblioteca Nacional de Gales, que guarda la memoria de la colonia, y los valles mineros de donde salieron los primeros colonos. Cerramos con Stonehenge y Londres. Viajamos en un grupo propio, en bus privado y con guía acompañante de habla hispana.',
-    image: liverpoolCover,
-    imageAlt: 'Los muelles de Liverpool sobre el río Mersey, de donde zarpó la Mimosa en 1865.',
+      'Un viaje por las islas británicas en tres partes. En Escocia, montañas, valles y rutas donde el paisaje se lleva todas las miradas. En Inglaterra, Londres, una ciudad donde cada calle tiene algo para contar. Y en Irlanda, un recorrido por Irlanda del Norte y del Sur, entre historia, naturaleza y paisajes costeros. Salimos en grupo en junio de 2027 y viajamos acompañados de principio a fin.',
+    image: britanicas01,
+    imageAlt: 'El Castillo de Edimburgo sobre la roca, visto desde los jardines de Princes Street.',
+    // TODO: sumar fotos de Irlanda (del Norte y del Sur) cuando las pase la agencia.
     gallery: gallery([
-      [gales01, 'El Castillo de Edimburgo sobre la roca, visto desde los jardines de Princes Street.'],
-      [gales02, 'La Ciudad Vieja de Edimburgo al atardecer, con el castillo y Arthur’s Seat al fondo.'],
-      [gales03, 'El castillo de Caernarfon reflejado en el agua, con barcos en el puerto.'],
-      [gales04, 'El Parlamento y el Big Ben de Londres junto al Támesis, al atardecer.'],
-      [gales05, 'La bahía de Porthdinllaen, en la península de Llŷn, con casitas blancas frente al mar.'],
+      [britanicas01, 'El Castillo de Edimburgo sobre la roca, visto desde los jardines de Princes Street.'],
+      [britanicas02, 'La Ciudad Vieja de Edimburgo al atardecer, con el castillo y Arthur’s Seat al fondo.'],
+      [britanicas03, 'El Parlamento y el Big Ben de Londres junto al Támesis, al atardecer.'],
     ]),
-    destinations: [
-      'Edimburgo',
-      'Tierras Altas',
-      'Inverness',
-      'Lago Ness',
-      'Glasgow',
-      'Distrito de los Lagos',
-      'Liverpool',
-      'Bala',
-      'Caernarfon',
-      'Península de Llŷn',
-      'Aberystwyth',
-      'Cardiff',
-      'Stonehenge',
-      'Londres',
-    ],
-    departureDate: 'Fines de junio de 2027',
+    destinations: ['Escocia', 'Tierras Altas', 'Inglaterra', 'Londres', 'Irlanda del Norte', 'Irlanda del Sur'],
+    departureDate: 'Junio de 2027',
     departureSummary: 'Junio 2027',
-    duration: '18 días',
-    modality: 'Grupo con guía en español',
-    accompanied: false,
-    featured: false,
+    duration: 'A confirmar',
+    modality: 'Salida grupal acompañada',
+    accompanied: true,
+    featured: true,
     status: 'disponible',
-    story: [
+    itineraryHeading: 'Lo que vamos a recorrer',
+    itineraryUnit: 'Destino',
+    itinerary: [
       {
-        place: 'Liverpool',
-        text: 'El punto de partida de toda la historia. De su puerto zarpó la Mimosa el 28 de mayo de 1865, y ahí vivían los organizadores de la emigración, entre ellos Lewis Jones. El grupo tendrá un momento de homenaje propio frente al Mersey, y recorreremos las Welsh Streets, el barrio de calles con nombres galeses donde está Madryn Street.',
+        day: 1,
+        title: 'Escocia',
+        description:
+          'Las Tierras Altas: montañas, valles y rutas donde el paisaje se lleva todas las miradas, y ciudades llenas de historia.',
       },
       {
-        place: 'Bala',
-        text: 'El pueblo de Michael D. Jones, el pastor que imaginó una pequeña Gales más allá de Gales. De esa idea nació la colonia del Chubut, y de Bala salieron también algunas familias de la Mimosa.',
+        day: 2,
+        title: 'Inglaterra',
+        description: 'Londres, una ciudad donde cada calle tiene algo para contar.',
       },
       {
-        place: 'Caernarfon y la península de Llŷn',
-        text: 'La ciudad natal de Lewis Jones, que le da nombre a Trelew, y las tierras de Love Jones-Parry, que le dio nombre a Puerto Madryn. En Nant Gwrtheyrn se enseña y se cuida la lengua galesa.',
-      },
-      {
-        place: 'Aberystwyth',
-        text: 'La Biblioteca Nacional de Gales guarda la colección más importante sobre la colonia: libros, cartas, fotografías y los ejemplares de Y Drafod, el periódico en galés que fundó Lewis Jones en la Patagonia.',
-      },
-      {
-        place: 'Aberdare y Mountain Ash',
-        text: 'Los dos pueblos del valle del Cynon que más pasajeros aportaron a la Mimosa. Muy cerca, la mina Big Pit muestra el trabajo que muchos de ellos dejaron atrás.',
-      },
-      {
-        place: 'Cardiff',
-        text: 'El museo St Fagans reúne capillas, escuelas, granjas y casas de obreros traídas piedra por piedra de todo el país: la Gales que dejaron los colonos.',
+        day: 3,
+        title: 'Irlanda del Norte y del Sur',
+        description: 'Un recorrido entre historia, naturaleza, acantilados y paisajes costeros.',
       },
     ],
+    included: [],
+    excluded: [],
+    importantInfo:
+      'Para entrar al Reino Unido (Escocia, Inglaterra e Irlanda del Norte) se necesita pasaporte vigente y la autorización electrónica de viaje (ETA), que se tramita online antes de viajar. El recorrido completo, la duración, el valor y las formas de pago te los pasa Héctor por WhatsApp o en la oficina.',
+    faq: [
+      {
+        question: '¿Viajamos acompañados?',
+        answer:
+          'Sí. Es una salida grupal acompañada por Molinari Viajes, de principio a fin.',
+      },
+      {
+        question: '¿Qué documentación necesito?',
+        answer:
+          'Pasaporte vigente y la ETA del Reino Unido, que se tramita online antes de viajar. Para Irlanda del Sur, con pasaporte argentino no hace falta visa en viajes de turismo. Te ayudamos con los trámites.',
+      },
+      consultaFaq,
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'japon-nueva-york',
+    slug: 'japon-nueva-york',
+    trip: 'vigente',
+    title: 'Japón y Nueva York',
+    shortDescription:
+      'Veintiún días entre Nueva York y lo mejor de Japón: Tokio, el Monte Fuji, Kioto, Nara, Hiroshima y Miyajima, en tren bala y con acompañamiento de Molinari.',
+    description:
+      'Un viaje que une dos mundos. Empezamos y terminamos en Nueva York, y en el medio recorremos Japón con guías de habla hispana: Tokio y sus templos, el Monte Fuji, un hotel tradicional japonés, los torii de Kioto, los ciervos de Nara y la isla sagrada de Miyajima. Entre ciudades viajamos en tren bala y las valijas grandes van por separado, para que el recorrido sea más liviano. Salida grupal en marzo de 2027, acompañada por Héctor y Mónica.',
+    image: japonCover,
+    imageAlt: 'Un gran torii rojo junto a la estatua de piedra de un zorro, en el santuario Fushimi Inari de Kioto.',
+    gallery: gallery([
+      [japon01, 'El sendero de torii rojos del santuario Fushimi Inari, en Kioto.'],
+      [japon02, 'El cruce peatonal de Shibuya, en Tokio, visto desde arriba, entre carteles luminosos.'],
+      [japon03, 'Los rascacielos de Manhattan reflejados en un lago de Central Park, en Nueva York.'],
+      [japon04, 'El puente de Manhattan entre los edificios de ladrillo de Brooklyn, en Nueva York.'],
+    ]),
+    destinations: ['Nueva York', 'Tokio', 'Hakone', 'Kioto', 'Nara', 'Hiroshima', 'Miyajima'],
+    departureDate: 'Marzo de 2027',
+    departureSummary: 'Marzo 2027',
+    duration: '21 días',
+    modality: 'Salida acompañada',
+    accompanied: true,
+    featured: true,
+    status: 'disponible',
+    // Resumen por etapas: el itinerario día por día lo pasa la agencia cuando la contactan.
     itineraryHeading: 'El recorrido',
     itineraryUnit: 'Etapa',
     itinerary: [
       {
         day: 1,
-        title: 'Edimburgo',
+        title: 'Salida desde Argentina',
         description:
-          'La Royal Mile, el Castillo de Edimburgo por dentro, el Palacio de Holyrood y la Ciudad Nueva, con un día libre para recorrerla a tu ritmo.',
+          'Salida grupal desde Buenos Aires, con la opción de sumar el tramo desde Trelew.',
       },
       {
         day: 2,
-        title: 'Las Tierras Altas',
+        title: 'Nueva York',
         description:
-          'Pitlochry y una destilería de whisky, el Parque Nacional de Cairngorms, Culloden e Inverness. Después, el Lago Ness y el Castillo de Urquhart, el valle de Glencoe y el Lago Lomond.',
+          'Primera parada en la Gran Manzana, alojados a metros de Times Square y a pocas cuadras de Central Park.',
       },
       {
         day: 3,
-        title: 'Glasgow y el Distrito de los Lagos',
+        title: 'Tokio',
         description:
-          'La catedral y la Necrópolis de Glasgow, y una navegación por el lago Windermere, el más grande de Inglaterra.',
+          'Templos, barrios tradicionales y modernos, y el museo de arte digital teamLab Borderless, donde las paredes reaccionan a tu presencia.',
       },
       {
         day: 4,
-        title: 'Liverpool, el puerto de la Mimosa',
+        title: 'Hakone y el Monte Fuji',
         description:
-          'Uno de los días centrales del viaje: los muelles del Royal Albert Dock, el homenaje del grupo frente al Mersey y las Welsh Streets.',
+          'Navegación por el Lago Ashi con el Fuji de fondo y noches en un hotel tradicional japonés.',
       },
       {
         day: 5,
-        title: 'Gales del norte',
+        title: 'Kioto y Nara',
         description:
-          'El acueducto de Pontcysyllte, Bala, el castillo de Caernarfon, la península de Llŷn, Nant Gwrtheyrn y las montañas de Eryri.',
+          'Los miles de torii rojos de Fushimi Inari, el bosque de bambú, el Pabellón Dorado, el barrio de las geishas y los ciervos de Nara.',
       },
       {
         day: 6,
-        title: 'Aberystwyth',
-        description:
-          'Una presentación dedicada a la colonia en la Biblioteca Nacional de Gales y el funicular de Constitution Hill sobre la bahía.',
+        title: 'Hiroshima y Miyajima',
+        description: 'La isla sagrada y su torii que parece flotar sobre el mar, y el Parque de la Paz.',
       },
       {
         day: 7,
-        title: 'Los valles del sur y Cardiff',
+        title: 'Regreso por Nueva York',
         description:
-          'Aberdare y Mountain Ash, la mina Big Pit, el museo St Fagans y la bahía de Cardiff.',
-      },
-      {
-        day: 8,
-        title: 'Stonehenge y Londres',
-        description:
-          'El círculo de piedras de Stonehenge y el cierre en Londres, con una visita guiada y tiempo libre.',
+          'Recorrido guiado por Manhattan con visita a la Estatua de la Libertad, y tiempo libre para museos, compras o Broadway.',
       },
     ],
     included: [
-      '17 noches de hotel con desayuno diario.',
-      'Cuatro cenas en Gales.',
-      'Bus privado para el grupo.',
-      'Guía acompañante de habla hispana.',
-      'Traslados de llegada en Edimburgo y de salida en Londres.',
-      'Entradas: Castillo de Edimburgo, destilería de whisky, navegación por el lago Windermere, castillo de Caernarfon, Biblioteca Nacional de Gales y funicular, mina Big Pit y Stonehenge.',
-      'Visita guiada de Londres.',
+      'Pasajes aéreos internacionales.',
+      'Hoteles de cuatro estrellas con desayuno diario.',
+      'En Japón, almuerzos y cenas según el programa.',
+      'Excursiones con guías de habla hispana.',
+      'Tren bala entre ciudades de Japón.',
+      'Traslado de las valijas grandes dentro de Japón.',
+      'Asistencia al viajero Coris.',
+      'Acompañamiento de Héctor y Mónica durante todo el viaje.',
     ],
-    excluded: [
-      'Vuelos internacionales (te los cotizamos aparte).',
-      'Seguro de asistencia al viajero (es obligatorio).',
-      'Autorización electrónica de viaje (ETA).',
-      'Comidas no indicadas y bebidas.',
-      'Excursiones opcionales.',
-      'Propinas, maleteros y tasas turísticas.',
-    ],
+    excluded: ['Comidas no indicadas en el programa.', 'Gastos personales.'],
     importantInfo:
-      'El grupo llega a Edimburgo el 29 de junio y regresa desde Londres el 16 de julio de 2027. Se necesita pasaporte con 6 meses de vigencia posteriores al regreso, la autorización electrónica de viaje (ETA) del Reino Unido, que se tramita online antes de viajar, y un seguro de asistencia al viajero.',
+      'El itinerario completo día por día, los hoteles, el valor y las formas de pago te los pasamos por WhatsApp o en la oficina.',
     faq: [
       {
-        question: '¿Por qué es un viaje especial para el Chubut?',
+        question: '¿Cuándo sale el grupo?',
         answer:
-          'Cada parada en Gales y en Liverpool está elegida por su vínculo con la colonia galesa: el puerto de la Mimosa, el pueblo de Michael D. Jones, la ciudad de Lewis Jones, las tierras de Madryn y el archivo de la colonia en la Biblioteca Nacional de Gales.',
-      },
-      {
-        question: '¿Hay excursiones opcionales?',
-        answer:
-          'Sí: el Castillo de Stirling y los Kelpies, el tren de montaña al Snowdon, una noche galesa con coro y una escapada a Oxford. Se contratan aparte y dependen de la disponibilidad.',
+          'En marzo de 2027, con salida grupal desde Buenos Aires y la opción de sumar el tramo desde Trelew. Escribinos y te pasamos las fechas exactas.',
       },
       {
         question: '¿Qué documentación necesito?',
         answer:
-          'Pasaporte con 6 meses de vigencia posteriores al regreso y la ETA del Reino Unido, que se tramita online antes de viajar. Te ayudamos con el trámite.',
+          'Pasaporte vigente y visa de Estados Unidos. Para Japón, con pasaporte argentino no hace falta visa en viajes de turismo. Te asesoramos con todo antes de viajar.',
+      },
+      {
+        question: '¿Tengo que cargar las valijas en cada traslado?',
+        answer:
+          'No. En Japón las valijas grandes viajan por separado entre ciudades, y en los tramos cortos alcanza con un bolso de mano. Así los viajes en tren bala son mucho más cómodos.',
+      },
+      consultaFaq,
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'europa-central-2027',
+    slug: 'europa-central-2027',
+    trip: 'vigente',
+    title: 'Europa Central',
+    shortDescription:
+      'Berlín, Praga, Budapest y Viena, con final en Múnich. Viaje grupal acompañado en septiembre de 2027, con hoteles céntricos de cuatro estrellas, desayunos y cenas.',
+    description:
+      'Un recorrido por el corazón de Europa: Berlín, Praga, Budapest y Viena, con final en Múnich. Viajamos en un grupo cerrado de Molinari Viajes, con hoteles céntricos de cuatro estrellas, desayunos y cenas, y el acompañamiento personal de Héctor y Mónica de principio a fin. Salida en septiembre de 2027.',
+    image: europaCover,
+    imageAlt: 'La Catedral de Berlín, con sus cúpulas verdes, y la torre de televisión al fondo.',
+    // TODO: sumar una foto de Múnich cuando la pase la agencia.
+    gallery: gallery([
+      [europa01, 'Los puentes de Praga sobre el río Moldava, con la ciudad al fondo.'],
+      [europa02, 'La Plaza de la Ciudad Vieja de Praga vista desde lo alto, con sus techos rojos.'],
+      [europa03, 'El Parlamento de Budapest iluminado de noche, reflejado en el Danubio.'],
+      [europa04, 'El Palacio de Schönbrunn, en Viena, con sus jardines y el estanque.'],
+    ]),
+    destinations: ['Berlín', 'Praga', 'Budapest', 'Viena', 'Múnich'],
+    departureDate: 'Septiembre de 2027',
+    departureSummary: 'Septiembre 2027',
+    duration: 'A confirmar',
+    modality: 'Viaje grupal acompañado',
+    accompanied: true,
+    featured: true,
+    status: 'disponible',
+    itinerary: [],
+    included: [
+      'Pasajes aéreos.',
+      'Hoteles céntricos de cuatro estrellas.',
+      'Desayunos y cenas.',
+      'Asistencia al viajero Coris.',
+      'Acompañamiento personal de Héctor y Mónica durante todo el viaje.',
+    ],
+    excluded: [],
+    importantInfo:
+      'Es un grupo cerrado de Molinari Viajes. El programa completo, la duración, el valor y las formas de pago te los pasa Héctor por WhatsApp o en la oficina.',
+    faq: [
+      {
+        question: '¿Viajamos acompañados?',
+        answer:
+          'Sí. Es un grupo cerrado de Molinari Viajes, con el acompañamiento personal de Héctor y Mónica durante todo el viaje.',
+      },
+      {
+        question: '¿Qué documentación necesito?',
+        answer:
+          'Pasaporte vigente. Con pasaporte argentino no hace falta visa para Alemania, República Checa, Hungría ni Austria en viajes de turismo. Te asesoramos con los trámites antes de viajar.',
       },
       consultaFaq,
     ],
@@ -542,33 +621,46 @@ const packages = [
   },
 ];
 
-// La home muestra los tres viajes, en este orden.
-const featuredSlugs = ['eslovenia-croacia-puglia', 'costa-oeste-eeuu', 'vietnam-camboya-tailandia-dubai'];
+// Próximas salidas, en este orden (home, /paquetes, barra de anuncios).
+// Ordenadas por fecha de salida.
+const currentSlugs = ['japon-nueva-york', 'escocia-inglaterra-irlanda', 'europa-central-2027'];
 
-// Orden del catálogo (/paquetes).
-const ownSlugs = [
-  'eslovenia-croacia-puglia',
-  'costa-oeste-eeuu',
-  'vietnam-camboya-tailandia-dubai',
-  'tras-la-huella-de-la-mimosa',
-];
-const published = ownSlugs.map((slug) => packages.find((item) => item.slug === slug)).filter(Boolean);
+// Viajes ya realizados, en este orden.
+const pastSlugs = ['eslovenia-croacia-puglia', 'costa-oeste-eeuu', 'vietnam-camboya-tailandia-dubai'];
 
+const bySlugs = (slugs) => slugs.map((slug) => packages.find((item) => item.slug === slug)).filter(Boolean);
+const current = bySlugs(currentSlugs);
+const past = bySlugs(pastSlugs);
+const published = [...current, ...past];
+
+export function isPastTrip(pkg) {
+  return pkg?.trip === 'realizado';
+}
+
+/** Todos los viajes con ficha (vigentes y realizados). */
 export function getAllPackages() {
   return published;
 }
 
+/** Próximas salidas. */
+export function getCurrentPackages() {
+  return current;
+}
+
+/** Viajes que Molinari ya hizo. */
+export function getPastTrips() {
+  return past;
+}
+
 export function getFeaturedPackages() {
-  return featuredSlugs
-    .map((slug) => packages.find((item) => item.slug === slug))
-    .filter(Boolean)
-    .slice(0, 3);
+  return current.slice(0, 3);
 }
 
 export function getPackageBySlug(slug) {
   return published.find((item) => item.slug === slug) ?? null;
 }
 
+/** Primero las próximas salidas y después los viajes realizados. */
 export function getRelatedPackages(slug) {
   return published.filter((item) => item.slug !== slug);
 }

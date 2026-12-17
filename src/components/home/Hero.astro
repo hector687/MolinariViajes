@@ -4,7 +4,7 @@ import { HeartHandshake, MapPin, Users } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import { getGeneralWhatsAppLink, getInterestWhatsAppLink } from '../../lib/whatsapp.js';
+import { getGeneralWhatsAppLink } from '../../lib/whatsapp.js';
 
 // Placas: src/assets/images/hero/promos/desktop/<nombre>-desktop.webp (16:9, desde 768 px)
 // y src/assets/images/hero/promos/mobile/<nombre>-mobile.webp (9:16), emparejadas por nombre.
@@ -28,14 +28,14 @@ function promoImage(files, name, suffix) {
 import logoTokio from '../../assets/images/hero/hero-logo-tokio.png';
 import logoTokioMobile from '../../assets/images/hero/hero-logo-tokio-mobile.png';
 
-// Japón y Europa ya no tienen ficha en /paquetes: las placas llevan a WhatsApp con Héctor.
+// Cada placa lleva a la ficha de su viaje en /paquetes.
 const japon = {
-  href: getInterestWhatsAppLink('Japón y Nueva York'),
-  label: 'Consultar por WhatsApp sobre el viaje a Japón y Nueva York',
+  href: '/paquetes/japon-nueva-york',
+  label: 'Ver el viaje a Japón y Nueva York',
 };
 const europa = {
-  href: getInterestWhatsAppLink('Europa'),
-  label: 'Consultar por WhatsApp sobre el viaje a Europa',
+  href: '/paquetes/europa-central-2027',
+  label: 'Ver el viaje a Europa Central',
 };
 
 // Placa de la carpeta promos (desktop + mobile emparejadas por nombre).
@@ -84,16 +84,9 @@ const promos = [
     ...japon,
     alt: 'Japón y Nueva York: asistencia al viajero Coris, hoteles cuatro estrellas y acompañamiento personal de Héctor y Mónica.',
   },
-  {
-    ...placa('europa-2027'),
-    ...europa,
-    alt: 'Europa 2027: viaje grupal acompañado en septiembre de 2027 por Viena, Berlín, Budapest, Praga, Salzburgo e Italia.',
-  },
-  {
-    ...placa('europa-ciudades'),
-    ...europa,
-    alt: 'Europa: una experiencia, distintas ciudades, infinitas historias. Fotos de Madrid, la Fontana di Trevi, Venecia y la Puerta de Brandeburgo.',
-  },
+  // Fuera del carrusel hasta tener placas nuevas: 'europa-2027' (nombra Salzburgo e Italia, con el
+  // Coliseo de fondo) y 'europa-ciudades' (fotos de Madrid, Roma y Venecia). El recorrido confirmado
+  // es Berlín, Praga, Budapest, Viena y Múnich. Las imágenes siguen en la carpeta promos.
   {
     ...placa('europa-beneficios'),
     ...europa,

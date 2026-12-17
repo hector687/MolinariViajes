@@ -1,13 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import { Users } from '@lucide/astro';
+import { History, Users } from '@lucide/astro';
 import Badge from '../ui/Badge.astro';
 import Container from '../ui/Container.astro';
 
 const { pkg } = Astro.props;
+const isPast = pkg.trip === 'realizado';
 const crumbs = [
   { label: 'Inicio', href: '/' },
-  { label: 'Paquetes', href: '/paquetes' },
+  isPast
+    ? { label: 'Viajes realizados', href: '/paquetes#viajes-realizados' }
+    : { label: 'Paquetes', href: '/paquetes' },
 ];
 
 // Degradado solo en la parte baja: denso donde van los destinos (lila suave, texto chico)
@@ -65,9 +68,15 @@ const scrim =
 
     <div class="mt-auto">
       {
-        (pkg.accompanied || pkg.status === 'ultimos-lugares') && (
+        (isPast || pkg.accompanied || pkg.status === 'ultimos-lugares') && (
           <div class="mb-3 flex flex-wrap gap-2">
-            {pkg.accompanied && (
+            {isPast && (
+              <Badge class="gap-1.5 bg-white! text-violet-dark! shadow-rest">
+                <History size={18} aria-hidden="true" class="shrink-0" />
+                Viaje realizado
+              </Badge>
+            )}
+            {!isPast && pkg.accompanied && (
               <Badge class="gap-1.5 bg-white! text-violet-dark! shadow-rest">
                 <Users size={18} aria-hidden="true" class="shrink-0" />
                 Salida acompañada
