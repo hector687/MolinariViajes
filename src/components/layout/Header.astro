@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { Menu, X } from '@lucide/astro';
 import Button from '../ui/Button.astro';
-import logo from '../../assets/images/brand/logo-horizontal.png';
 import logoMark from '../../assets/images/brand/logo-wordmark.png';
 import { site } from '../../config/site.js';
 import { getGeneralWhatsAppLink } from '../../lib/whatsapp.js';
@@ -42,17 +41,8 @@ const links = [
     class="mx-auto flex h-21 max-w-page items-center justify-between gap-4 px-5 motion-safe:transition-[height] motion-safe:duration-300 motion-safe:ease-out group-data-scrolled/header:h-17 md:px-8 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-8"
   >
     <a href="/" class="inline-flex min-h-12 shrink-0 items-center rounded-card">
-      <Image
-        src={logo}
-        alt="Molinari Viajes, inicio"
-        width={237}
-        height={52}
-        densities={[2]}
-        loading="eager"
-        class="h-10 w-auto lg:hidden"
-      />
       <span
-        class="relative hidden w-fit motion-safe:transition-[height,font-size] motion-safe:duration-300 motion-safe:ease-out lg:block lg:h-14 lg:text-[3.5rem] lg:group-data-scrolled/header:h-[46px] lg:group-data-scrolled/header:text-[46px]"
+        class="relative block h-14 w-fit text-[3.5rem] group-data-scrolled/header:h-[46px] group-data-scrolled/header:text-[46px] motion-safe:transition-[height,font-size] motion-safe:duration-300 motion-safe:ease-out"
       >
         <Image
           src={logoMark}

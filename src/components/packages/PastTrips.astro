@@ -21,7 +21,7 @@ const trips = getPastTrips();
           subtitle="Estos recorridos ya los hicimos con grupos de Molinari. Si alguno te gusta, consultanos y vemos si lo podemos volver a armar."
           class="max-w-2xl"
         />
-        <ul class="mt-10 grid grid-cols-1 items-stretch gap-7 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+        <ul class="trip-grid mt-10 grid grid-cols-1 items-stretch gap-7 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {trips.map((pkg) => (
             <li class="h-full">
               <PackageCard pkg={pkg} variant="horizontal" />

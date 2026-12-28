@@ -404,6 +404,7 @@ const packages = [
     slug: 'escocia-inglaterra-irlanda',
     trip: 'vigente',
     title: 'Escocia, Inglaterra e Irlanda',
+    seoTitle: 'Viaje a Escocia, Inglaterra e Irlanda 2027',
     shortDescription:
       'Londres, las Tierras Altas de Escocia, los paisajes costeros de Irlanda del Norte y del Sur y ciudades llenas de historia. Salida grupal acompañada en junio de 2027.',
     description:
@@ -468,6 +469,8 @@ const packages = [
     slug: 'japon-nueva-york',
     trip: 'vigente',
     title: 'Japón y Nueva York',
+    // Título para Google y la pestaña (el de la página no cambia).
+    seoTitle: 'Viaje grupal a Japón y Nueva York 2027',
     shortDescription:
       'Veintiún días entre Nueva York y lo mejor de Japón: Tokio, el Monte Fuji, Kioto, Nara, Hiroshima y Miyajima, en tren bala y con acompañamiento de Molinari.',
     description:
@@ -572,6 +575,7 @@ const packages = [
     slug: 'europa-central-2027',
     trip: 'vigente',
     title: 'Europa Central',
+    seoTitle: 'Viaje grupal a Europa Central 2027',
     shortDescription:
       'Berlín, Praga, Budapest y Viena, con final en Múnich. Viaje grupal acompañado en septiembre de 2027, con hoteles céntricos de cuatro estrellas, desayunos y cenas.',
     description:
@@ -613,7 +617,7 @@ const packages = [
       {
         question: '¿Qué documentación necesito?',
         answer:
-          'Pasaporte vigente. Con pasaporte argentino no hace falta visa para Alemania, República Checa, Hungría ni Austria en viajes de turismo. Te asesoramos con los trámites antes de viajar.',
+          'Pasaporte vigente. Con pasaporte argentino no hace falta visa para Alemania, República Checa, Hungría ni Austria en viajes de turismo. La Unión Europea prevé sumar un permiso online (ETIAS): antes de salir te confirmamos si ya hace falta. Te asesoramos con los trámites antes de viajar.',
       },
       consultaFaq,
     ],

@@ -1,9 +1,9 @@
-const domain = 'molinariviajes.ar';
+const domain = 'molinariviajes.com.ar';
 
 export const site = {
   name: 'Molinari Viajes',
   description:
-    'Agencia de viajes y turismo en Trelew. Salidas acompañadas y asesoramiento personalizado.',
+    'Agencia de viajes en Trelew, Chubut. Salidas grupales acompañadas a Europa, Japón y Nueva York, y viajes a medida. Oficina en Belgrano 461 y WhatsApp.',
   address: 'Belgrano 461, Trelew, Chubut',
   instagram: {
     handle: '@molinariviajes_',
@@ -20,6 +20,12 @@ export const site = {
   whatsappDisplay: '280 469-9914',
   // Mail de contacto publicado (el de Héctor).
   email: 'hector@molinariviajes.com',
+  // Horarios de atención. Vacío = la web dice "consultalos por WhatsApp".
+  // Se muestran en Contacto y se informan a Google. Tienen que ser iguales a los de la ficha de Google.
+  // Ejemplo (confirmar con Héctor antes de activarlo):
+  //   { label: 'Lunes a viernes', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  //     ranges: [['09:30', '12:30'], ['16:30', '19:30']] },
+  hours: [],
   // Teléfonos extra para llamar. Por ahora solo se publica el WhatsApp de Héctor.
   phones: [],
   // Datos tomados de los perfiles públicos el 06/11/2026; actualizar antes de publicar.
@@ -41,7 +47,7 @@ export const site = {
   },
   legal: {
     legajo: '8608',
-    updated: '11 de noviembre de 2026',
+    updated: '28 de diciembre de 2026',
     // TODO: completar razón social / nombre legal.
     legalName: '',
     // TODO: completar CUIT.
@@ -71,6 +77,6 @@ export const site = {
     },
   ],
   domain,
-  url: 'https://www.molinariviajes.ar',
+  url: 'https://www.molinariviajes.com.ar',
   isDemo: false,
 };

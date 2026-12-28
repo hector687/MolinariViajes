@@ -1,0 +1,59 @@
+---
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import { getCurrentPackages } from '../data/packages.js';
+import { getGeneralWhatsAppLink } from '../lib/whatsapp.js';
+
+const trips = getCurrentPackages();
+---
+
+<MainLayout title="Página no encontrada" description="La página que buscás no existe o cambió de lugar." noindex>
+  <section class="bg-violet-dark text-white" aria-labelledby="error-titulo">
+    <Container class="py-16 lg:py-24">
+      <Eyebrow tone="light">Página no encontrada</Eyebrow>
+      <h1
+        id="error-titulo"
+        class="mt-3 max-w-2xl font-display text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance md:text-[3.25rem]"
+      >
+        Esta página <span class="text-lilac">no está</span>
+      </h1>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-white/85 lg:text-xl">
+        Puede que el viaje haya cambiado de lugar o que el link esté mal escrito. Mirá las próximas salidas o escribinos y te ayudamos.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href="/paquetes" variant="secondary" size="large" class="w-full focus-visible:outline-white sm:w-auto">
+          Ver los viajes
+        </Button>
+        <Button href={getGeneralWhatsAppLink()} variant="whatsapp" size="large" class="w-full focus-visible:outline-white sm:w-auto">
+          Hablar por WhatsApp
+        </Button>
+        <Button href="/" variant="ghost-light" size="large" class="w-full sm:w-auto">Ir al inicio</Button>
+      </div>
+    </Container>
+  </section>
+
+  <section class="bg-surface py-14 lg:py-20" aria-labelledby="salidas-titulo">
+    <Container>
+      <h2 id="salidas-titulo" class="font-display text-3xl leading-tight font-extrabold text-violet-dark md:text-4xl">
+        Próximas salidas
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          trips.map((trip) => (
+            <li>
+              <a
+                href={`/paquetes/${trip.slug}`}
+                class="block h-full rounded-card-lg bg-white p-6 text-violet-dark no-underline shadow-rest hover:shadow-hover"
+              >
+                <span class="block font-display text-xl leading-snug font-bold">{trip.title}</span>
+                <span class="mt-1 block text-base text-muted">{trip.departureSummary}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </section>
+</MainLayout>

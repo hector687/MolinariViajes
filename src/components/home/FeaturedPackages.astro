@@ -33,11 +33,11 @@ const packages = getFeaturedPackages();
     </div>
 
     <!--
-      Celular: fila deslizable, una tarjeta por pantalla y la siguiente asomando.
-      Desde 768 px: grilla de 2 y de 3 columnas.
+      Celular y tablet: fila deslizable, con la tarjeta siguiente asomando.
+      Desde 1024 px: grilla de 3 columnas.
     -->
     <ul
-      class="hide-scrollbar -mx-5 mt-8 grid snap-x snap-mandatory auto-cols-[84%] grid-flow-col items-stretch gap-4 overflow-x-auto scroll-px-5 px-5 pt-2 pb-10 md:mx-0 md:mt-12 md:auto-cols-auto md:grid-flow-row md:grid-cols-2 md:gap-6 md:overflow-visible md:p-0 lg:grid-cols-3"
+      class="hide-scrollbar -mx-5 mt-8 grid snap-x snap-mandatory auto-cols-[84%] md:auto-cols-[44%] grid-flow-col items-stretch gap-4 overflow-x-auto scroll-px-5 px-5 pt-2 pb-10 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:mt-12 lg:auto-cols-auto lg:grid-flow-row lg:gap-6 lg:overflow-visible lg:p-0 lg:grid-cols-3"
       aria-label="Próximas salidas"
       data-packages-track
     >
@@ -52,7 +52,7 @@ const packages = getFeaturedPackages();
 
     {
       packages.length > 1 && (
-        <div class="-mt-4 flex items-center justify-center gap-2 md:hidden" aria-hidden="true" data-packages-dots>
+        <div class="-mt-4 flex items-center justify-center gap-2 lg:hidden" aria-hidden="true" data-packages-dots>
           {packages.map((_, i) => (
             <span class:list={['packages-dot', i === 0 && 'is-active']} />
           ))}
@@ -69,7 +69,7 @@ const packages = getFeaturedPackages();
 </section>
 
 <script>
-  // Puntos de la fila deslizable (solo celular): marcan qué tarjeta se está viendo.
+  // Puntos de la fila deslizable (celular y tablet): marcan qué tarjeta se está viendo.
   const track = document.querySelector<HTMLElement>('[data-packages-track]');
   const dots = [...document.querySelectorAll<HTMLElement>('[data-packages-dots] > span')];
 

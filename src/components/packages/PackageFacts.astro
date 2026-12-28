@@ -12,7 +12,7 @@ const datesPending = isPending(pkg.departureDate) && isPending(pkg.duration);
 
 const modality = isPending(pkg.modality)
   ? []
-  : [{ label: 'Modalidad', value: pkg.modality, icon: Route }];
+  : [{ label: 'Modalidad', value: pkg.modality, icon: Route, isModality: true }];
 
 const facts = datesPending
   ? [
@@ -54,19 +54,26 @@ const facts = datesPending
             : 'lg:flex-1'
           : facts.length === 4
             ? 'lg:grid-cols-4'
-            : 'lg:grid-cols-3',
+            : 'sm:grid-cols-3',
       ]}
     >
       {
-        facts.map(({ label, value, icon: Icon, wide }) => (
-          <div class:list={['flex items-start gap-3', wide && 'col-span-2 sm:col-span-1']}>
-            <Icon size={28} aria-hidden="true" class="mt-0.5 size-7 shrink-0 text-violet" />
-            <div class="min-w-0">
-              <dt class="text-base font-semibold text-muted">{label}</dt>
-              <dd class="mt-1 font-display text-xl leading-tight font-bold text-violet-dark lg:text-2xl">
-                {value}
-              </dd>
-            </div>
+        facts.map(({ label, value, icon: Icon, wide, isModality }) => (
+          <div
+            class:list={[
+              'relative min-w-0 pl-10',
+              wide && 'col-span-2 sm:col-span-1',
+              // Con tres datos, en celular la modalidad va abajo y a todo el ancho: es el texto más largo.
+              isModality && facts.length === 3 && !datesPending && 'max-sm:order-last max-sm:col-span-2',
+            ]}
+          >
+            <dt class="text-base font-semibold text-muted">
+              <Icon size={28} aria-hidden="true" class="absolute top-0.5 left-0 size-7 text-violet" />
+              {label}
+            </dt>
+            <dd class="mt-1 font-display text-xl leading-tight font-bold text-violet-dark lg:text-2xl">
+              {value}
+            </dd>
           </div>
         ))
       }

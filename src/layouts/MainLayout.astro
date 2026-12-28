@@ -6,7 +6,7 @@ import Header from '../components/layout/Header.astro';
 import { site } from '../config/site.js';
 
 // La barra de anuncios ya no va arriba: la home la pone debajo del hero. announcementTop={true} la vuelve a mostrar arriba.
-const { title, description = site.description, image, jsonLd, announcementTop = false } = Astro.props;
+const { title, description = site.description, image, jsonLd, announcementTop = false, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const pageTitle = path === '/' ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -18,8 +18,14 @@ const [streetAddress, addressLocality, addressRegion] = site.address
 const agency = {
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
+  '@id': `${site.url}/#agencia`,
   name: site.name,
-  url: site.url,
+  description: site.description,
+  url: `${site.url}/`,
+  logo: new URL('/icon-512.png', site.url).href,
+  image: new URL('/og-image.jpg', site.url).href,
+  telephone: `+${site.whatsappNumber}`,
+  email: site.email,
   address: {
     '@type': 'PostalAddress',
     streetAddress,
@@ -27,14 +33,33 @@ const agency = {
     addressRegion,
     addressCountry: 'AR',
   },
-  sameAs: [site.instagram.url],
+  sameAs: [site.instagram.url, site.social.facebook.url],
 };
 
-if (site.phones.length > 0) {
-  agency.telephone = site.phones.length === 1 ? site.phones[0] : site.phones;
+if (site.hours.length > 0) {
+  agency.openingHoursSpecification = site.hours.flatMap(({ days, ranges }) =>
+    ranges.map(([opens, closes]) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: days,
+      opens,
+      closes,
+    })),
+  );
 }
 
-const structuredData = [!site.isDemo && agency, jsonLd].filter(Boolean);
+// Nombre del sitio para los resultados de Google (solo va en la portada).
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: `${site.url}/`,
+};
+
+const structuredData = [
+  !site.isDemo && agency,
+  !site.isDemo && path === '/' && website,
+  ...[jsonLd].flat(),
+].filter(Boolean);
 
 function jsonLdScript(data) {
   return JSON.stringify(data).replaceAll('<', '\\u003c');
@@ -49,7 +74,7 @@ function jsonLdScript(data) {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {site.isDemo && <meta name="robots" content="noindex, nofollow" />}
+    {(site.isDemo || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#321344" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -80,6 +105,8 @@ function jsonLdScript(data) {
       ))
     }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script is:inline>
       if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         document.documentElement.classList.add('js-reveal');

@@ -25,10 +25,10 @@ function partsOf(item) {
 }
 
 const linkClass =
-  'whitespace-nowrap rounded-sm text-sm leading-none text-lilac-soft no-underline hover:underline hover:underline-offset-4';
+  'inline-block whitespace-nowrap rounded-sm py-3.5 text-sm leading-none text-lilac-soft no-underline hover:underline hover:underline-offset-4';
 ---
 
-<div class:list={['announcement-bar overflow-hidden px-4', tone === 'violet' ? 'bg-violet py-3.5' : 'bg-violet-dark py-2.5']} role="region" aria-label="Salidas confirmadas">
+<div class:list={['announcement-bar overflow-hidden px-4', tone === 'violet' ? 'bg-violet' : 'bg-violet-dark']} role="region" aria-label="Salidas confirmadas">
   <div class="announcement-track flex w-max items-center">
     {
       copies.map((copy) => (

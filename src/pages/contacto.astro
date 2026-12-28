@@ -124,7 +124,7 @@ function telHref(phone) {
                 </span>
                 <span class="min-w-0">
                   <span class={label}>Mail</span>
-                  <span class="mt-0.5 block font-display text-base leading-snug font-bold [overflow-wrap:anywhere] md:text-lg">{site.email}</span>
+                  <span class="mt-0.5 block font-display text-base leading-snug font-bold xl:text-lg">{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</span>
                 </span>
               </a>
             </li>
@@ -173,12 +173,21 @@ function telHref(phone) {
             {street}, Trelew
           </h2>
           <p class="mt-3 text-lg leading-relaxed text-muted">
-            Nuestra oficina está en el centro de Trelew, a la calle. Pasá cuando quieras y vemos juntos tu próximo viaje.
+            Nuestra oficina está en el centro de Trelew, a la calle. Vení a vernos y armamos juntos tu próximo viaje.
           </p>
           <div class="mt-6 flex items-start gap-3 rounded-2xl bg-lilac-soft p-4">
             <Clock size={22} aria-hidden="true" class="mt-0.5 shrink-0 text-violet" />
             <p class="text-base text-violet-dark">
-              <span class="font-semibold">Horarios de atención:</span> consultalos por WhatsApp antes de venir.
+              <span class="font-semibold">Horarios de atención:</span>
+              {
+                site.hours.length > 0
+                  ? site.hours.map(({ label: days, ranges }) => (
+                      <span class="block">
+                        {days}: {ranges.map(([from, to]) => `${from} a ${to}`).join(' y ')}
+                      </span>
+                    ))
+                  : ' consultalos por WhatsApp antes de venir.'
+              }
             </p>
           </div>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">

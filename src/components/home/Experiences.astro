@@ -108,7 +108,7 @@ const instagramIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" class="size-5
                 <button
                   type="button"
                   data-lightbox-index={index}
-                  aria-label={`Ampliar foto: ${photo.alt}`}
+                  aria-label={`Ampliar foto${photo.destination ? ` de ${photo.destination}` : ''}: ${photo.alt}`}
                   class="group/photo block size-full cursor-pointer focus-visible:outline-offset-[-3px]"
                 >
                   <Image

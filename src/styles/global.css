@@ -266,6 +266,11 @@
     transition: opacity var(--hero-fade-duration, 1s) ease-in-out;
   }
 
+  /* Las placas que todavía no tocan no se descargan: el script les pone is-ready antes de mostrarlas. */
+  .hero-slide:not(.is-active, .is-leaving, .is-ready) {
+    display: none;
+  }
+
   .hero-slide.is-leaving {
     opacity: 1;
     z-index: 1;
@@ -274,6 +279,24 @@
   .hero-slide.is-active {
     opacity: 1;
     z-index: 2;
+  }
+
+  /* Tablet: si la última tarjeta queda sola en su fila, ocupa las dos columnas con la foto al costado.
+     Va con !important porque las clases de la tarjeta son utilidades de Tailwind. */
+  @media (min-width: 48rem) and (max-width: 63.999rem) {
+    .trip-grid > li:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+
+    .trip-grid > li:last-child:nth-child(odd) > article {
+      flex-direction: row !important;
+    }
+
+    .trip-grid > li:last-child:nth-child(odd) > article > div:first-child {
+      width: calc(50% - 1rem);
+      flex-shrink: 0;
+      aspect-ratio: 16 / 11 !important;
+    }
   }
 
   /* Fila deslizable sin barra de scroll visible (se sigue pudiendo deslizar y usar con teclado). */

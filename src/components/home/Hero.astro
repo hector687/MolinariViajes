@@ -379,6 +379,7 @@ const trust = [
     }
 
     function preload(slide: HTMLElement) {
+      slide.classList.add('is-ready');
       const img = slide.querySelector<HTMLImageElement>('[data-promo-img]');
       if (img) img.loading = 'eager';
       const video = videoOf(slide);
@@ -391,6 +392,10 @@ const trust = [
 
       const target = slides[next];
       const targetImg = target.querySelector<HTMLImageElement>('[data-promo-img]');
+
+      // Entra en la página (todavía transparente) para que cargue y el fundido arranque desde cero.
+      target.classList.add('is-ready');
+      void target.offsetWidth;
 
       // Si la placa todavía no cargó, se espera para no mostrar un fondo vacío.
       if (targetImg && !targetImg.complete) {
@@ -538,7 +543,11 @@ const trust = [
     reducedMotion.addEventListener('change', updatePaused);
 
     relabel();
-    preload(slides[step(index, 1)]);
     startTimer();
+
+    // La segunda placa se baja recién cuando terminó de cargar la página, para no demorar la primera.
+    const preloadNext = () => preload(slides[step(index, 1)]);
+    if (document.readyState === 'complete') preloadNext();
+    else window.addEventListener('load', preloadNext, { once: true });
   }
 </script>

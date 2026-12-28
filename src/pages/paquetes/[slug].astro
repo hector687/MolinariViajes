@@ -39,12 +39,22 @@ const hasUsefulInfo =
   pkg.importantInfo.trim().length > 0 &&
   !/\b(de ejemplo|demo|ilustrativ)/i.test(pkg.importantInfo);
 const sectionTitle = 'font-display text-3xl leading-tight font-bold text-violet-dark md:text-4xl';
+const pageUrl = new URL(`/paquetes/${pkg.slug}/`, site.url).href;
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Viajes', item: `${site.url}/paquetes/` },
+    { '@type': 'ListItem', position: 3, name: pkg.title, item: pageUrl },
+  ],
+};
 const touristTrip = {
   '@context': 'https://schema.org',
   '@type': 'TouristTrip',
   name: pkg.title,
   description: pkg.description,
-  url: new URL(`/paquetes/${pkg.slug}`, site.url).href,
+  url: pageUrl,
   image: new URL(pkg.image.src, site.url).href,
   itinerary: {
     '@type': 'ItemList',
@@ -58,17 +68,18 @@ const touristTrip = {
   },
   provider: {
     '@type': 'TravelAgency',
+    '@id': `${site.url}/#agencia`,
     name: site.name,
-    url: site.url,
+    url: `${site.url}/`,
   },
 };
 ---
 
 <MainLayout
-  title={pkg.title}
+  title={pkg.seoTitle ?? pkg.title}
   description={pkg.shortDescription}
   image={pkg.image.src}
-  jsonLd={site.isDemo ? undefined : touristTrip}
+  jsonLd={site.isDemo ? undefined : [touristTrip, breadcrumbs]}
 >
   <article>
     <PackageHero pkg={pkg} />

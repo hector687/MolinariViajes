@@ -24,7 +24,7 @@ const scrim =
   'bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-violet-dark)_92%,transparent)_0%,color-mix(in_srgb,var(--color-violet-dark)_82%,transparent)_22%,color-mix(in_srgb,var(--color-violet-dark)_62%,transparent)_42%,transparent_54%)] lg:bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-violet-dark)_92%,transparent)_0%,color-mix(in_srgb,var(--color-violet-dark)_82%,transparent)_18%,color-mix(in_srgb,var(--color-violet-dark)_62%,transparent)_30%,transparent_38%)]';
 ---
 
-<section class="relative isolate h-[340px] overflow-hidden bg-violet-dark lg:h-[520px]" aria-labelledby="paquete-titulo">
+<section class="relative isolate flex min-h-[340px] overflow-hidden bg-violet-dark lg:min-h-[520px]" aria-labelledby="paquete-titulo">
   <Image
     src={pkg.image}
     alt={pkg.imageAlt}
@@ -40,13 +40,13 @@ const scrim =
   />
   <div class:list={['absolute inset-0 -z-10', scrim]} aria-hidden="true"></div>
 
-  <Container class="flex h-full flex-col pt-4 pb-12 lg:pt-6 lg:pb-14">
-    <nav aria-label="Migas de pan" class="self-start">
+  <Container class="flex flex-col pt-4 pb-12 lg:pt-6 lg:pb-14">
+    <nav aria-label="Migas de pan" class="mb-5 self-start">
       <ol
         class="flex flex-wrap items-center gap-x-2 rounded-2xl bg-violet-dark/75 px-4 text-base text-white backdrop-blur-md"
       >
         {
-          crumbs.map((crumb) => (
+          crumbs.map((crumb, i) => (
             <>
               <li>
                 <a
@@ -56,13 +56,14 @@ const scrim =
                   {crumb.label}
                 </a>
               </li>
-              <li aria-hidden="true" class="text-lilac-soft">
+              <li aria-hidden="true" class:list={['text-lilac-soft', i === crumbs.length - 1 && 'max-md:hidden']}>
                 /
               </li>
             </>
           ))
         }
-        <li class="inline-flex min-h-12 items-center font-semibold" aria-current="page">{pkg.title}</li>
+        <!-- En celular el nombre no se repite: está en el título, justo debajo. -->
+        <li class="inline-flex min-h-12 items-center font-semibold max-md:sr-only" aria-current="page">{pkg.title}</li>
       </ol>
     </nav>
 
