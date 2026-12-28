@@ -56,8 +56,8 @@ const website = {
 };
 
 const structuredData = [
-  !site.isDemo && agency,
-  !site.isDemo && path === '/' && website,
+  agency,
+  path === '/' && website,
   ...[jsonLd].flat(),
 ].filter(Boolean);
 
@@ -74,7 +74,7 @@ function jsonLdScript(data) {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {(site.isDemo || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#321344" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

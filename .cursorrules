@@ -1,5 +1,5 @@
-Proyecto: web demo de Molinari Viajes (agencia de turismo de Trelew, Chubut).
-Brief completo en docs/brief.md. Referencia visual en docs/referencia.png.
+Proyecto: web oficial de Molinari Viajes (agencia de turismo de Trelew, Chubut), publicada en https://www.molinariviajes.com.ar.
+Brief original en docs/brief.md (de la etapa de demo: si algo no coincide, vale lo que está en este archivo y en la web). Referencia visual en docs/referencia.png.
 Idioma de respuestas y de textos del sitio: español rioplatense.
 
 Stack:
@@ -16,7 +16,7 @@ Diseño:
 
 Contenido:
 - NO inventar datos comerciales (años de trayectoria, precios, fechas, testimonios, estadísticas).
-- Todo dato no confirmado va marcado como demo en los archivos de datos y se ve como "de ejemplo" en la interfaz.
+- Un dato sin confirmar no se publica: queda vacío o con un comentario TODO en los archivos de datos.
 - Paquetes en src/data/packages.js, configuración general en src/config/site.js.
 
 Reglas de trabajo:

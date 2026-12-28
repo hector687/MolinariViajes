@@ -166,7 +166,6 @@ const packages = [
       },
       consultaFaq,
     ],
-    isDemo: false,
   },
   {
     id: 'costa-oeste-eeuu',
@@ -279,7 +278,6 @@ const packages = [
       },
       consultaFaq,
     ],
-    isDemo: false,
   },
   {
     id: 'vietnam-camboya-tailandia-dubai',
@@ -397,7 +395,6 @@ const packages = [
       },
       consultaFaq,
     ],
-    isDemo: false,
   },
   {
     id: 'escocia-inglaterra-irlanda',
@@ -462,7 +459,6 @@ const packages = [
       },
       consultaFaq,
     ],
-    isDemo: false,
   },
   {
     id: 'japon-nueva-york',
@@ -568,7 +564,6 @@ const packages = [
       },
       consultaFaq,
     ],
-    isDemo: false,
   },
   {
     id: 'europa-central-2027',
@@ -621,7 +616,6 @@ const packages = [
       },
       consultaFaq,
     ],
-    isDemo: false,
   },
 ];
 

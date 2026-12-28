@@ -1,6 +1,8 @@
 # Proyecto web: Molinari Viajes
 ## Brief de diseño, experiencia de usuario y desarrollo frontend
 
+> Documento original de la etapa de demo. La web oficial ya está publicada en https://www.molinariviajes.com.ar; si algo de este brief no coincide con ella, vale la web.
+
 ### 1. Contexto general
 
 Vamos a desarrollar una nueva web institucional y comercial para **Molinari Viajes**, una agencia de viajes y turismo con trayectoria en Trelew, Chubut, Argentina.

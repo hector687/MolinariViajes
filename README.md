@@ -1,43 +1,22 @@
-# Astro Starter Kit: Minimal
+# Molinari Viajes
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Web oficial de Molinari Viajes, agencia de viajes y turismo de Trelew, Chubut: https://www.molinariviajes.com.ar
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Hecha con Astro, React (islas), Tailwind CSS v4 y JavaScript. Se publica en Vercel con cada push a `main`.
 
-## 🚀 Project Structure
+## Comandos
 
-Inside of your Astro project, you'll see the following folders and files:
+| Comando | Para qué |
+| :-- | :-- |
+| `npm install` | Instala las dependencias |
+| `npm run dev` | Abre la web en `localhost:4321` |
+| `npm run build` | Genera la web final en `dist/` |
+| `npm run preview` | Muestra en tu compu la web generada |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Dónde se cambia cada cosa
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/config/site.js`: teléfono, mail, horarios, redes, dueños, calificaciones y barra de anuncios.
+- `src/data/packages.js`: viajes vigentes y realizados.
+- `src/data/testimonials.js`: opiniones escritas.
+- `src/components/home/Hero.astro`: placas del carrusel y su orden.
+- `src/styles/global.css`: colores, tipografías y estilos generales.

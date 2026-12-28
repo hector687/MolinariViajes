@@ -19,7 +19,6 @@ const googleUrl =
 // Abre la ventana para escribir una reseña; sin ese link, lleva a la ficha.
 const writeReviewUrl = google.writeUrl || googleUrl;
 
-const realTestimonials = testimonials.filter((item) => item.isDemo === false);
 
 function initials(name) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -34,7 +33,7 @@ function initials(name) {
     <SectionHeading
       id="opiniones-titulo"
       eyebrow="Opiniones"
-      title={realTestimonials.length > 0 ? 'Lo que dicen nuestros viajeros' : 'Cómo nos califican nuestros viajeros'}
+      title={testimonials.length > 0 ? 'Lo que dicen nuestros viajeros' : 'Cómo nos califican nuestros viajeros'}
       align="center"
       class="[&>p:first-child]:text-violet"
     />
@@ -123,9 +122,9 @@ function initials(name) {
     </div>
 
     {
-      realTestimonials.length > 0 && (
+      testimonials.length > 0 && (
         <ul class="mx-auto mt-5 grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-          {realTestimonials.map((item) => (
+          {testimonials.map((item) => (
             <li class="h-full">
               <figure class="flex h-full flex-col rounded-card-lg bg-white p-6 shadow-rest md:p-8">
                 <Quote size={48} aria-hidden="true" class="size-12 shrink-0 text-lilac" />

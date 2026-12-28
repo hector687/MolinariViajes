@@ -14,9 +14,7 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap({
-      filter: () => !site.isDemo,
-    }),
+    sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],

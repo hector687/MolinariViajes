@@ -84,5 +84,4 @@ export const site = {
   ],
   domain,
   url: 'https://www.molinariviajes.com.ar',
-  isDemo: false,
 };
