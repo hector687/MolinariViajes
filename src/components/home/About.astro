@@ -2,7 +2,7 @@
 /*
  * Sección "Nuestra agencia" en tres versiones. Se elige en src/pages/index.astro:
  *   <About variant="pantalla" />    foto a sangre ocupando media pantalla (recomendada)
- *   <About variant="panoramica" />  foto panorámica a todo el ancho con el texto en una tarjeta
+ *   <About variant="panoramica" />  frente a todo el ancho, texto en una tarjeta y fotos de los dueños (en uso)
  *   <About variant="compacta" />    foto enmarcada dentro del contenedor (la anterior)
  */
 
@@ -15,12 +15,19 @@ import frente from '../../assets/images/agency/frente-agencia.jpg';
 import interior from '../../assets/images/agency/interior-agencia.jpg';
 import frentePanoramica from '../../assets/images/agency/frente-agencia-panoramica.jpg';
 import frenteMobile from '../../assets/images/agency/frente-agencia-mobile.jpg';
+import duenosMapamundi from '../../assets/images/agency/duenos-mapamundi.webp';
+import duenosOficina from '../../assets/images/agency/duenos-oficina.webp';
 import { site } from '../../config/site.js';
 import { getGeneralWhatsAppLink } from '../../lib/whatsapp.js';
 
 const frenteAlt =
   'Frente de Molinari Viajes en Belgrano 461, Trelew: vidriera con el logo de la agencia y afiches de sus viajes.';
 const interiorAlt = 'Sala de espera de la agencia, con un gran mapamundi en la pared y sillones.';
+const duenosMapamundiAlt =
+  'Héctor y Mónica, dueños de Molinari Viajes, de pie delante del gran mapamundi de la agencia.';
+const duenosOficinaAlt =
+  'Héctor y Mónica, dueños de Molinari Viajes, sentados en el escritorio de la oficina, con folletos de viajes sobre la mesa.';
+const ownersCaption = site.owners || 'Los dueños de Molinari Viajes';
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Molinari Viajes, ${site.address}`)}`;
 const [street, ...cityParts] = site.address.split(',').map((part) => part.trim());
 const city = cityParts.join(', ');
@@ -135,19 +142,6 @@ const panoTall = await getImage({ src: frenteMobile, widths: [480, 720, 960], fo
             class="aspect-[4/5] w-full object-cover object-top sm:aspect-[16/9] sm:object-center lg:aspect-auto lg:h-[min(70svh,680px)]"
           />
         </picture>
-        <!-- Celular y tablet: el interior va como foto chica sobre la vidriera, abajo a la derecha (sobre la vereda). -->
-        <div
-          class="absolute right-4 bottom-22 w-[40%] max-w-64 rotate-[2.5deg] overflow-hidden rounded-2xl border-4 border-white shadow-hover sm:right-6 lg:hidden"
-        >
-          <Image
-            src={interior}
-            alt={interiorAlt}
-            widths={[240, 360, 520]}
-            sizes="(min-width: 640px) 256px, 40vw"
-            loading="lazy"
-            class="aspect-[4/3] w-full object-cover"
-          />
-        </div>
         <div class="absolute top-4 left-4 sm:top-6 sm:left-6 lg:top-8 lg:left-8">
           <div class="flex items-center gap-3 rounded-card bg-white py-3 pr-5 pl-3 shadow-hover">
               <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac-soft">
@@ -170,8 +164,9 @@ const panoTall = await getImage({ src: frenteMobile, widths: [480, 720, 960], fo
         />
         <div class="mt-6 space-y-4">
           <p>
-            Molinari Viajes es una agencia de viajes y turismo de Trelew. Trabajamos con atención
-            personalizada, asesoramiento cercano y salidas acompañadas a destinos internacionales.
+            Hace casi 40 años, Héctor y Mónica empezaron con Molinari Viajes, su agencia de viajes y
+            turismo en Trelew. Hoy siguen al frente, con atención personalizada, asesoramiento cercano
+            y salidas acompañadas a destinos internacionales.
           </p>
           <p>
             Detrás de cada viaje hay personas que organizan, explican y acompañan: antes de salir,
@@ -188,29 +183,49 @@ const panoTall = await getImage({ src: frenteMobile, widths: [480, 720, 960], fo
             ))
           }
         </ul>
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Button href={mapsUrl} variant="secondary" size="large" icon={MapPin} class="w-full sm:w-auto">
-            Cómo llegar
-          </Button>
-          <Button href={getGeneralWhatsAppLink()} variant="whatsapp" size="large" class="w-full sm:w-auto">
-            Escribinos
-          </Button>
-        </div>
           </div>
-          <!-- Desktop: el interior acompaña a la tarjeta con su misma altura. -->
-          <figure class="relative hidden overflow-hidden rounded-card-lg border-4 border-white shadow-hover lg:block">
+          <figure class="relative overflow-hidden rounded-card-lg border-4 border-white shadow-hover">
             <Image
-              src={interior}
-              alt={interiorAlt}
-              widths={[520, 820]}
-              sizes="40vw"
+              src={duenosMapamundi}
+              alt={duenosMapamundiAlt}
+              widths={[480, 720, 1080]}
+              sizes="(min-width: 1440px) 560px, (min-width: 1024px) 40vw, 100vw"
               loading="lazy"
-              class="absolute inset-0 h-full w-full object-cover object-[30%_center]"
+              class="aspect-[4/5] w-full object-cover sm:aspect-[5/4] sm:object-[center_35%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-center"
             />
-            <figcaption class="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-[0.9375rem] font-semibold text-violet-dark shadow-rest">
-              Te esperamos en nuestra oficina
+            <figcaption class="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-base font-semibold text-violet-dark shadow-rest">
+              {ownersCaption}
             </figcaption>
           </figure>
+        </div>
+
+        <!-- Invitación a la oficina: en celular va primero el texto y después la foto. -->
+        <div class="mt-14 grid items-center gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-16">
+          <div class="lg:order-2">
+            <h3 class="font-display text-[1.75rem] leading-tight font-extrabold tracking-[-0.02em] text-balance text-violet-dark md:text-4xl">
+              Sentate con nosotros a planear tu viaje
+            </h3>
+            <p class="mt-4 max-w-[52ch]">
+              Vení a la oficina con tus ideas y tus dudas. Miramos juntos los destinos, las fechas y
+              qué incluye cada salida, con tiempo y sin apuro.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href={mapsUrl} variant="secondary" size="large" icon={MapPin} class="w-full sm:w-auto">
+                Cómo llegar
+              </Button>
+              <Button href={getGeneralWhatsAppLink()} variant="whatsapp" size="large" class="w-full sm:w-auto">
+                Escribinos
+              </Button>
+            </div>
+          </div>
+          <Image
+            src={duenosOficina}
+            alt={duenosOficinaAlt}
+            widths={[480, 720, 1080]}
+            sizes="(min-width: 1440px) 620px, (min-width: 1024px) 45vw, 100vw"
+            loading="lazy"
+            class="aspect-square w-full rounded-card-lg object-cover object-[center_60%] shadow-hover sm:aspect-[4/3] sm:object-[center_45%] lg:order-1"
+          />
         </div>
       </Container>
     </section>

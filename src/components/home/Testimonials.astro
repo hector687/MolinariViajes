@@ -1,5 +1,5 @@
 ---
-import { Quote, Star } from '@lucide/astro';
+import { PenLine, Quote, Star } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
@@ -16,6 +16,8 @@ const googleRating = formatRating(google.rating);
 const googleUrl =
   google.url ||
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Molinari Viajes, ${site.address}`)}`;
+// Abre la ventana para escribir una reseña; sin ese link, lleva a la ficha.
+const writeReviewUrl = google.writeUrl || googleUrl;
 
 const realTestimonials = testimonials.filter((item) => item.isDemo === false);
 
@@ -57,9 +59,15 @@ function initials(name) {
         }
       </div>
       <p class="mt-4 text-lg font-semibold text-violet-dark">{google.count} opiniones en Google</p>
-      <Button href={googleUrl} variant="secondary" class="mt-7 w-full sm:w-auto">
-        Leer opiniones en Google
-      </Button>
+      <p class="mt-7 max-w-[34ch]">¿Viajaste con nosotros? Tu opinión ayuda a otros viajeros a decidirse.</p>
+      <div class="mt-5 flex w-full flex-col gap-3 sm:w-auto">
+        <Button href={writeReviewUrl} size="large" icon={PenLine} arrow={false} class="w-full">
+          Dejanos tu opinión
+        </Button>
+        <Button href={googleUrl} variant="secondary" class="w-full">
+          Leer opiniones en Google
+        </Button>
+      </div>
     </div>
 
       <ul class="grid gap-4 md:gap-5">

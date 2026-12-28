@@ -5,6 +5,9 @@ export const site = {
   description:
     'Agencia de viajes en Trelew, Chubut. Salidas grupales acompañadas a Europa, Japón y Nueva York, y viajes a medida. Oficina en Belgrano 461 y WhatsApp.',
   address: 'Belgrano 461, Trelew, Chubut',
+  // Nombres de los dueños para el cartelito de su foto en "Nuestra agencia".
+  // Vacío = dice "Los dueños de Molinari Viajes".
+  owners: 'Héctor y Mónica',
   instagram: {
     handle: '@molinariviajes_',
     url: 'https://www.instagram.com/molinariviajes_/',
@@ -33,8 +36,11 @@ export const site = {
     google: {
       rating: 4.9,
       count: 11,
-      // Pendiente: link a la ficha de Google Maps de Molinari Viajes.
-      url: '',
+      // Ficha de Molinari Viajes en Google Maps (identificada por su place ID).
+      url: 'https://www.google.com/maps/search/?api=1&query=Molinari%20Viajes%2C%20Belgrano%20461%2C%20Trelew&query_place_id=ChIJx-H-8h9XAb4RkSAhNYceR1k',
+      // Abre directo la ventana de Google para escribir la opinión (mismo place ID).
+      // Vacío = el botón "Dejanos tu opinión" abre la ficha.
+      writeUrl: 'https://search.google.com/local/writereview?placeid=ChIJx-H-8h9XAb4RkSAhNYceR1k',
     },
     facebook: {
       rating: 5.0,
